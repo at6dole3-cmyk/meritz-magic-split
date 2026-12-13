@@ -618,7 +618,8 @@
     document.getElementById("topModeLabel").textContent = isDry ? "조회전용(DRY_RUN)" : "실주문 ON";
     document.getElementById("topUpdated").textContent = (pos.updated_at || "").replace("T", " ").slice(0, 16);
 
-    var acctText = "(메리츠 : " + (isDry ? "DRY_RUN" : "REAL") + ")";
+    var acctMasked = pos.account_masked || (cfg.account_masked) || "****";
+    var acctText = "(메리츠 : " + acctMasked + ")";
     document.getElementById("acctTagBal").textContent = acctText;
     document.getElementById("acctTagSteps").textContent = acctText;
 
