@@ -299,23 +299,23 @@
   .cfg-type-bar .txt-red { color: var(--red); }
   .cfg-type-bar .txt-blue { color: #1e6be6; }
 
-  .cfg-steps-list { padding: 4px 14px 14px; background: #fff; }
+  .cfg-steps-list { padding: 4px 10px 12px; background: #fff; }
   .cfg-step-line {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: 12px; gap: 4px;
+    padding: 5px 0; border-bottom: 1px solid #f1f5f9; font-size: 10.5px; gap: 2px; white-space: nowrap;
   }
   .cfg-step-line.disabled { opacity: 0.38; }
-  .cfg-step-line .st-lbl { font-weight: 800; min-width: 28px; }
-  .cfg-step-line .st-drop-box { display: flex; align-items: center; gap: 3px; }
-  .cfg-step-line .st-amt-box { display: flex; align-items: center; gap: 3px; }
-  .cfg-step-line .st-tgt-box { display: flex; align-items: center; gap: 3px; justify-content: flex-end; }
+  .cfg-step-line .st-lbl { font-weight: 800; min-width: 24px; }
+  .cfg-step-line .st-drop-box { display: flex; align-items: center; gap: 2px; }
+  .cfg-step-line .st-amt-box { display: flex; align-items: center; gap: 2px; }
+  .cfg-step-line .st-tgt-box { display: flex; align-items: center; gap: 2px; justify-content: flex-end; }
   .cfg-step-line input {
-    border: 1px solid var(--line); border-radius: 6px; padding: 5px 4px;
-    font-size: 12px; font-weight: 700; text-align: center; background: #fff; font-variant-numeric: tabular-nums;
+    border: 1px solid var(--line); border-radius: 5px; padding: 3px 2px;
+    font-size: 10.5px; font-weight: 700; text-align: center; background: #fff; font-variant-numeric: tabular-nums;
   }
-  .cfg-step-line input.drop { width: 44px; color: #2563eb; }
-  .cfg-step-line input.amt { width: 62px; color: var(--text); }
-  .cfg-step-line input.tgt { width: 44px; color: var(--red); }
+  .cfg-step-line input.drop { width: 32px; color: #2563eb; }
+  .cfg-step-line input.amt { width: 46px; color: var(--text); }
+  .cfg-step-line input.tgt { width: 32px; color: var(--red); }
 
   .cfg-booster-card {
     margin-top: 10px; padding: 10px 14px; background: #fff; border-top: 1px solid var(--line);
@@ -699,8 +699,8 @@
   var LS_CFG = "mms.web_settings.v1";
   var data = { settings: { symbols: [], fees: {}, safety: {}, mode: {} }, positions: { symbols: {}, totals: {}, history: [] } };
   var state = {
-    view: sessionStorage.getItem("ms_view") || "balance",
-    metric: sessionStorage.getItem("ms_metric") || "pct",
+    view: localStorage.getItem("ms_view") || "balance",
+    metric: localStorage.getItem("ms_metric") || "pct",
     orderSide: "BUY",
     activeSym: null,
     shTab: "all"
@@ -1099,7 +1099,7 @@
 
   function switchView(v) {
     state.view = v;
-    sessionStorage.setItem("ms_view", v);
+    localStorage.setItem("ms_view", v);
     document.querySelectorAll(".view").forEach(function (el) { el.classList.toggle("active", el.id === "view-" + v); });
     document.querySelectorAll(".nav-btn").forEach(function (btn) { btn.classList.toggle("active", btn.dataset.view === v); });
     renderAll();
@@ -1110,7 +1110,7 @@
   document.getElementById("btnGoSettings2").addEventListener("click", function () { switchView("more"); });
   document.getElementById("stepMetric").value = state.metric;
   document.getElementById("stepMetric").addEventListener("change", function (e) {
-    state.metric = e.target.value; sessionStorage.setItem("ms_metric", state.metric); renderAll();
+    state.metric = e.target.value; localStorage.setItem("ms_metric", state.metric); renderAll();
   });
 
   function updateOrderEst() {
@@ -1159,6 +1159,7 @@
     try { if (await loadData()) toast("최신 상태로 새로고침했습니다."); } finally { this.classList.remove("spin"); }
   };
 
+  switchView(state.view);
   loadData();
 })();
 </script>
