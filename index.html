@@ -1206,6 +1206,11 @@
 
   switchView(state.view);
   loadData();
+  setInterval(function () {
+    if (!document.hidden && !document.querySelector(".modal-backdrop.open")) {
+      loadData();
+    }
+  }, 2000);
 })();
 </script>
 </body>
