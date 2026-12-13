@@ -131,7 +131,7 @@ jobs:
         run: |
           git config user.name "meritz-magic-split-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add state/positions.json state/run.json reports 2>/dev/null || true
+          git add state/positions.json state/run.json state/notify.json reports 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "변경 없음 — 커밋 생략"
             exit 0
