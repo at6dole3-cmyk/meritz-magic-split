@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>메리츠 매직스플릿 · 메리츠증권 미국주식 차수 자동매매</title>
+<meta name="description" content="메리츠증권 미국주식·ETF를 차수(1~50차)로 나눠 사고, 차수마다 수수료를 반영한 목표가에서 개별 익절하는 매직스플릿 대시보드. 메리츠 Open API 자동매매·체결 알림·진행 현황.">
+<meta name="theme-color" content="#1a0b0f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta property="og:title" content="메리츠 매직스플릿 · 차수 자동매매">
+<meta property="og:description" content="메리츠증권 미국주식 1~50차 매직스플릿 — 수수료 반영 목표가, 개별 익절, GitHub Issue 체결 알림.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css?v=20261213a">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a59"/><stop offset=".55" stop-color="#d91e36"/><stop offset="1" stop-color="#8c1024"/></linearGradient></defs><rect x="2" y="2" width="9" height="9" rx="2" fill="url(#mg)"/><rect x="13" y="2" width="9" height="9" rx="2" fill="url(#mg)" opacity=".7"/><rect x="2" y="13" width="9" height="9" rx="2" fill="url(#mg)" opacity=".55"/><rect x="13" y="13" width="9" height="9" rx="2" fill="url(#mg)" opacity=".85"/></svg>
+      </span>
+      <div class="brand-text">
+        <h1>메리츠 매직스플릿</h1>
+        <p id="sourceLine">데모 데이터</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="modeBadge" class="badge badge-demo">DEMO</span>
+      <button id="btnRefresh" class="icon-btn" title="새로고침" aria-label="새로고침">⟳</button>
+      <button id="btnSettings" class="icon-btn" title="설정" aria-label="설정">⚙</button>
+    </div>
+  </header>
+
+  <p class="broker-tag"><b>메리츠증권</b> 미국주식 · 차수 매매 대시보드 <span>한투 매직스플릿과 다른 계좌·다른 앱입니다</span></p>
+
+  <section class="summary" aria-label="계좌 요약">
+    <div class="sum-card sum-main">
+      <span class="sum-label">총 평가손익 <em>수수료 반영</em></span>
+      <strong id="sumPnl" class="sum-value">$0.00</strong>
+      <span id="sumReturn" class="sum-sub">0.00%</span>
+    </div>
+    <div class="sum-card">
+      <span class="sum-label">실현손익</span>
+      <strong id="sumRealized" class="sum-value small">$0.00</strong>
+      <span id="sumHolds" class="sum-sub">보유 0차수</span>
+    </div>
+    <div class="sum-card">
+      <span class="sum-label">자동 모드</span>
+      <strong id="sumAuto" class="sum-value small">A 0 · M 0</strong>
+      <span id="sumCash" class="sum-sub">현금 -</span>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="matrix" role="tab">차수 매트릭스</button>
+    <button class="tab" data-tab="progress" role="tab">매매 진행</button>
+    <button class="tab" data-tab="log" role="tab">체결 로그 <span class="count" id="logCount">0</span></button>
+  </nav>
+
+  <main>
+    <!-- ── 매트릭스 ─────────────────────────────────────────────── -->
+    <section class="view active" id="view-matrix">
+      <div class="toolbar">
+        <div class="seg" id="rangeSwitch" role="group" aria-label="차수 범위">
+          <button class="seg-btn active" data-range="auto">자동</button>
+          <button class="seg-btn" data-range="10">1–10</button>
+          <button class="seg-btn" data-range="20">1–20</button>
+          <button class="seg-btn" data-range="50">1–50</button>
+        </div>
+        <div class="toolbar-right">
+          <label class="check"><input type="checkbox" id="showTrigger"> <span>트리거가</span></label>
+          <button class="btn ghost sm" id="btnAddSymbol">+ 종목</button>
+        </div>
+      </div>
+      <div class="matrix-wrap" id="matrixWrap" tabindex="0" aria-label="차수 매트릭스"></div>
+      <p class="hint">
+        셀의 숫자는 <b>수수료를 뺀 실수령 수익률</b>입니다. 셀을 누르면 진입가·목표 익절가·다음 트리거를 볼 수 있어요.
+        <span class="legend"><i class="dot up"></i>수익 <i class="dot down"></i>손실</span>
+      </p>
+    </section>
+
+    <!-- ── 매매 진행 ─────────────────────────────────────────────── -->
+    <section class="view" id="view-progress">
+      <div id="progressBody"></div>
+    </section>
+
+    <!-- ── 체결 로그 ─────────────────────────────────────────────── -->
+    <section class="view" id="view-log">
+      <div class="toolbar">
+        <div class="seg" id="logFilter" role="group" aria-label="로그 필터">
+          <button class="seg-btn active" data-filter="all">전체</button>
+          <button class="seg-btn" data-filter="BUY">매수</button>
+          <button class="seg-btn" data-filter="SELL">익절매도</button>
+        </div>
+        <button class="btn sm" id="btnManual">+ 체결 내역 입력</button>
+      </div>
+      <div id="logBody"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>메리츠증권 · 수수료 반영 목표가 · 차수 1~50</span>
+    <span id="footMode">DEMO</span>
+  </footer>
+</div>
+
+<!-- ── 종목 상세 드로어 ─────────────────────────────────────────── -->
+<div class="scrim" id="drawerScrim" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="종목 상세">
+  <div class="drawer-head">
+    <div>
+      <h2 id="drTitle">종목</h2>
+      <p id="drSub" class="muted"></p>
+    </div>
+    <button class="icon-btn" id="drClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<!-- ── 수동 체결 입력 ───────────────────────────────────────────── -->
+<div class="modal" id="manualModal" hidden role="dialog" aria-modal="true" aria-labelledby="manualTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="manualTitle">체결 내역 입력</h2>
+      <button class="icon-btn" data-close="manualModal" aria-label="닫기">✕</button>
+    </div>
+    <form id="manualForm" class="sheet-body" novalidate>
+      <div class="grid2">
+        <label class="field"><span>종목</span><select id="mSymbol" required></select></label>
+        <label class="field"><span>차수 (1–50)</span><input id="mStep" type="number" min="1" max="50" step="1" value="1" required></label>
+        <label class="field"><span>구분</span>
+          <select id="mSide"><option value="BUY">매수</option><option value="SELL">익절매도</option></select>
+        </label>
+        <label class="field"><span>체결 단가 ($)</span><input id="mPrice" type="number" min="0" step="0.01" inputmode="decimal" required></label>
+        <label class="field"><span>수량 (주)</span><input id="mQty" type="number" min="1" step="1" inputmode="numeric" required></label>
+        <label class="field"><span>체결 시각</span><input id="mAt" type="datetime-local"></label>
+      </div>
+      <label class="field"><span>상태</span>
+        <select id="mStatus">
+          <option value="manual">수동입력</option>
+          <option value="filled">체결완료</option>
+        </select>
+      </label>
+      <label class="field"><span>메모</span><input id="mNote" type="text" maxlength="120" placeholder="예: 메리츠 SMART 앱에서 직접 체결"></label>
+      <div class="preview" id="mPreview"></div>
+      <p class="form-error" id="mError" hidden></p>
+      <div class="sheet-actions">
+        <button type="button" class="btn ghost" data-close="manualModal">취소</button>
+        <button type="submit" class="btn primary">저장</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ── 설정 ─────────────────────────────────────────────────────── -->
+<div class="modal" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="sheet wide">
+    <div class="sheet-head">
+      <h2 id="settingsTitle">설정</h2>
+      <button class="icon-btn" data-close="settingsModal" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+
+      <section class="block">
+        <h3>수수료 <small>모든 목표가·수익률에 반영됩니다</small></h3>
+        <div class="chips" id="feePresets">
+          <button type="button" class="chip" data-buy="0.25" data-sell="0.25">메리츠 기본 0.25%</button>
+          <button type="button" class="chip" data-buy="0.07" data-sell="0.07">Super365 0.07%</button>
+          <button type="button" class="chip" data-buy="0" data-sell="0">Super365 무료 0%</button>
+        </div>
+        <div class="grid3">
+          <label class="field"><span>매수 수수료 (%)</span><input id="sBuy" type="number" step="0.001" min="0" inputmode="decimal"></label>
+          <label class="field"><span>매도 수수료 (%)</span><input id="sSell" type="number" step="0.001" min="0" inputmode="decimal"></label>
+          <label class="field"><span>SEC fee (%)</span><input id="sSec" type="number" step="0.00001" min="0" inputmode="decimal"></label>
+        </div>
+        <label class="field"><span>기타 매도 제세금 (%) <small>FINRA TAF 등</small></span><input id="sExtra" type="number" step="0.00001" min="0" inputmode="decimal"></label>
+        <p class="calc-note" id="feeNote"></p>
+      </section>
+
+      <section class="block">
+        <h3>계좌·모드 <small>메리츠는 실계좌 하나뿐입니다</small></h3>
+        <p class="warn tight">
+          메리츠증권 Open API 에는 <b>모의투자 서버가 없습니다.</b> 앱키에 묶인 계좌가 곧 실계좌이므로,
+          연습은 <code>DRY_RUN</code> 으로만 합니다. 실주문은 엔진 저장소 Variables 의
+          <b>3중 잠금</b>(<code>DRY_RUN=false</code> · <code>REAL_TRADING_ENABLED=true</code> · <code>MAX_CAPITAL_USD</code>)이
+          모두 갖춰져야 나갑니다.
+        </p>
+        <div class="grid3">
+          <label class="field"><span>주문 방식</span>
+            <select id="sDry"><option value="true">DRY_RUN (기록만)</option><option value="false">실주문</option></select>
+          </label>
+          <label class="field"><span>운용 한도 ($)</span><input id="sCapital" type="number" min="0" step="10" inputmode="numeric"></label>
+          <label class="field"><span>모의 현금 ($)</span><input id="sSimCash" type="number" min="0" step="10" inputmode="numeric"></label>
+        </div>
+        <div class="grid3">
+          <label class="field"><span>회차 최대 주문 수</span><input id="sMaxOrders" type="number" min="1" step="1" inputmode="numeric"></label>
+          <label class="field"><span>지정가 여유 (%)</span><input id="sBuffer" type="number" min="0" step="0.1" inputmode="decimal"></label>
+          <div class="field"><span>계좌 환경</span><div class="readonly-pill">실계좌 (메리츠 Open API)</div></div>
+        </div>
+        <p class="warn">이 화면의 설정은 엔진 저장소의 <code>config/settings.json</code> 에 저장됩니다. 실주문 잠금 값은 <b>여기 저장되지 않습니다</b>(공개 저장소 경유 금지).</p>
+      </section>
+
+      <section class="block">
+        <h3>실주문 3중 잠금 <small>엔진 저장소 Variables</small></h3>
+        <ul class="lock-list">
+          <li><b>1</b><span><code>DRY_RUN=false</code> — 기본값 true</span></li>
+          <li><b>2</b><span><code>REAL_TRADING_ENABLED=true</code> — 기본값 false</span></li>
+          <li><b>3</b><span><code>MAX_CAPITAL_USD</code> — 이번 실행의 운용 상한($, 기본 0)</span></li>
+        </ul>
+        <div class="row">
+          <a class="btn ghost sm" id="btnVars" href="https://github.com/at6dole3-cmyk/meritz-magic-split-engine/settings/variables/actions" target="_blank" rel="noopener">Variables 화면</a>
+          <a class="btn ghost sm" id="btnSecrets" href="https://github.com/at6dole3-cmyk/meritz-magic-split-engine/settings/secrets/actions" target="_blank" rel="noopener">Secrets 등록 화면</a>
+        </div>
+        <p class="note">Secrets: <code>MERITZ_APP_KEY</code> · <code>MERITZ_APP_SECRET</code> · <code>MERITZ_MAC_ADDRESS</code>(선택)</p>
+      </section>
+
+      <section class="block">
+        <h3>GitHub 연결 <small>비공개 엔진 저장소</small></h3>
+        <div class="grid2">
+          <label class="field"><span>저장소 (owner/repo)</span><input id="sRepo" type="text" placeholder="at6dole3-cmyk/meritz-magic-split-engine"></label>
+          <label class="field"><span>브랜치</span><input id="sBranch" type="text" placeholder="main"></label>
+        </div>
+        <label class="field"><span>Fine-grained PAT <small>이 브라우저(localStorage)에만 저장</small></span>
+          <input id="sPat" type="password" autocomplete="off" placeholder="github_pat_...">
+        </label>
+        <p class="note">PAT 권한: 대상 저장소 <b>Contents: Read and write</b>, <b>Actions: Read and write</b>. 토큰은 서버로 보내지 않고 GitHub API 호출에만 씁니다.</p>
+        <div class="row">
+          <button type="button" class="btn ghost" id="btnGhTest">연결 테스트</button>
+          <button type="button" class="btn ghost" id="btnGhPull">저장소에서 불러오기</button>
+          <button type="button" class="btn ghost" id="btnGhRun">자동매매 1회 실행</button>
+          <button type="button" class="btn ghost" id="btnDemo">데모로 되돌리기</button>
+        </div>
+        <p class="gh-status" id="ghStatus"></p>
+      </section>
+
+      <section class="block">
+        <h3>체결 알림 <small>엔진이 주문할 때 알려줍니다</small></h3>
+        <ul class="notify-list">
+          <li><b>GitHub Issue</b> <span>하루 1개 이슈 + 체결마다 댓글 → GitHub 알림 메일</span>
+            <span><code>NOTIFY_GITHUB_ISSUE</code> · <code>NOTIFY_GITHUB_MENTION</code> · <code>NOTIFY_GITHUB_TOKEN</code></span></li>
+          <li><b>텔레그램</b><span><code>TELEGRAM_BOT_TOKEN</code> · <code>TELEGRAM_CHAT_ID</code></span></li>
+          <li><b>디스코드 / 슬랙 웹훅</b><span><code>NOTIFY_WEBHOOK_URL</code></span></li>
+          <li><b>이메일</b><span><code>SMTP_HOST</code> · <code>SMTP_USER</code> · <code>SMTP_PASS</code> · <code>NOTIFY_EMAIL</code></span></li>
+        </ul>
+        <p class="gh-status" id="notifyStatus"></p>
+      </section>
+
+      <div class="sheet-actions sticky">
+        <button type="button" class="btn ghost" data-close="settingsModal">닫기</button>
+        <button type="button" class="btn primary" id="btnSaveSettings">설정 저장</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── 종목 추가 ─────────────────────────────────────────────────── -->
+<div class="modal" id="symbolModal" hidden role="dialog" aria-modal="true" aria-labelledby="symbolTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="symbolTitle">종목 추가</h2>
+      <button class="icon-btn" data-close="symbolModal" aria-label="닫기">✕</button>
+    </div>
+    <form id="symbolForm" class="sheet-body" novalidate>
+      <div class="grid2">
+        <label class="field"><span>티커</span><input id="nSymbol" type="text" maxlength="8" placeholder="예: QQQM" required style="text-transform:uppercase"></label>
+        <label class="field"><span>이름</span><input id="nName" type="text" maxlength="40" placeholder="예: 인베스코 QQQM"></label>
+        <label class="field"><span>거래소</span>
+          <select id="nExchange"><option value="NASD">나스닥 (NASD)</option><option value="NYSE">뉴욕 (NYSE)</option><option value="AMEX">아멕스 (AMEX)</option></select>
+        </label>
+        <label class="field"><span>1차 금액 ($)</span><input id="nAmount" type="number" min="1" step="10" value="300" inputmode="numeric"></label>
+        <label class="field"><span>하락률 (%)</span><input id="nDrop" type="number" min="0.1" step="0.1" value="2" inputmode="decimal"></label>
+        <label class="field"><span>익절률 (%)</span><input id="nTarget" type="number" min="-90" step="0.1" value="3" inputmode="decimal"></label>
+        <label class="field"><span>최대 차수 (1–50)</span><input id="nMaxStep" type="number" min="1" max="50" step="1" value="7" inputmode="numeric"></label>
+        <label class="field"><span>차수 배수</span><input id="nFactor" type="number" min="0.1" step="0.1" value="1" inputmode="decimal"></label>
+      </div>
+      <label class="field"><span>하락 기준</span>
+        <select id="nBaseMode">
+          <option value="prev">직전 차수 체결가 대비</option>
+          <option value="first">1차 기준가 대비 누적</option>
+        </select>
+      </label>
+      <p class="form-error" id="nError" hidden></p>
+      <div class="sheet-actions">
+        <button type="button" class="btn ghost" data-close="symbolModal">취소</button>
+        <button type="submit" class="btn primary">추가</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="assets/magic.js?v=20261213a"></script>
+<script src="assets/app.js?v=20261213a"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "메리츠 매직스플릿 · 차수 자동매매",
+  "short_name": "메리츠 매직스플릿",
+  "description": "메리츠증권 미국주식·ETF 1~50차 매직스플릿 매수·개별 익절·체결 알림 대시보드",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#100a0d",
+  "theme_color": "#1a0b0f",
+  "lang": "ko",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

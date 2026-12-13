@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보 처리 안내 · 메리츠 매직스플릿</title>
+<style>
+body{background:#100a0d;color:#efe7ea;font-family:"Pretendard",-apple-system,"Noto Sans KR",sans-serif;
+line-height:1.75;margin:0;padding:32px 18px 60px}
+main{max-width:720px;margin:0 auto}
+h1{font-size:22px;margin:0 0 6px}
+h2{font-size:15px;margin:26px 0 6px;color:#ffb3bd}
+p,li{font-size:14px;color:#c3c9d8}
+code{background:rgba(255,255,255,.08);padding:1px 5px;border-radius:5px;font-size:.9em}
+.muted{color:#8d96ad;font-size:12.5px}
+a{color:#e2384f}
+</style>
+</head>
+<body>
+<main>
+<h1>개인정보 처리 안내</h1>
+<p class="muted">메리츠 매직스플릿 차수 대시보드 · 최종 수정 2026-12-13</p>
+
+<h2>1. 이 앱이 서버에 보내는 것</h2>
+<p>없습니다. 이 사이트는 정적 페이지이며 자체 서버가 없습니다. 차수·수수료·체결 기록은
+사용자의 브라우저(localStorage)에만 저장됩니다.</p>
+
+<h2>2. GitHub 연결을 켠 경우</h2>
+<p>사용자가 직접 입력한 GitHub PAT 로 GitHub API 를 호출해, 본인의 비공개 저장소에 있는
+<code>config/settings.json</code>, <code>state/positions.json</code> 을 읽고 씁니다.
+- 토큰은 그 브라우저에만 저장되고 제3자 서버로 전송되지 않습니다.
+- 저장소를 비공개로 두는 한 보유 종목·수량은 공개되지 않습니다.
+- 설정에서 토큰을 지우면 브라우저 저장소에서도 삭제됩니다.</p>
+
+<h2>3. 메리츠증권 API 키</h2>
+<p>이 웹사이트에는 메리츠 앱키(App Key / App Secret)가 없습니다. 실제 주문은 사용자의 비공개
+엔진 저장소 GitHub Actions 안에서 Secrets 로만 사용됩니다.</p>
+<p>메리츠증권 Open API 에는 모의투자 서버가 없어, 앱키에 묶인 계좌가 곧 실계좌입니다.
+이 앱은 주문 없이 기록만 남기는 <code>DRY_RUN</code> 이 기본값이며, 실주문은 비공개 저장소의
+Variables 세 가지(<code>DRY_RUN=false</code>, <code>REAL_TRADING_ENABLED=true</code>,
+<code>MAX_CAPITAL_USD</code>)가 모두 갖춰져야만 나갑니다.</p>
+
+<h2>4. 수집하지 않는 것</h2>
+<p>이름·전화번호·위치·광고 식별자·방문 기록을 수집하지 않으며, 광고·분석 스크립트를 넣지 않았습니다.</p>
+
+<h2>5. 체결 알림</h2>
+<p>엔진은 체결이 생기면 사용자의 비공개 저장소에 GitHub Issue 를 만들고(하루 1개) 댓글로 이어 붙입니다.
+그 이슈의 알림 메일은 GitHub 계정 설정을 따릅니다. 텔레그램·웹훅·메일을 쓰는 경우 해당 값도
+비공개 저장소 Secrets 에만 있습니다.</p>
+
+<h2>6. 문의</h2>
+<p>저장소 이슈로 남겨 주세요: <a href="https://github.com/at6dole3-cmyk/meritz-magic-split">github.com/at6dole3-cmyk/meritz-magic-split</a></p>
+</main>
+</body>
+</html>
