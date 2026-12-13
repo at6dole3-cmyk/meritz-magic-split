@@ -141,7 +141,7 @@ code {
 .btn.ghost { background: transparent; }
 .btn.ghost:hover { background: var(--surface-2); }
 .btn.primary {
-  background: linear-gradient(135deg, #8b5cf6, #ec4899); border-color: transparent; color: #fff;
+  background: linear-gradient(135deg, #d91e36, #ff7a59); border-color: transparent; color: #fff;
   box-shadow: 0 8px 22px rgba(139, 92, 246, .28);
 }
 .btn.primary:hover { filter: brightness(1.06); }
@@ -305,7 +305,7 @@ table.mx { border-collapse: separate; border-spacing: 0; width: max-content; min
   border: 0; background: transparent; color: var(--muted); font-weight: 800; font-size: 12px;
   padding: 7px 12px;
 }
-.switchbtn button.on { background: linear-gradient(135deg, #8b5cf6, #ec4899); color: #fff; }
+.switchbtn button.on { background: linear-gradient(135deg, #d91e36, #ff7a59); color: #fff; }
 
 .steps { display: grid; gap: 6px; }
 .step {
