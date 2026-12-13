@@ -43,8 +43,8 @@
       "note": "나스닥100 대표 · 1차 금액은 1주 값 기준"
     },
     {
-      "symbol": "QQQM",
-      "name": "인베스코 QQQM ETF",
+      "symbol": "SOXX",
+      "name": "iShares 반도체 ETF",
       "exchange": "NASD",
       "auto": true,
       "enabled": true,
@@ -59,7 +59,7 @@
         "mode": "market",
         "price": null
       },
-      "note": "QQQ 저보수 버전 · 1차 금액은 1주 값 기준"
+      "note": "미국 반도체 대표 · 1차 금액은 1주 값 기준"
     },
     {
       "symbol": "SPY",
