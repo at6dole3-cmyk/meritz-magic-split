@@ -43,7 +43,7 @@
       "first_amount_usd": 700,
       "step_factor": 1.0,
       "first_entry": {
-        "mode": "market",
+        "mode": "manual",
         "price": null
       },
       "note": "나스닥100 대표 · 1차 금액은 1주 값 기준"
@@ -62,7 +62,7 @@
       "first_amount_usd": 300,
       "step_factor": 1.0,
       "first_entry": {
-        "mode": "market",
+        "mode": "manual",
         "price": null
       },
       "note": "미국 반도체 대표 · 1차 금액은 1주 값 기준"
@@ -81,7 +81,7 @@
       "first_amount_usd": 750,
       "step_factor": 1.0,
       "first_entry": {
-        "mode": "market",
+        "mode": "manual",
         "price": null
       },
       "note": "M 모드(알림만) · 1차 금액은 1주 값 기준"
@@ -100,7 +100,7 @@
       "first_amount_usd": 200,
       "step_factor": 1.0,
       "first_entry": {
-        "mode": "market",
+        "mode": "manual",
         "price": null
       },
       "note": "배당 방어형 · 1차 금액은 1주 값 기준"
@@ -119,7 +119,7 @@
       "first_amount_usd": 200,
       "step_factor": 1.0,
       "first_entry": {
-        "mode": "market",
+        "mode": "manual",
         "price": null
       },
       "note": "1차 금액은 1주 값 기준"
