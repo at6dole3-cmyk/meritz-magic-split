@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>메리츠 매직스플릿 · 뷰포트 미리보기</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #f2eef0; font-family: system-ui, sans-serif; }
+  .wrap { padding: 16px; }
+  .label { font-size: 12px; color: #7a6a70; margin: 0 0 6px; letter-spacing: .02em; }
+  iframe { border: 0; display: block; background: #100a0d; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="label" id="label">미리보기</p>
+  <iframe id="frame" src="../index.html" title="메리츠 매직스플릿"></iframe>
+</div>
+<script>
+  var q = new URLSearchParams(location.search);
+  var w = parseInt(q.get('w') || '390', 10);
+  var h = parseInt(q.get('h') || '844', 10);
+  var f = document.getElementById('frame');
+  f.width = w; f.height = h;
+  f.style.width = w + 'px'; f.style.height = h + 'px';
+  document.getElementById('label').textContent = w + ' × ' + h + ' · ' + 'https://at6dole3-cmyk.github.io/meritz-magic-split/';
+</script>
+</body>
+</html>
