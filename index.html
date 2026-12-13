@@ -732,7 +732,7 @@
     var cfg = data.settings || { symbols: [], fees: {}, safety: {}, mode: {} };
     var pos = data.positions || { symbols: {}, totals: {}, history: [] };
     var tot = pos.totals || {};
-    var mode = pos.mode || cfg.mode || {};
+    var mode = cfg.mode || pos.mode || {};
     var isDry = mode.dry_run !== false;
 
     var titles = { balance: '메리츠 <span class="split-red">스플릿</span>', steps: "차수 정보", history: "매매 내역", auto: "자동 매매 내역", more: "설정 · 더보기" };
