@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updated_at": "2026-12-13T21:00:14+09:00",
+  "updated_at": "2026-12-13T22:20:55+09:00",
   "mode": {
     "env": "REAL",
-    "dry_run": false,
+    "dry_run": true,
     "run_mode": "live-data"
   },
   "cash_usd": 0.0,
