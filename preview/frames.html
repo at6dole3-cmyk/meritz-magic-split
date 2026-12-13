@@ -20,6 +20,8 @@
   var w = parseInt(q.get('w') || '390', 10);
   var h = parseInt(q.get('h') || '844', 10);
   var f = document.getElementById('frame');
+  var bust = q.get('v') || '';
+  f.src = '../index.html' + (bust ? ('?v=' + encodeURIComponent(bust)) : '');
   f.width = w; f.height = h;
   f.style.width = w + 'px'; f.style.height = h + 'px';
   document.getElementById('label').textContent = w + ' × ' + h + ' · ' + 'https://at6dole3-cmyk.github.io/meritz-magic-split/';
