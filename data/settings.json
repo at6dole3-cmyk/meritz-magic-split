@@ -6,8 +6,8 @@
     "dry_run": true
   },
   "fees": {
-    "buy_pct": 0.25,
-    "sell_pct": 0.25,
+    "buy_pct": 0.05,
+    "sell_pct": 0.05,
     "sec_pct": 0.00206,
     "extra_sell_pct": 0.0
   },
