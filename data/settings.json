@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-13T11:00:00+09:00",
+  "mode": {
+    "env": "REAL",
+    "dry_run": true
+  },
+  "fees": {
+    "buy_pct": 0.25,
+    "sell_pct": 0.25,
+    "sec_pct": 0.00206,
+    "extra_sell_pct": 0.0
+  },
+  "safety": {
+    "max_capital_usd": 5000,
+    "simulated_cash_usd": 5000,
+    "max_orders_per_run": 10,
+    "min_order_usd": 20
+  },
+  "price_buffer_pct": 0.3,
+  "notify_events": [
+    "buy",
+    "sell"
+  ],
+  "symbols": [
+    {
+      "symbol": "QQQ",
+      "name": "인베스코 QQQ ETF",
+      "exchange": "NASD",
+      "auto": true,
+      "enabled": true,
+      "drop_pct": 2.0,
+      "base_mode": "prev",
+      "target_pct": 3.0,
+      "max_step": 5,
+      "sizing": "amount",
+      "first_amount_usd": 700,
+      "step_factor": 1.0,
+      "first_entry": {
+        "mode": "market",
+        "price": null
+      },
+      "note": "나스닥100 대표 · 1차 금액은 1주 값 기준"
+    },
+    {
+      "symbol": "QQQM",
+      "name": "인베스코 QQQM ETF",
+      "exchange": "NASD",
+      "auto": true,
+      "enabled": true,
+      "drop_pct": 2.0,
+      "base_mode": "prev",
+      "target_pct": 3.0,
+      "max_step": 5,
+      "sizing": "amount",
+      "first_amount_usd": 300,
+      "step_factor": 1.0,
+      "first_entry": {
+        "mode": "market",
+        "price": null
+      },
+      "note": "QQQ 저보수 버전 · 1차 금액은 1주 값 기준"
+    },
+    {
+      "symbol": "SPY",
+      "name": "SPDR S&P 500 ETF",
+      "exchange": "AMEX",
+      "auto": false,
+      "enabled": true,
+      "drop_pct": 2.0,
+      "base_mode": "prev",
+      "target_pct": 3.0,
+      "max_step": 5,
+      "sizing": "amount",
+      "first_amount_usd": 750,
+      "step_factor": 1.0,
+      "first_entry": {
+        "mode": "market",
+        "price": null
+      },
+      "note": "M 모드(알림만) · 1차 금액은 1주 값 기준"
+    },
+    {
+      "symbol": "SCHD",
+      "name": "슈왑 미국 배당주 ETF",
+      "exchange": "AMEX",
+      "auto": true,
+      "enabled": true,
+      "drop_pct": 1.5,
+      "base_mode": "prev",
+      "target_pct": 2.5,
+      "max_step": 5,
+      "sizing": "amount",
+      "first_amount_usd": 200,
+      "step_factor": 1.0,
+      "first_entry": {
+        "mode": "market",
+        "price": null
+      },
+      "note": "배당 방어형 · 1차 금액은 1주 값 기준"
+    },
+    {
+      "symbol": "MAGS",
+      "name": "라운드힐 매그니피센트7 ETF",
+      "exchange": "AMEX",
+      "auto": true,
+      "enabled": true,
+      "drop_pct": 2.5,
+      "base_mode": "prev",
+      "target_pct": 4.0,
+      "max_step": 5,
+      "sizing": "amount",
+      "first_amount_usd": 200,
+      "step_factor": 1.0,
+      "first_entry": {
+        "mode": "market",
+        "price": null
+      },
+      "note": "1차 금액은 1주 값 기준"
+    }
+  ]
+}

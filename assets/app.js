@@ -301,6 +301,9 @@
     if (S.mode === 'demo') {
       badge.textContent = 'DEMO';
       badge.className = 'badge badge-demo';
+    } else if (S.mode === 'snapshot') {
+      badge.textContent = dry ? '실제 · 조회전용' : '실제 · 스냅샷';
+      badge.className = 'badge badge-dry';
     } else if (!dry) {
       badge.textContent = '실주문 · ARM';
       badge.className = 'badge badge-real';
@@ -308,11 +311,13 @@
       badge.textContent = '실계좌 · DRY_RUN';
       badge.className = 'badge badge-paper';
     }
-    $('#footMode').textContent = S.mode === 'demo' ? 'DEMO · 브라우저 저장' : 'GitHub · ' + S.gh.repo;
+    $('#footMode').textContent = S.mode === 'demo' ? 'DEMO · 브라우저 저장' : (S.mode === 'snapshot' ? '실제 스냅샷 · 조회전용' : 'GitHub · ' + S.gh.repo);
 
     var src = $('#sourceLine');
     if (S.mode === 'demo') {
       src.textContent = '데모 데이터 · 눌러서 연습하세요';
+    } else if (S.mode === 'snapshot') {
+      src.textContent = '엔진 실제 기록' + (S.positions && S.positions.updated_at ? ' · ' + fmtTime(S.positions.updated_at) + ' 기준' : '');
     } else {
       src.textContent = S.gh.repo.split('/').pop() + (S.lastSync ? ' · ' + fmtTime(S.lastSync) + ' 동기화' : '');
     }
@@ -1195,10 +1200,27 @@
     bind();
     renderAll();
 
-    // GitHub 설정이 저장돼 있으면 조용히 최신 상태를 가져온다
+    // GitHub 설정이 저장돼 있으면 조용히 최신 상태를 가져오고, 없으면 실제 엔진 스냅샷을 불러온다
     if (gh.ready()) {
       ghPull(true).catch(function () { /* 데모 유지 */ });
+    } else {
+      loadPublicSnapshot();
     }
+  }
+
+  async function loadPublicSnapshot() {
+    try {
+      var ts = Date.now();
+      var r1 = await fetch('data/settings.json?t=' + ts, { cache: 'no-store' });
+      var r2 = await fetch('data/positions.json?t=' + ts, { cache: 'no-store' });
+      if (!r1.ok || !r2.ok) return;
+      var sJson = await r1.json();
+      var pJson = await r2.json();
+      S.settings = M.normalizeSettings(sJson);
+      S.positions = M.normalizeState(pJson, S.settings);
+      S.mode = 'snapshot';
+      renderAll();
+    } catch (e) { /* 무시 */ }
   }
 
   document.addEventListener('DOMContentLoaded', init);
