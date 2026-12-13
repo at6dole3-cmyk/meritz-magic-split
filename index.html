@@ -349,7 +349,7 @@
     </div>
     <div class="top-actions">
       <button type="button" class="btn-order" id="btnOpenOrder">주문</button>
-      <button type="button" class="icon-btn" id="btnSwitchTab" title="잔고/차수 전환">⇅</button>
+      <button type="button" class="icon-btn" id="btnSwitchTab" title="국내장 스플릿 이동" style="font-size:11px;font-weight:800;width:auto;padding:0 7px">KR ↗</button>
       <button type="button" class="icon-btn" id="btnRefresh" title="새로고침">⟳</button>
     </div>
   </header>
@@ -1174,7 +1174,7 @@
     renderAll();
   }
   document.querySelectorAll(".nav-btn").forEach(function (b) { b.addEventListener("click", function () { switchView(b.dataset.view); }); });
-  document.getElementById("btnSwitchTab").addEventListener("click", function () { switchView(state.view === "balance" ? "steps" : "balance"); });
+  document.getElementById("btnSwitchTab").addEventListener("click", function () { window.location.href = "https://at6dole3-cmyk.github.io/meritz-kr-magic-split/"; });
   document.getElementById("btnGoSettings1").addEventListener("click", function () { switchView("more"); });
   document.getElementById("btnGoSettings2").addEventListener("click", function () { switchView("more"); });
   document.getElementById("stepMetric").value = state.metric;
