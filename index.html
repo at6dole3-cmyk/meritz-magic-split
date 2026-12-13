@@ -1015,11 +1015,14 @@
 
     for (var i = 1; i <= totalRows; i++) {
       var isDisabled = i >= maxN;
-      var amt = Math.round(c.first_amount_usd * Math.pow(c.step_factor || 1, i - 1));
+      var baseAmt = Number(c.first_amount_usd || c.amount_usd || 700);
+      var amt = (c.step_amounts && c.step_amounts[i - 1] != null) ? c.step_amounts[i - 1] : Math.round(baseAmt * Math.pow(c.step_factor || 1, i - 1));
+      var drp = (c.step_drops && c.step_drops[i - 1] != null) ? c.step_drops[i - 1] : c.drop_pct;
+      var tgt = (c.step_targets && c.step_targets[i - 1] != null) ? c.step_targets[i - 1] : c.target_pct;
       html += '<div class="cfg-step-line ' + (isDisabled ? 'disabled' : '') + '">' +
         '<span class="st-lbl">' + i + '차</span>' +
         '<div class="st-drop-box">' +
-          '<input class="drop sc-drop" type="number" step="0.1" value="-' + c.drop_pct + '" ' + (isDisabled ? 'disabled' : '') + '>' +
+          '<input class="drop sc-drop" type="number" step="0.1" value="-' + Math.abs(Number(drp || 0)) + '" ' + (isDisabled ? 'disabled' : '') + '>' +
           '<span>%하락시, ' + (i + 1) + '차매수</span>' +
         '</div>' +
         '<div class="st-amt-box">' +
@@ -1027,7 +1030,7 @@
         '</div>' +
         '<div class="st-tgt-box">' +
           '<span style="font-weight:700;margin-right:2px">' + (i + 1) + '차</span>' +
-          '<input class="tgt sc-tgt" type="number" step="0.1" value="' + c.target_pct + '" ' + (isDisabled ? 'disabled' : '') + '>' +
+          '<input class="tgt sc-tgt" type="number" step="0.1" value="' + tgt + '" ' + (isDisabled ? 'disabled' : '') + '>' +
           '<span>%수익시 청산</span>' +
         '</div></div>';
     }

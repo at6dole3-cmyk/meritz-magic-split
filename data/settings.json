@@ -1,7 +1,7 @@
 {
   "version": 1,
   "account_masked": "****6634",
-  "updated_at": "2026-12-13T23:18:30+09:00",
+  "updated_at": "2026-12-13T23:26:38+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": true
@@ -37,7 +37,6 @@
       "auto": true,
       "max_step": 7,
       "sizing": "amount",
-      "amount_usd": 700.0,
       "qty": 1,
       "drop_pct": 3.5,
       "target_pct": 4.0,
@@ -45,7 +44,9 @@
       "first_entry": {
         "mode": "manual",
         "price": null
-      }
+      },
+      "first_amount_usd": 700.0,
+      "step_factor": 1.0
     },
     {
       "symbol": "SCHD",
@@ -54,7 +55,6 @@
       "auto": true,
       "max_step": 7,
       "sizing": "amount",
-      "amount_usd": 700.0,
       "qty": 1,
       "drop_pct": 2.5,
       "target_pct": 3.0,
@@ -62,7 +62,9 @@
       "first_entry": {
         "mode": "manual",
         "price": null
-      }
+      },
+      "first_amount_usd": 700.0,
+      "step_factor": 1.0
     }
   ],
   "cash_parking": {
