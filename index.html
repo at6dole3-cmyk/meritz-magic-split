@@ -1038,24 +1038,33 @@
     openModal("symCfgModal");
   }
 
+  async function putGitHubFile(repo, path, contentObj, pat) {
+    var url = "https://api.github.com/repos/at6dole3-cmyk/" + repo + "/contents/" + path;
+    var g = await fetch(url, { headers: { Authorization: "Bearer " + pat } });
+    if (!g.ok) return false;
+    var meta = await g.json();
+    var body = btoa(unescape(encodeURIComponent(JSON.stringify(contentObj, null, 2) + "\n")));
+    var p = await fetch(url, {
+      method: "PUT",
+      headers: { Authorization: "Bearer " + pat, "Content-Type": "application/json" },
+      body: JSON.stringify({ message: "chore(settings): update via web UI", content: body, sha: meta.sha })
+    });
+    return p.ok;
+  }
+
   async function saveSettingsToGitHub(newSettings) {
+    newSettings.updated_at = new Date().toISOString();
     localStorage.setItem(LS_CFG, JSON.stringify(newSettings));
     var pat = localStorage.getItem(LS_PAT);
     if (!pat) {
-      toast("웹 브라우저에 저장됐습니다. (GitHub PAT 등록 시 엔진에도 바로 반영)");
+      toast("웹 브라우저에 저장됐습니다. (GitHub PAT 등록 시 엔진에도 영구 반영)");
       return;
     }
     try {
-      var url = "https://api.github.com/repos/at6dole3-cmyk/meritz-magic-split-engine/contents/config/settings.json";
-      var g = await fetch(url, { headers: { Authorization: "Bearer " + pat } });
-      var meta = await g.json();
-      var body = btoa(unescape(encodeURIComponent(JSON.stringify(newSettings, null, 2) + "\n")));
-      var p = await fetch(url, {
-        method: "PUT",
-        headers: { Authorization: "Bearer " + pat, "Content-Type": "application/json" },
-        body: JSON.stringify({ message: "chore(settings): update via web UI", content: body, sha: meta.sha })
-      });
-      if (p.ok) toast("엔진 저장소에 바로 반영했습니다!");
+      var ok1 = await putGitHubFile("meritz-magic-split-engine", "config/settings.json", newSettings, pat);
+      var ok2 = await putGitHubFile("meritz-magic-split", "data/settings.json", newSettings, pat);
+      if (ok1 && ok2) toast("엔진과 웹 저장소에 모두 저장했습니다!");
+      else if (ok1 || ok2) toast("일부 저장소만 반영됐습니다. (토큰 권한 확인)");
       else toast("저장소 반영 실패 (토큰 권한 확인)");
     } catch (e) {
       toast("저장소 통신 오류");
@@ -1074,6 +1083,11 @@
     if (t1) c.target_pct = Math.abs(Number(t1.value || c.target_pct));
     if (a1) c.first_amount_usd = Number(a1.value || c.first_amount_usd);
     data.settings.updated_at = new Date().toISOString();
+    var badge = document.getElementById("scBadge");
+    if (badge) {
+      badge.textContent = c.auto ? "A" : "M";
+      badge.className = "auto-badge " + (c.auto ? "" : "m");
+    }
     renderAll();
     await saveSettingsToGitHub(data.settings);
   });
@@ -1167,7 +1181,17 @@
         fetch("data/positions.json?t=" + ts, { cache: "no-store" })
       ]);
       if (r1.ok && r2.ok) {
-        data.settings = await r1.json();
+        var srvSettings = await r1.json();
+        try {
+          var localRaw = localStorage.getItem(LS_CFG);
+          if (localRaw) {
+            var localCfg = JSON.parse(localRaw);
+            var srvT = Date.parse(srvSettings.updated_at || "") || 0;
+            var locT = Date.parse(localCfg.updated_at || "") || 0;
+            if (locT > srvT) srvSettings = localCfg;
+          }
+        } catch (e) {}
+        data.settings = srvSettings;
         data.positions = await r2.json();
         renderAll();
         return true;
