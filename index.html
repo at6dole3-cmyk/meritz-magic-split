@@ -637,6 +637,13 @@
         <label style="margin-left:8px"><input type="checkbox" id="scAutoSellChk" checked> <span class="txt-blue">자동매도</span></label>
         <select class="metric-select" style="padding:3px 8px;font-size:12px"><option>지정가</option><option>시장가</option></select>
       </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;padding:7px 10px;background:#f1f5f9;border-bottom:1px solid var(--line);font-size:11px;white-space:nowrap">
+        <span style="font-weight:800;color:var(--text)">일괄</span>
+        <span>하락<input id="batchDrop" type="number" step="0.1" value="-5" style="width:36px;padding:3px 2px;border:1px solid var(--line);border-radius:5px;text-align:center;font-weight:700;color:#2563eb;font-size:11px;margin-left:2px">%</span>
+        <span>금액<input id="batchAmt" type="number" step="10" value="1000" style="width:50px;padding:3px 2px;border:1px solid var(--line);border-radius:5px;text-align:center;font-weight:700;font-size:11px;margin-left:2px">$</span>
+        <span>익절<input id="batchTgt" type="number" step="0.1" value="5" style="width:36px;padding:3px 2px;border:1px solid var(--line);border-radius:5px;text-align:center;font-weight:700;color:var(--red);font-size:11px;margin-left:2px">%</span>
+        <button type="button" id="btnBatchApply" style="border:none;background:#475569;color:#fff;border-radius:6px;padding:4px 8px;font-size:11px;font-weight:700;cursor:pointer">일괄적용</button>
+      </div>
       <div class="cfg-steps-list" id="scRows"></div>
       <div class="cfg-booster-card">
         <div class="head">
@@ -985,7 +992,7 @@
           '<span>%하락시, ' + (i + 1) + '차매수</span>' +
         '</div>' +
         '<div class="st-amt-box">' +
-          '<input class="amt sc-amt" type="number" step="10" value="' + amt.toLocaleString() + '" ' + (isDisabled ? 'disabled' : '') + '>' +
+          '<input class="amt sc-amt" type="number" step="10" value="' + amt + '" ' + (isDisabled ? 'disabled' : '') + '>' +
         '</div>' +
         '<div class="st-tgt-box">' +
           '<span style="font-weight:700;margin-right:2px">' + (i + 1) + '차</span>' +
@@ -1012,8 +1019,22 @@
     badge.className = "auto-badge " + (c.auto ? "" : "m");
     document.getElementById("scMaxStep").value = String(c.max_step || 5);
     document.querySelectorAll('input[name="scAuto"]').forEach(function (r) { r.checked = (r.value === String(!!c.auto)); });
+    document.getElementById("batchDrop").value = "-" + c.drop_pct;
+    document.getElementById("batchAmt").value = c.first_amount_usd;
+    document.getElementById("batchTgt").value = c.target_pct;
     renderSymCfgRows(c);
     document.getElementById("scMaxStep").onchange = function () { renderSymCfgRows(c); };
+    document.getElementById("btnBatchApply").onclick = function () {
+      var d = document.getElementById("batchDrop").value;
+      var a = document.getElementById("batchAmt").value;
+      var t = document.getElementById("batchTgt").value;
+      var t1 = document.getElementById("scTgt1");
+      if (t1 && t !== "") t1.value = t;
+      document.querySelectorAll(".sc-drop").forEach(function (el) { if (!el.disabled && d !== "") el.value = d; });
+      document.querySelectorAll(".sc-amt").forEach(function (el) { if (!el.disabled && a !== "") el.value = a; });
+      document.querySelectorAll(".sc-tgt").forEach(function (el) { if (!el.disabled && t !== "") el.value = t; });
+      toast("모든 차수에 일괄 적용했습니다. 저장을 누르면 반영됩니다.");
+    };
     openModal("symCfgModal");
   }
 
