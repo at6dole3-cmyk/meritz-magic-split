@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-13T23:29:42+09:00",
+  "updated_at": "2026-12-13T23:32:07+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": true,
@@ -17,12 +17,12 @@
     "symbols": 3.0
   },
   "symbols": {
-    "SCHG": {
-      "symbol": "SCHG",
-      "name": "미국 대형성장주 ETF (Schwab)",
-      "price": 31.63,
-      "prev_close": 31.32,
-      "change_pct": 0.99,
+    "QQQM": {
+      "symbol": "QQQM",
+      "name": "나스닥 100 ETF (Invesco Mini)",
+      "price": 263.72,
+      "prev_close": 260.51,
+      "change_pct": 1.23,
       "first_base_price": null,
       "started": false,
       "total_qty": 0,
@@ -32,7 +32,7 @@
       "pnl_usd": 0.0,
       "return_pct": 0.0,
       "realized_pnl_usd": 0.0,
-      "last_run_at": "2026-12-13T23:15:51+09:00",
+      "last_run_at": "2026-12-13T23:32:07+09:00",
       "steps": []
     },
     "SCHD": {
