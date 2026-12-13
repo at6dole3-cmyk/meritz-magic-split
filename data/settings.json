@@ -3,7 +3,7 @@
   "updated_at": "2026-12-13T11:00:00+09:00",
   "mode": {
     "env": "REAL",
-    "dry_run": false
+    "dry_run": true
   },
   "fees": {
     "buy_pct": 0.05,
