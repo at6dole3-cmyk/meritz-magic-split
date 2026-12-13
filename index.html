@@ -363,27 +363,39 @@
     <div id="histList"></div>
   </section>
 
-  <!-- 4. 자동매매 뷰 -->
+  <!-- 4. 자동매매 내역 뷰 -->
   <section class="view" id="view-auto">
-    <div class="pad-box">
-      <div class="card">
-        <h3>자동매매 상태</h3>
-        <div class="bal-row" style="margin-bottom:8px">
-          <span class="bal-lbl">운용 모드</span>
-          <strong id="autoModeText">실주문 준비 (1차수 수동 진입)</strong>
-        </div>
-        <div class="bal-row" style="margin-bottom:10px">
-          <span class="bal-lbl">주문 가능 시간</span>
-          <strong>미국 정규장 (월~금 NY 09:30~16:00)</strong>
-        </div>
-        <div class="btn-row">
-          <a class="btn primary full" href="https://github.com/at6dole3-cmyk/meritz-magic-split-engine/actions" target="_blank" rel="noopener">GitHub Actions 실행 현황 보기</a>
-        </div>
-      </div>
-      <div class="card">
-        <h3>종목별 설정 (눌러서 바로 수정)</h3>
-        <div id="autoSymList"></div>
-      </div>
+    <div class="info-section" style="display:flex;align-items:center;gap:10px">
+      <select id="autoRange" class="metric-select" style="min-width:120px">
+        <option value="2">최근 2일</option>
+        <option value="1">오늘</option>
+        <option value="7">최근 7일</option>
+        <option value="0">전체</option>
+      </select>
+      <button type="button" class="btn primary" id="btnAutoSearch" style="padding:7px 20px">조회</button>
+    </div>
+    <div class="tbl-wrap">
+      <table class="ms-table" style="font-size:12px">
+        <thead>
+          <tr>
+            <th style="text-align:center;position:static">날짜</th>
+            <th style="text-align:center">종목명</th>
+            <th style="text-align:center">구분</th>
+            <th style="text-align:center">차수</th>
+            <th style="text-align:center">수량</th>
+            <th style="text-align:center">주문타입</th>
+          </tr>
+          <tr>
+            <th style="text-align:center;position:static">도달수익</th>
+            <th style="text-align:center">감지수익</th>
+            <th style="text-align:center">체결</th>
+            <th style="text-align:center">주문차수</th>
+            <th style="text-align:center">결과</th>
+            <th style="text-align:center">메시지</th>
+          </tr>
+        </thead>
+        <tbody id="autoLogTbody"></tbody>
+      </table>
     </div>
   </section>
 
@@ -407,6 +419,12 @@
         <label class="field"><span>GitHub PAT (입력 시 웹에서 저장소에 바로 저장)</span><input id="fGhPat" type="password" placeholder="ghp_..."></label>
         <div class="btn-row">
           <button type="button" class="btn gray full" id="btnSavePat">토큰 저장</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>엔진 실행 현황</h3>
+        <div class="btn-row" style="margin-top:4px">
+          <a class="btn primary full" href="https://github.com/at6dole3-cmyk/meritz-magic-split-engine/actions" target="_blank" rel="noopener">GitHub Actions 실행 로그 보기</a>
         </div>
       </div>
     </div>
@@ -612,7 +630,7 @@
     var mode = pos.mode || cfg.mode || {};
     var isDry = mode.dry_run !== false;
 
-    var titles = { balance: '메리츠 <span class="split-red">스플릿</span>', steps: "차수 정보", history: "매매 내역", auto: "자동매매", more: "설정 · 더보기" };
+    var titles = { balance: '메리츠 <span class="split-red">스플릿</span>', steps: "차수 정보", history: "매매 내역", auto: "자동 매매 내역", more: "설정 · 더보기" };
     document.getElementById("headerTitle").innerHTML = titles[state.view] || "메리츠 스플릿";
     document.getElementById("tickerBar").style.display = state.view === "balance" ? "flex" : "none";
     document.getElementById("topModeLabel").textContent = isDry ? "조회전용(DRY_RUN)" : "실주문 ON";
@@ -707,11 +725,38 @@
         '<div class="num" style="text-align:right"><strong>' + h.qty + '주 · ' + fUsd(h.price) + '</strong></div></div>';
     }).join("") : '<div class="empty-state">아직 체결된 매매 내역이 없습니다.</div>';
 
-    document.getElementById("autoSymList").innerHTML = symCfgs.map(function (c) {
-      return '<div class="bal-row" data-cfg-sym="' + c.symbol + '" style="padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer">' +
-        '<span><strong>' + c.symbol + '</strong> · -' + c.drop_pct + '% / +' + c.target_pct + '% (' + (c.max_step || 5) + '차)</span>' +
-        '<span class="auto-badge ' + (c.auto ? '' : 'm') + '">' + (c.auto ? 'A' : 'M') + '</span></div>';
-    }).join("");
+    var logs = (pos.auto_logs && pos.auto_logs.length) ? pos.auto_logs : (pos.history || []);
+    var days = Number(document.getElementById("autoRange").value || 2);
+    if (days > 0) {
+      var cutoff = Date.now() - days * 86400000;
+      logs = logs.filter(function (l) { var t = Date.parse(l.at || ""); return !t || t >= cutoff; });
+    }
+    var symNameMap = {};
+    symCfgs.forEach(function (c) { symNameMap[c.symbol] = c.name || c.symbol; });
+    document.getElementById("autoLogTbody").innerHTML = logs.length ? logs.map(function (l) {
+      var dt = (l.at || "").replace("T", " ").slice(0, 19);
+      var isBuy = l.side === "BUY";
+      var sideTxt = isBuy ? "매수" : "매도";
+      var sideCls = isBuy ? "up" : "down";
+      var reached = l.reached_pct != null ? Number(l.reached_pct).toFixed(2) + "%" : "-";
+      var trigger = l.trigger_pct != null ? Number(l.trigger_pct) + "%" : "-";
+      var statusOk = (l.status || "정상종료") === "정상종료";
+      return '<tr>' +
+        '<td style="position:static;text-align:center;font-weight:700">' + (dt || "-") + '</td>' +
+        '<td style="text-align:left;white-space:normal">' + (symNameMap[l.symbol] || l.symbol) + '</td>' +
+        '<td style="text-align:center;font-weight:700" class="' + sideCls + '">' + sideTxt + '</td>' +
+        '<td style="text-align:center">' + (l.step || "-") + '차</td>' +
+        '<td style="text-align:center">' + (l.qty || 0) + '주</td>' +
+        '<td style="text-align:center">' + (l.order_type || "지정가") + '</td>' +
+      '</tr><tr>' +
+        '<td style="position:static;text-align:center;font-weight:700" class="down">' + reached + '</td>' +
+        '<td style="text-align:center;font-weight:700" class="down">' + trigger + '</td>' +
+        '<td style="text-align:center">' + (l.filled_qty != null ? l.filled_qty : (l.qty || 0)) + '주</td>' +
+        '<td style="text-align:center">' + (l.order_step || l.step || "-") + '차</td>' +
+        '<td style="text-align:center"><span class="step-tag" style="background:' + (statusOk ? '#ffe4e6;color:var(--red)' : '#f1f5f9;color:var(--muted)') + '">' + (l.status || "정상종료") + '</span></td>' +
+        '<td style="text-align:left;white-space:normal;font-size:11px;color:var(--muted)">' + (l.message || (sideTxt + " 주문 전송 완료 되었습니다.")) + '</td>' +
+      '</tr>';
+    }).join("") : '<tr><td colspan="6" style="position:static;text-align:center;padding:40px 12px;color:var(--muted)">조회된 자동 매매 이력이 없습니다.</td></tr>';
 
     var fees = cfg.fees || {}, safety = cfg.safety || {};
     document.getElementById("fBuyFee").value = fees.buy_pct != null ? fees.buy_pct : 0.05;
@@ -938,10 +983,8 @@
       if (tr) openActionSheet(tr.dataset.sym);
     });
   });
-  document.getElementById("autoSymList").addEventListener("click", function (e) {
-    var row = e.target.closest("[data-cfg-sym]");
-    if (row) openSymCfg(row.dataset.cfgSym);
-  });
+  document.getElementById("btnAutoSearch").addEventListener("click", function () { renderAll(); toast("자동 매매 내역을 조회했습니다."); });
+  document.getElementById("autoRange").addEventListener("change", function () { renderAll(); });
 
   function switchView(v) {
     state.view = v;
