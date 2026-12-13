@@ -1212,7 +1212,37 @@
     }
   };
 
+  async function loadFromEnginePat() {
+    var pat = localStorage.getItem(LS_PAT) || "";
+    if (!pat) return false;
+    try {
+      var headers = { Authorization: "Bearer " + pat, Accept: "application/vnd.github.raw+json" };
+      var ts = Date.now();
+      var [r1, r2] = await Promise.all([
+        fetch("https://api.github.com/repos/at6dole3-cmyk/meritz-magic-split-engine/contents/config/settings.json?t=" + ts, { headers: headers, cache: "no-store" }),
+        fetch("https://api.github.com/repos/at6dole3-cmyk/meritz-magic-split-engine/contents/state/positions.json?t=" + ts, { headers: headers, cache: "no-store" })
+      ]);
+      if (r1.ok && r2.ok) {
+        var engCfg = await r1.json();
+        var engPos = await r2.json();
+        try {
+          var localRaw = localStorage.getItem(LS_CFG);
+          if (localRaw) {
+            var localCfg = JSON.parse(localRaw);
+            if ((Date.parse(localCfg.updated_at || "") || 0) > (Date.parse(engCfg.updated_at || "") || 0)) engCfg = localCfg;
+          }
+        } catch (e) {}
+        data.settings = engCfg;
+        data.positions = engPos;
+        renderAll();
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
   async function loadData() {
+    if (await loadFromEnginePat()) return true;
     try {
       var ts = Date.now();
       var [r1, r2] = await Promise.all([
@@ -1240,7 +1270,17 @@
   }
   document.getElementById("btnRefresh").onclick = async function () {
     this.classList.add("spin");
-    try { if (await loadData()) toast("최신 상태로 새로고침했습니다."); } finally { this.classList.remove("spin"); }
+    try {
+      var pat = localStorage.getItem(LS_PAT) || "";
+      if (pat) {
+        fetch("https://api.github.com/repos/at6dole3-cmyk/meritz-magic-split-engine/actions/workflows/meritz-split-trader.yml/dispatches", {
+          method: "POST",
+          headers: { Authorization: "Bearer " + pat, Accept: "application/vnd.github+json", "Content-Type": "application/json" },
+          body: JSON.stringify({ ref: "main", inputs: { action: "run", dry_run: String((data.settings.mode && data.settings.mode.dry_run) !== false) } })
+        }).catch(function () {});
+      }
+      if (await loadData()) toast(pat ? "메리츠 실시간 동기화 요청 + 새로고침 완료!" : "최신 상태로 새로고침했습니다.");
+    } finally { this.classList.remove("spin"); }
   };
 
   switchView(state.view);
