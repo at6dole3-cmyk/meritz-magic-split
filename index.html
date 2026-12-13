@@ -128,6 +128,24 @@
   td.step-cell.filled { background: var(--red-soft) !important; }
   td.step-cell.empty { color: #d1d5db; }
 
+  /* ── 자동 매매 내역 고정 6열 표 ── */
+  table.auto-log-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 11px; background: #fff; }
+  table.auto-log-table th {
+    background: var(--th-bg); color: #374151; font-weight: 700;
+    padding: 7px 2px; border: 1px solid #fff; text-align: center; white-space: nowrap;
+  }
+  table.auto-log-table td {
+    padding: 6px 3px; text-align: center; vertical-align: middle;
+    font-variant-numeric: tabular-nums; word-break: keep-all; overflow-wrap: break-word; line-height: 1.3;
+  }
+  table.auto-log-table tr.log-r1 td { padding-top: 9px; padding-bottom: 3px; border-bottom: none; }
+  table.auto-log-table tr.log-r2 td { padding-top: 3px; padding-bottom: 9px; border-bottom: 1px solid var(--line); }
+  .res-pill {
+    display: inline-block; padding: 3px 6px; border-radius: 6px; font-size: 10.5px; font-weight: 700; white-space: nowrap;
+  }
+  .res-pill.ok { background: #ffe4e6; color: #111827; }
+  .res-pill.cancel { background: #f1f5f9; color: #374151; }
+
   /* ── 뷰 & 카드 ── */
   .view { display: none; }
   .view.active { display: block; }
@@ -243,19 +261,71 @@
   .side-tag.buy { background: #ffe4e6; color: var(--red); }
   .side-tag.sell { background: #dbeafe; color: var(--loss); }
 
-  /* 매매설정 행 */
-  .cfg-ctrl { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
-  .cfg-row {
-    display: flex; align-items: center; gap: 4px; padding: 7px 0;
-    border-bottom: 1px solid #f3f4f6; font-size: 12px; flex-wrap: wrap;
+  /* 매매설정 행 (앱 디자인 100% 동일) */
+  .cfg-box { padding: 0; }
+  .cfg-header-band {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; background: #fff; border-bottom: 1px solid var(--line);
   }
-  .cfg-row input {
-    border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px;
-    font-size: 12.5px; font-weight: 700; text-align: center; width: 54px;
+  .cfg-header-band .left-title { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; }
+  .btn-load-cfg {
+    border: 1px solid var(--line); background: #fff; color: #1e6be6;
+    border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
   }
-  .cfg-row input.amt { width: 68px; color: var(--text); }
-  .cfg-row input.drop { color: var(--loss); }
-  .cfg-row input.tgt { color: var(--red); }
+  .cfg-control-card {
+    padding: 12px 14px; background: #fff; border-bottom: 1px solid var(--line);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center;
+  }
+  .cfg-control-card .left-group { display: flex; flex-direction: column; gap: 6px; }
+  .cfg-control-card .left-group label { font-size: 13px; font-weight: 700; color: var(--text); }
+  .cfg-control-card .left-group select {
+    border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 13px; font-weight: 700;
+  }
+  .cfg-control-card .right-group {
+    display: flex; flex-direction: column; gap: 6px; justify-content: center;
+  }
+  .cfg-control-card .right-group label {
+    display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .btn-cfg-save {
+    grid-column: span 2; border: none; background: #1e6be6; color: #fff;
+    border-radius: 8px; padding: 11px; font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .cfg-type-bar {
+    display: flex; align-items: center; gap: 14px; padding: 10px 14px;
+    background: #fff; border-bottom: 1px solid var(--line); font-size: 12.5px; font-weight: 700;
+  }
+  .cfg-type-bar label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+  .cfg-type-bar .txt-red { color: var(--red); }
+  .cfg-type-bar .txt-blue { color: #1e6be6; }
+
+  .cfg-steps-list { padding: 4px 14px 14px; background: #fff; }
+  .cfg-step-line {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: 12px; gap: 4px;
+  }
+  .cfg-step-line.disabled { opacity: 0.38; }
+  .cfg-step-line .st-lbl { font-weight: 800; min-width: 28px; }
+  .cfg-step-line .st-drop-box { display: flex; align-items: center; gap: 3px; }
+  .cfg-step-line .st-amt-box { display: flex; align-items: center; gap: 3px; }
+  .cfg-step-line .st-tgt-box { display: flex; align-items: center; gap: 3px; justify-content: flex-end; }
+  .cfg-step-line input {
+    border: 1px solid var(--line); border-radius: 6px; padding: 5px 4px;
+    font-size: 12px; font-weight: 700; text-align: center; background: #fff; font-variant-numeric: tabular-nums;
+  }
+  .cfg-step-line input.drop { width: 44px; color: #2563eb; }
+  .cfg-step-line input.amt { width: 62px; color: var(--text); }
+  .cfg-step-line input.tgt { width: 44px; color: var(--red); }
+
+  .cfg-booster-card {
+    margin-top: 10px; padding: 10px 14px; background: #fff; border-top: 1px solid var(--line);
+    font-size: 12px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .cfg-booster-card .head { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+  .cfg-booster-card .body-line { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .cfg-booster-card input {
+    border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; font-size: 12px; font-weight: 700; text-align: center;
+  }
 
   .seg-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--th-bg); padding: 4px; border-radius: 10px; margin-bottom: 12px; }
   .seg-2 button { border: none; background: transparent; padding: 8px; border-radius: 8px; font-weight: 700; cursor: pointer; color: var(--muted); }
@@ -374,24 +444,32 @@
       </select>
       <button type="button" class="btn primary" id="btnAutoSearch" style="padding:7px 20px">조회</button>
     </div>
-    <div class="tbl-wrap">
-      <table class="ms-table" style="font-size:12px">
+    <div>
+      <table class="auto-log-table">
+        <colgroup>
+          <col style="width:21%">
+          <col style="width:21%">
+          <col style="width:10%">
+          <col style="width:11%">
+          <col style="width:14%">
+          <col style="width:23%">
+        </colgroup>
         <thead>
           <tr>
-            <th style="text-align:center;position:static">날짜</th>
-            <th style="text-align:center">종목명</th>
-            <th style="text-align:center">구분</th>
-            <th style="text-align:center">차수</th>
-            <th style="text-align:center">수량</th>
-            <th style="text-align:center">주문타입</th>
+            <th>날짜</th>
+            <th>종목명</th>
+            <th>구분</th>
+            <th>차수</th>
+            <th>수량</th>
+            <th>주문타입</th>
           </tr>
           <tr>
-            <th style="text-align:center;position:static">도달수익</th>
-            <th style="text-align:center">감지수익</th>
-            <th style="text-align:center">체결</th>
-            <th style="text-align:center">주문차수</th>
-            <th style="text-align:center">결과</th>
-            <th style="text-align:center">메시지</th>
+            <th>도달수익</th>
+            <th>감지수익</th>
+            <th>체결</th>
+            <th>주문차수</th>
+            <th>결과</th>
+            <th>메시지</th>
           </tr>
         </thead>
         <tbody id="autoLogTbody"></tbody>
@@ -519,45 +597,65 @@
     <div class="sheet-top">
       <div class="sheet-top-left">
         <h2 id="scTitle">SOXX</h2>
+        <span class="btn-load-cfg" style="color:var(--muted);border-color:var(--line);font-size:11px" id="scCorpIntro">기업개요</span>
       </div>
       <div class="sheet-top-right">
-        <span class="num" id="scPrice">-</span>
-        <span class="num" id="scChg">-</span>
+        <span class="num up" id="scPrice">133.75</span>
+        <span class="num up" id="scChg">3.89%</span>
         <button type="button" class="icon-btn" data-close="symCfgModal">✕</button>
       </div>
     </div>
-    <div class="sheet-body">
-      <div class="cfg-ctrl">
-        <div style="display:flex;align-items:center;gap:6px">
-          <span class="auto-badge" id="scBadge">A</span>
-          <strong>자동매매 설정</strong>
+    <div class="sheet-body" style="padding:0">
+      <div class="cfg-header-band">
+        <div class="left-title">
+          <span class="auto-badge" id="scBadge" style="background:#1e6be6">A</span>
+          <span>자동매매 설정</span>
         </div>
-        <button type="button" class="btn primary" id="scSaveBtn" style="padding:7px 16px">저장</button>
+        <button type="button" class="btn-load-cfg" id="btnLoadCfg">📁 불러오기</button>
       </div>
-      <div class="cfg-ctrl" style="background:var(--bg-soft);padding:10px;border-radius:10px">
-        <label class="field" style="flex-direction:row;align-items:center;gap:6px">
-          <span>관리차수</span>
-          <select id="scMaxStep" class="metric-select">
+      <div class="cfg-control-card">
+        <div class="left-group">
+          <label>관리차수</label>
+          <select id="scMaxStep">
             <option value="5">5차</option>
             <option value="7">7차</option>
-            <option value="10">10차</option>
+            <option value="10" selected>10차</option>
+            <option value="12">12차</option>
             <option value="15">15차</option>
             <option value="20">20차</option>
           </select>
-        </label>
-        <div style="display:flex;gap:12px;font-weight:700;font-size:13px">
+        </div>
+        <div class="right-group">
           <label><input type="radio" name="scAuto" value="false"> 수동매매</label>
-          <label><input type="radio" name="scAuto" value="true"> 자동매매</label>
+          <label><input type="radio" name="scAuto" value="true" checked> 자동매매</label>
+        </div>
+        <button type="button" class="btn-cfg-save" id="scSaveBtn">저장</button>
+      </div>
+      <div class="cfg-type-bar">
+        <label><input type="checkbox" id="scAutoBuyChk" checked> <span class="txt-red">자동매수</span></label>
+        <select class="metric-select" style="padding:3px 8px;font-size:12px"><option>지정가</option><option>시장가</option></select>
+        <label style="margin-left:8px"><input type="checkbox" id="scAutoSellChk" checked> <span class="txt-blue">자동매도</span></label>
+        <select class="metric-select" style="padding:3px 8px;font-size:12px"><option>지정가</option><option>시장가</option></select>
+      </div>
+      <div class="cfg-steps-list" id="scRows"></div>
+      <div class="cfg-booster-card">
+        <div class="head">
+          <input type="checkbox" id="scBoosterChk"> <span>수익부스터</span>
+          <select class="metric-select" style="padding:2px 6px;font-size:11px"><option>지정가</option></select>
+        </div>
+        <div class="body-line">
+          <span>1차 수익 후</span>
+          <input type="number" value="-10" style="width:48px;color:#2563eb"> <span>%하락시, 1차 재 매수</span>
+          <input type="number" value="3000" style="width:64px"> <span>$</span>
+          <input type="number" value="30" style="width:44px"> <span>일간 감시</span>
         </div>
       </div>
-      <div style="font-size:12px;color:var(--muted);margin-bottom:8px">
-        1차는 <strong>수동진입</strong>이며, 아래 하락률/매수금액/익절률은 저장 시 반영됩니다.
-      </div>
-      <div id="scRows"></div>
     </div>
-    <div class="sheet-foot">
+    <div class="sheet-foot" style="grid-template-columns: repeat(5, 1fr);">
       <button type="button" class="buy-txt" id="scBtnBuy">매수</button>
       <button type="button" class="sell-txt" id="scBtnSell">매도</button>
+      <button type="button" style="color:#374151" id="scBtnNews">뉴스</button>
+      <button type="button" style="color:#374151" id="scBtnChart">차트</button>
       <button type="button" data-close="symCfgModal">닫기</button>
     </div>
   </div>
@@ -870,17 +968,30 @@
   }
 
   function renderSymCfgRows(c) {
-    var n = Number(document.getElementById("scMaxStep").value || 5);
-    var html = '<div class="cfg-row" style="justify-content:flex-end;color:var(--muted)">' +
-      '<span>1차 <strong>수동진입</strong> · 1차</span>' +
-      '<input class="tgt" id="scTgt1" type="number" step="0.1" value="' + c.target_pct + '"><span>% 수익시 청산</span></div>';
-    for (var i = 1; i < n; i++) {
-      var amt = Math.round(c.first_amount_usd * Math.pow(c.step_factor || 1, i));
-      html += '<div class="cfg-row">' +
-        '<span>' + i + '차</span>' +
-        '<input class="drop sc-drop" type="number" step="0.1" value="-' + c.drop_pct + '"><span>% 하락시, ' + (i + 1) + '차</span>' +
-        '<input class="amt sc-amt" type="number" step="10" value="' + amt + '"><span>$ ·</span>' +
-        '<input class="tgt sc-tgt" type="number" step="0.1" value="' + c.target_pct + '"><span>% 청산</span></div>';
+    var maxN = Number(document.getElementById("scMaxStep").value || 10);
+    var totalRows = Math.max(maxN, 12);
+    var html = '<div class="cfg-step-line" style="justify-content:flex-end;color:var(--muted);padding-right:2px">' +
+      '<span style="margin-right:auto;font-weight:700">수동진입</span>' +
+      '<span style="font-weight:800;margin-right:4px">1차</span>' +
+      '<div class="st-tgt-box"><input class="tgt" id="scTgt1" type="number" step="0.1" value="' + c.target_pct + '"><span>%수익시 청산</span></div></div>';
+
+    for (var i = 1; i <= totalRows; i++) {
+      var isDisabled = i >= maxN;
+      var amt = Math.round(c.first_amount_usd * Math.pow(c.step_factor || 1, i - 1));
+      html += '<div class="cfg-step-line ' + (isDisabled ? 'disabled' : '') + '">' +
+        '<span class="st-lbl">' + i + '차</span>' +
+        '<div class="st-drop-box">' +
+          '<input class="drop sc-drop" type="number" step="0.1" value="-' + c.drop_pct + '" ' + (isDisabled ? 'disabled' : '') + '>' +
+          '<span>%하락시, ' + (i + 1) + '차매수</span>' +
+        '</div>' +
+        '<div class="st-amt-box">' +
+          '<input class="amt sc-amt" type="number" step="10" value="' + amt.toLocaleString() + '" ' + (isDisabled ? 'disabled' : '') + '>' +
+        '</div>' +
+        '<div class="st-tgt-box">' +
+          '<span style="font-weight:700;margin-right:2px">' + (i + 1) + '차</span>' +
+          '<input class="tgt sc-tgt" type="number" step="0.1" value="' + c.target_pct + '" ' + (isDisabled ? 'disabled' : '') + '>' +
+          '<span>%수익시 청산</span>' +
+        '</div></div>';
     }
     document.getElementById("scRows").innerHTML = html;
   }
