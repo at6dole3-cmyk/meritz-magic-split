@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "account_masked": "****6634",
   "updated_at": "2026-12-13T11:00:00+09:00",
   "mode": {
     "env": "REAL",
