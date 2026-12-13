@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "updated_at": "2026-12-13T20:07:22+09:00",
+  "updated_at": "2026-12-13T20:19:27+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": true,
     "run_mode": "live-data"
   },
-  "cash_usd": 5000.0,
+  "cash_usd": 0.0,
   "totals": {
     "cost_usd": 0.0,
     "value_usd": 0.0,
@@ -93,7 +93,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-13T20:07:21+09:00"
+      "last_run_at": "2026-12-13T20:19:27+09:00"
     },
     "QQQM": {
       "symbol": "QQQM",
@@ -171,7 +171,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-13T20:07:21+09:00"
+      "last_run_at": "2026-12-13T20:19:27+09:00"
     },
     "SPY": {
       "symbol": "SPY",
@@ -248,8 +248,16 @@
           "simulated": false
         }
       ],
-      "alerts": [],
-      "last_run_at": "2026-12-13T20:07:21+09:00"
+      "alerts": [
+        {
+          "at": "2026-12-13T20:19:27+09:00",
+          "kind": "buy",
+          "step": 1,
+          "price": 705.29,
+          "text": "SPY 1차 매수 조건 도달 — 수동 모드(M) 알림"
+        }
+      ],
+      "last_run_at": "2026-12-13T20:19:27+09:00"
     },
     "SCHD": {
       "symbol": "SCHD",
@@ -327,7 +335,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-13T20:07:21+09:00"
+      "last_run_at": "2026-12-13T20:19:27+09:00"
     },
     "MAGS": {
       "symbol": "MAGS",
@@ -405,7 +413,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-13T20:07:21+09:00"
+      "last_run_at": "2026-12-13T20:19:27+09:00"
     }
   },
   "history": [],

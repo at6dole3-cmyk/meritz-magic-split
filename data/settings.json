@@ -13,7 +13,7 @@
   },
   "safety": {
     "max_capital_usd": 5000,
-    "simulated_cash_usd": 5000,
+    "simulated_cash_usd": 0,
     "max_orders_per_run": 10,
     "min_order_usd": 20
   },
