@@ -680,8 +680,22 @@
         <button type="button" class="buy active" id="ordSideBuy">매수</button>
         <button type="button" class="sell" id="ordSideSell">매도</button>
       </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px" id="oQuickChips">
+        <button type="button" class="btn gray" data-osym="SCHG" style="padding:4px 8px;font-size:11px">SCHG</button>
+        <button type="button" class="btn gray" data-osym="SSO" style="padding:4px 8px;font-size:11px">SSO</button>
+        <button type="button" class="btn gray" data-osym="SPYM" style="padding:4px 8px;font-size:11px">SPYM</button>
+        <button type="button" class="btn gray" data-osym="QQQ" style="padding:4px 8px;font-size:11px">QQQ</button>
+        <button type="button" class="btn gray" data-osym="SOXX" style="padding:4px 8px;font-size:11px">SOXX</button>
+        <button type="button" class="btn gray" data-osym="SCHD" style="padding:4px 8px;font-size:11px">SCHD</button>
+        <button type="button" class="btn gray" data-osym="MAGS" style="padding:4px 8px;font-size:11px">MAGS</button>
+        <button type="button" class="btn gray" data-osym="NVDA" style="padding:4px 8px;font-size:11px">NVDA</button>
+        <button type="button" class="btn gray" data-osym="TSLA" style="padding:4px 8px;font-size:11px">TSLA</button>
+      </div>
       <div class="form-grid">
-        <label class="field"><span>종목</span><select id="oSymbol"></select></label>
+        <label class="field"><span>종목 (전체 ETF·주식 검색/직접입력)</span>
+          <input id="oSymbol" list="etfCatalog" placeholder="예: SCHG, SSO, NVDA" value="SCHG" style="text-transform:uppercase">
+          <datalist id="etfCatalog"></datalist>
+        </label>
         <label class="field"><span>차수</span><input id="oStep" type="number" min="1" max="50" value="1"></label>
         <label class="field"><span>주문가 ($)</span><input id="oPrice" type="number" step="0.01" inputmode="decimal"></label>
         <label class="field"><span>수량 (주)</span><input id="oQty" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
@@ -870,9 +884,26 @@
     document.getElementById("fMaxCap").value = safety.max_capital_usd != null ? safety.max_capital_usd : 5000;
     document.getElementById("fGhPat").value = localStorage.getItem(LS_PAT) || "";
 
-    var oSel = document.getElementById("oSymbol");
-    if (oSel && oSel.options.length !== symCfgs.length) {
-      oSel.innerHTML = symCfgs.map(function (c) { return '<option value="' + c.symbol + '">' + c.symbol + ' (' + c.name + ')</option>'; }).join("");
+    var oCat = document.getElementById("etfCatalog");
+    if (oCat && !oCat.options.length) {
+      var presets = [
+        ["SCHG","미국 대형성장주 ETF"],["SSO","S&P500 2배 ETF"],["SPYM","S&P500 저단가 ETF"],
+        ["QQQ","나스닥100 ETF"],["QQQM","나스닥100 미니 ETF"],["QLD","나스닥100 2배 ETF"],
+        ["TQQQ","나스닥100 3배 ETF"],["SPY","S&P500 대표 ETF"],["VOO","뱅가드 S&P500 ETF"],
+        ["IVV","아이셰어즈 S&P500 ETF"],["SOXX","미국 반도체 ETF"],["SMH","반넥 반도체 ETF"],
+        ["SOXL","반도체 3배 ETF"],["SCHD","미국 배당성장 ETF"],["JEPI","S&P500 커버드콜 ETF"],
+        ["JEPQ","나스닥 커버드콜 ETF"],["MAGS","매그니피센트7 ETF"],["IWM","러셀2000 중소형 ETF"],
+        ["DIA","다우존스30 ETF"],["XLK","미국 기술주 ETF"],["XLF","미국 금융주 ETF"],
+        ["XLE","미국 에너지 ETF"],["TLT","미국 장기국채 20년+"],["TMF","미국 장기국채 3배"],
+        ["SGOV","미국 초단기국채(달러파킹)"],["NVDA","엔비디아"],["AAPL","애플"],
+        ["MSFT","마이크로소프트"],["AMZN","아마존"],["GOOGL","알파벳 A"],
+        ["META","메타"],["TSLA","테슬라"],["AVGO","브로드컴"],["AMD","AMD"],["PLTR","팔란티어"]
+      ];
+      var seen = {};
+      var opts = [];
+      symCfgs.forEach(function (c) { seen[c.symbol] = true; opts.push('<option value="' + c.symbol + '">' + c.symbol + ' · ' + (c.name || "") + '</option>'); });
+      presets.forEach(function (p) { if (!seen[p[0]]) opts.push('<option value="' + p[0] + '">' + p[0] + ' · ' + p[1] + '</option>'); });
+      oCat.innerHTML = opts.join("");
     }
     updateOrderEst();
   }
@@ -1149,7 +1180,7 @@
   });
 
   function updateOrderEst() {
-    var sym = document.getElementById("oSymbol").value;
+    var sym = (document.getElementById("oSymbol").value || "").trim().toUpperCase();
     var s = (data.positions.symbols || {})[sym] || {};
     var priceEl = document.getElementById("oPrice");
     if (!priceEl.value && s.price) priceEl.value = Number(s.price).toFixed(2);
@@ -1157,6 +1188,13 @@
     var feeRate = ((data.settings.fees && data.settings.fees.buy_pct) || 0.05) / 100;
     document.getElementById("oEstTotal").textContent = fUsd(p * q * (1 + feeRate));
   }
+  document.getElementById("oQuickChips").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-osym]");
+    if (!btn) return;
+    document.getElementById("oSymbol").value = btn.dataset.osym;
+    document.getElementById("oPrice").value = "";
+    updateOrderEst();
+  });
   document.getElementById("btnOpenOrder").onclick = function () { updateOrderEst(); openModal("orderModal"); };
   document.getElementById("ordSideBuy").onclick = function () { state.orderSide = "BUY"; this.classList.add("active"); document.getElementById("ordSideSell").classList.remove("active"); updateOrderEst(); };
   document.getElementById("ordSideSell").onclick = function () { state.orderSide = "SELL"; this.classList.add("active"); document.getElementById("ordSideBuy").classList.remove("active"); updateOrderEst(); };
@@ -1164,7 +1202,8 @@
     document.getElementById(id).addEventListener("input", function () { if (id === "oSymbol") document.getElementById("oPrice").value = ""; updateOrderEst(); });
   });
   document.getElementById("btnSendOrderPrompt").onclick = function () {
-    var msg = "메리츠 " + document.getElementById("oSymbol").value + " " + document.getElementById("oStep").value + "차 " +
+    var sym = (document.getElementById("oSymbol").value || "").trim().toUpperCase();
+    var msg = "메리츠 " + sym + " " + document.getElementById("oStep").value + "차 " +
       (state.orderSide === "BUY" ? "매수" : "매도") + " " + document.getElementById("oQty").value + "주 (" +
       document.getElementById("oPrice").value + "$) 주문 실행해 줘";
     if (navigator.clipboard && navigator.clipboard.writeText) {
