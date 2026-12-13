@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-13T23:15:51+09:00",
+  "updated_at": "2026-12-13T23:29:42+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": true,
@@ -14,7 +14,7 @@
     "return_pct": 0.0,
     "realized_pnl_usd": 0.0,
     "filled_count": 0.0,
-    "symbols": 2.0
+    "symbols": 3.0
   },
   "symbols": {
     "SCHG": {
@@ -51,6 +51,24 @@
       "return_pct": 0.0,
       "realized_pnl_usd": 0.0,
       "last_run_at": "2026-12-13T23:15:51+09:00",
+      "steps": []
+    },
+    "SGOV": {
+      "symbol": "SGOV",
+      "name": "미국 초단기국채 ETF (달러파킹)",
+      "price": 100.55,
+      "prev_close": 100.5,
+      "change_pct": 0.05,
+      "first_base_price": null,
+      "started": false,
+      "total_qty": 0,
+      "total_cost_usd": 0.0,
+      "avg_price": 0.0,
+      "value_usd": 0.0,
+      "pnl_usd": 0.0,
+      "return_pct": 0.0,
+      "realized_pnl_usd": 0.0,
+      "last_run_at": "2026-12-13T23:29:42+09:00",
       "steps": []
     }
   },

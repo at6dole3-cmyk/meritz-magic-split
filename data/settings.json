@@ -1,7 +1,7 @@
 {
   "version": 1,
   "account_masked": "****6634",
-  "updated_at": "2026-12-13T23:26:38+09:00",
+  "updated_at": "2026-12-13T23:29:42+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": true
@@ -65,6 +65,25 @@
       },
       "first_amount_usd": 700.0,
       "step_factor": 1.0
+    },
+    {
+      "symbol": "SGOV",
+      "name": "미국 초단기국채 ETF (달러파킹)",
+      "exchange": "AMEX",
+      "auto": false,
+      "max_step": 1,
+      "sizing": "amount",
+      "first_amount_usd": 100.0,
+      "qty": 1,
+      "step_factor": 1.0,
+      "drop_pct": 50.0,
+      "target_pct": 50.0,
+      "base_mode": "prev",
+      "first_entry": {
+        "mode": "manual",
+        "price": null
+      },
+      "note": "유휴 달러 자동 파킹·강제 매도 전용"
     }
   ],
   "cash_parking": {
