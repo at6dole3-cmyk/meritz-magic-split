@@ -373,7 +373,6 @@
         <div class="bal-row"><span class="bal-lbl">평가손익</span><span class="bal-val" id="bPnl">0.00$</span></div>
         <div class="bal-row"><span class="bal-lbl">평가금액</span><span class="bal-val" id="bVal">0.00$</span></div>
         <div class="bal-row"><span class="bal-lbl">수익률(%)</span><span class="bal-val" id="bRet">0.00%</span></div>
-        <div class="bal-row" style="grid-column:span 2"><span class="bal-lbl">SGOV 파킹 (유휴달러)</span><span class="bal-val" id="bPark">0주 (0.00$)</span></div>
       </div>
     </div>
     <div class="tbl-wrap">
@@ -771,9 +770,6 @@
     var pnl = Number(tot.pnl_usd || 0);
     var ret = Number(tot.return_pct || 0);
     var cap = (cfg.safety && cfg.safety.max_capital_usd) || 0;
-    var parkQty = Number(pos.parking_qty || 0);
-    var parkVal = parkQty * 100.5;
-    document.getElementById("bPark").textContent = parkQty + "주 (" + fUsd(parkVal) + ")";
 
     document.getElementById("bCash").textContent = fUsd(cash);
     document.getElementById("bCap").textContent = fUsd(cap);
