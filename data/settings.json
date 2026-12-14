@@ -23,10 +23,24 @@
     "buy",
     "sell"
   ],
-  "baseline_holdings": {
-    "QLD": 25
-  },
+  "baseline_holdings": {},
   "symbols": [
+    {
+      "symbol": "QLD",
+      "name": "나스닥 100 2배 (ProShares)",
+      "exchange": "AMEX",
+      "auto": true,
+      "enabled": true,
+      "drop_pct": 5.0,
+      "base_mode": "prev",
+      "target_pct": 6.0,
+      "max_step": 6,
+      "sizing": "amount",
+      "first_amount_usd": 700,
+      "step_factor": 1.0,
+      "buy_fee_pct": 0.0,
+      "sell_fee_pct": 0.0
+    },
     {
       "symbol": "QQQM",
       "name": "나스닥 100 ETF (Invesco Mini)",
