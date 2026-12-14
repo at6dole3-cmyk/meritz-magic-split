@@ -28,8 +28,8 @@
   },
   "symbols": [
     {
-      "symbol": "QQQM",
-      "name": "나스닥 100 ETF (Invesco Mini)",
+      "symbol": "SOXX",
+      "name": "미국 반도체 ETF (iShares)",
       "exchange": "NASD",
       "auto": true,
       "max_step": 6,
@@ -37,8 +37,8 @@
       "first_amount_usd": 800.0,
       "qty": 1,
       "step_factor": 1.0,
-      "drop_pct": 3.5,
-      "target_pct": 4.0,
+      "drop_pct": 5.5,
+      "target_pct": 6.5,
       "base_mode": "prev",
       "first_entry": {
         "mode": "manual",

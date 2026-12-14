@@ -15,12 +15,12 @@
     "realized_pnl_usd": 0.0
   },
   "symbols": {
-    "QQQM": {
-      "symbol": "QQQM",
-      "name": "나스닥 100 ETF (Invesco Mini)",
-      "price": 263.72,
-      "prev_close": 263.72,
-      "change_pct": 1.23,
+    "SOXX": {
+      "symbol": "SOXX",
+      "name": "미국 반도체 ETF (iShares)",
+      "price": 133.75,
+      "prev_close": 133.75,
+      "change_pct": 0.0,
       "first_base_price": null,
       "started": false,
       "steps": [
@@ -104,7 +104,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-14T16:41:43+09:00"
+      "last_run_at": "2026-12-14T16:41:44+09:00"
     },
     "SCHD": {
       "symbol": "SCHD",
