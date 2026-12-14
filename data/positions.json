@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T02:13:31+09:00",
+  "updated_at": "2026-12-15T02:14:44+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": false,
@@ -9,9 +9,9 @@
   "cash_usd": 199.08,
   "totals": {
     "cost_usd": 9798.35,
-    "value_usd": 9781.29,
-    "pnl_usd": -17.06,
-    "return_pct": -0.17,
+    "value_usd": 9780.74,
+    "pnl_usd": -17.61,
+    "return_pct": -0.18,
     "realized_pnl_usd": 0.0,
     "filled_count": 3.0,
     "symbols": 3.0
@@ -20,9 +20,9 @@
     "SOXX": {
       "symbol": "SOXX",
       "name": "미국 반도체 ETF (iShares)",
-      "price": 132.095,
+      "price": 131.92,
       "prev_close": 133.75,
-      "change_pct": -1.24,
+      "change_pct": -1.37,
       "first_base_price": null,
       "started": true,
       "steps": [
@@ -33,7 +33,7 @@
           "qty": 5,
           "cost_usd": 674.15,
           "target_price": 143.43,
-          "net_pct": -2.03,
+          "net_pct": -2.16,
           "opened_at": "2026-12-15T00:54:32+09:00",
           "order_id": "",
           "source": "",
@@ -106,7 +106,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T02:13:24+09:00"
+      "last_run_at": "2026-12-15T02:14:38+09:00"
     },
     "QQQM": {
       "symbol": "QQQM",
@@ -202,7 +202,7 @@
     "SGOV": {
       "symbol": "SGOV",
       "name": "미국 초단기국채 ETF (달러파킹)",
-      "price": 100.5561,
+      "price": 100.56,
       "prev_close": 100.55,
       "change_pct": 0.01,
       "first_base_price": null,
@@ -223,7 +223,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T02:13:24+09:00"
+      "last_run_at": "2026-12-15T02:14:38+09:00"
     },
     "SCHD": {
       "symbol": "SCHD",
@@ -327,7 +327,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T02:13:24+09:00"
+      "last_run_at": "2026-12-15T02:14:38+09:00"
     }
   },
   "history": [],
@@ -343,12 +343,12 @@
       "rmnd_dqty": "25.0000000000",
       "seln_able_dqty": "25.0000000000",
       "avrg_unpr": "92.792000",
-      "vltn_prls_camt": "-600.4900",
-      "vltn_ert": "-25.8900",
-      "psnt_prc": "68.772600",
-      "prdy_vrss_rsfl_crnc_prc": "-0.33740000",
+      "vltn_prls_camt": "-601.8000",
+      "vltn_ert": "-25.9400",
+      "psnt_prc": "68.720000",
+      "prdy_vrss_rsfl_crnc_prc": "-0.39000000",
       "byov_camt": "2319.8000",
-      "frcr_vltn_amt": "1719.310",
+      "frcr_vltn_amt": "1718.000",
       "exrt": "1331.5000",
       "ovrs_stck_symb_iscd": "QLD",
       "ovrs_exch_vndr_idno": "0066",
@@ -369,12 +369,12 @@
       "rmnd_dqty": "20.0000000000",
       "seln_able_dqty": "20.0000000000",
       "avrg_unpr": "34.250000",
-      "vltn_prls_camt": "-10.9700",
-      "vltn_ert": "-1.6000",
-      "psnt_prc": "33.701600",
-      "prdy_vrss_rsfl_crnc_prc": "-0.31840000",
+      "vltn_prls_camt": "-10.9000",
+      "vltn_ert": "-1.5900",
+      "psnt_prc": "33.705000",
+      "prdy_vrss_rsfl_crnc_prc": "-0.31500000",
       "byov_camt": "685.0000",
-      "frcr_vltn_amt": "674.030",
+      "frcr_vltn_amt": "674.100",
       "exrt": "1331.5000",
       "ovrs_stck_symb_iscd": "SCHD",
       "ovrs_exch_vndr_idno": "0066",
@@ -395,12 +395,12 @@
       "rmnd_dqty": "84.0000000000",
       "seln_able_dqty": "84.0000000000",
       "avrg_unpr": "100.559800",
-      "vltn_prls_camt": "-0.8300",
-      "vltn_ert": "-0.0100",
-      "psnt_prc": "100.550000",
-      "prdy_vrss_rsfl_crnc_prc": "0.00000000",
+      "vltn_prls_camt": "0.0100",
+      "vltn_ert": "0.0000",
+      "psnt_prc": "100.560000",
+      "prdy_vrss_rsfl_crnc_prc": "0.01000000",
       "byov_camt": "8447.0300",
-      "frcr_vltn_amt": "8446.200",
+      "frcr_vltn_amt": "8447.040",
       "exrt": "1331.5000",
       "ovrs_stck_symb_iscd": "SGOV",
       "ovrs_exch_vndr_idno": "0321",
@@ -421,12 +421,12 @@
       "rmnd_dqty": "5.0000000000",
       "seln_able_dqty": "5.0000000000",
       "avrg_unpr": "133.926000",
-      "vltn_prls_camt": "-9.1600",
-      "vltn_ert": "-1.3700",
-      "psnt_prc": "132.095000",
-      "prdy_vrss_rsfl_crnc_prc": "-1.65500000",
+      "vltn_prls_camt": "-10.0800",
+      "vltn_ert": "-1.5100",
+      "psnt_prc": "131.910000",
+      "prdy_vrss_rsfl_crnc_prc": "-1.84000000",
       "byov_camt": "669.6300",
-      "frcr_vltn_amt": "660.470",
+      "frcr_vltn_amt": "659.550",
       "exrt": "1331.5000",
       "ovrs_stck_symb_iscd": "SOXX",
       "ovrs_exch_vndr_idno": "0537",
