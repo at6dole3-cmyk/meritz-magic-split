@@ -368,7 +368,7 @@
       </div>
       <div class="bal-grid num">
         <div class="bal-row"><span class="bal-lbl">예수금D2</span><span class="bal-val" id="bCash">0.00$</span></div>
-        <div class="bal-row"><span class="bal-lbl">운용한도</span><span class="bal-val" id="bCap">5,000.00$</span></div>
+        <div class="bal-row"><span class="bal-lbl">추정자산</span><span class="bal-val" id="bCap">0.00$</span></div>
         <div class="bal-row"><span class="bal-lbl">매입금액</span><span class="bal-val" id="bCost">0.00$</span></div>
         <div class="bal-row"><span class="bal-lbl">평가손익</span><span class="bal-val" id="bPnl">0.00$</span></div>
         <div class="bal-row"><span class="bal-lbl">평가금액</span><span class="bal-val" id="bVal">0.00$</span></div>
@@ -774,7 +774,7 @@
     var cap = (cfg.safety && cfg.safety.max_capital_usd) || 0;
 
     document.getElementById("bCash").textContent = fUsd(cash);
-    document.getElementById("bCap").textContent = fUsd(cap);
+    document.getElementById("bCap").textContent = fUsd(cash + val);
     document.getElementById("bCost").textContent = fUsd(cost);
     document.getElementById("bVal").textContent = fUsd(val);
     var bPnl = document.getElementById("bPnl");
