@@ -41,7 +41,7 @@
       "target_pct": 6.5,
       "base_mode": "prev",
       "first_entry": {
-        "mode": "manual",
+        "mode": "market",
         "price": null
       }
     },
@@ -57,7 +57,7 @@
       "target_pct": 3.0,
       "base_mode": "prev",
       "first_entry": {
-        "mode": "manual",
+        "mode": "market",
         "price": null
       },
       "first_amount_usd": 700.0,
