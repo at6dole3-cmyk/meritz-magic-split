@@ -31,7 +31,7 @@
           "qty": 25,
           "cost_usd": 2319.8,
           "target_price": 98.82,
-          "net_pct": 6.5,
+          "net_pct": -24.48,
           "opened_at": "2026-12-14T16:43:00+09:00",
           "order_id": "existing",
           "source": "existing",
