@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T06:15:33+09:00",
+  "updated_at": "2026-12-15T06:20:44+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": true,
@@ -9,8 +9,8 @@
   "cash_usd": 199.08,
   "totals": {
     "cost_usd": 9798.35,
-    "value_usd": 9765.82,
-    "pnl_usd": -32.53,
+    "value_usd": 9766.44,
+    "pnl_usd": -31.91,
     "return_pct": -0.33,
     "realized_pnl_usd": 0.0,
     "filled_count": 3.0,
@@ -106,7 +106,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T06:15:27+09:00"
+      "last_run_at": "2026-12-15T06:20:38+09:00"
     },
     "QQQM": {
       "symbol": "QQQM",
@@ -202,9 +202,9 @@
     "SGOV": {
       "symbol": "SGOV",
       "name": "미국 초단기국채 ETF (달러파킹)",
-      "price": 100.555,
+      "price": 100.56,
       "prev_close": 100.55,
-      "change_pct": 0.0,
+      "change_pct": 0.01,
       "first_base_price": null,
       "started": true,
       "steps": [
@@ -223,14 +223,14 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T06:15:27+09:00"
+      "last_run_at": "2026-12-15T06:20:38+09:00"
     },
     "SCHD": {
       "symbol": "SCHD",
       "name": "미국 배당성장 ETF (Schwab)",
-      "price": 33.62,
+      "price": 33.63,
       "prev_close": 34.02,
-      "change_pct": -1.18,
+      "change_pct": -1.15,
       "first_base_price": null,
       "started": true,
       "steps": [
@@ -241,7 +241,7 @@
           "qty": 20,
           "cost_usd": 678.0,
           "target_price": 34.99,
-          "net_pct": -0.83,
+          "net_pct": -0.8,
           "opened_at": "2026-12-15T00:54:32+09:00",
           "order_id": "",
           "source": "",
@@ -327,7 +327,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T06:15:27+09:00"
+      "last_run_at": "2026-12-15T06:20:38+09:00"
     }
   },
   "history": [],
@@ -343,12 +343,12 @@
       "rmnd_dqty": "25.0000000000",
       "seln_able_dqty": "25.0000000000",
       "avrg_unpr": "92.792000",
-      "vltn_prls_camt": "-625.7600",
-      "vltn_ert": "-26.9700",
-      "psnt_prc": "67.761800",
-      "prdy_vrss_rsfl_crnc_prc": "-1.84000000",
+      "vltn_prls_camt": "-629.0700",
+      "vltn_ert": "-27.1200",
+      "psnt_prc": "67.629300",
+      "prdy_vrss_rsfl_crnc_prc": "-1.86000000",
       "byov_camt": "2319.8000",
-      "frcr_vltn_amt": "1694.040",
+      "frcr_vltn_amt": "1690.730",
       "exrt": "1331.5000",
       "ovrs_stck_symb_iscd": "QLD",
       "ovrs_exch_vndr_idno": "0066",
@@ -371,8 +371,8 @@
       "avrg_unpr": "34.250000",
       "vltn_prls_camt": "-11.4000",
       "vltn_ert": "-1.6600",
-      "psnt_prc": "33.680300",
-      "prdy_vrss_rsfl_crnc_prc": "-0.40000000",
+      "psnt_prc": "33.680000",
+      "prdy_vrss_rsfl_crnc_prc": "-0.39000000",
       "byov_camt": "685.0000",
       "frcr_vltn_amt": "673.600",
       "exrt": "1331.5000",
@@ -395,12 +395,12 @@
       "rmnd_dqty": "84.0000000000",
       "seln_able_dqty": "84.0000000000",
       "avrg_unpr": "100.559800",
-      "vltn_prls_camt": "-0.1900",
-      "vltn_ert": "0.0000",
-      "psnt_prc": "100.557700",
-      "prdy_vrss_rsfl_crnc_prc": "0.00500000",
+      "vltn_prls_camt": "-0.6500",
+      "vltn_ert": "-0.0100",
+      "psnt_prc": "100.552200",
+      "prdy_vrss_rsfl_crnc_prc": "0.01000000",
       "byov_camt": "8447.0300",
-      "frcr_vltn_amt": "8446.840",
+      "frcr_vltn_amt": "8446.380",
       "exrt": "1331.5000",
       "ovrs_stck_symb_iscd": "SGOV",
       "ovrs_exch_vndr_idno": "0321",
@@ -421,12 +421,12 @@
       "rmnd_dqty": "5.0000000000",
       "seln_able_dqty": "5.0000000000",
       "avrg_unpr": "133.926000",
-      "vltn_prls_camt": "-16.6300",
-      "vltn_ert": "-2.4800",
-      "psnt_prc": "130.600000",
+      "vltn_prls_camt": "-17.8300",
+      "vltn_ert": "-2.6600",
+      "psnt_prc": "130.360000",
       "prdy_vrss_rsfl_crnc_prc": "-4.39000000",
       "byov_camt": "669.6300",
-      "frcr_vltn_amt": "653.000",
+      "frcr_vltn_amt": "651.800",
       "exrt": "1331.5000",
       "ovrs_stck_symb_iscd": "SOXX",
       "ovrs_exch_vndr_idno": "0537",
