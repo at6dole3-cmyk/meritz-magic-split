@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T00:16:52+09:00",
+  "updated_at": "2026-12-15T00:18:04+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": false,
@@ -9,9 +9,9 @@
   "cash_usd": 199.08,
   "totals": {
     "cost_usd": 9801.23,
-    "value_usd": 9804.56,
-    "pnl_usd": 3.32,
-    "return_pct": 0.03,
+    "value_usd": 9804.75,
+    "pnl_usd": 3.52,
+    "return_pct": 0.04,
     "realized_pnl_usd": 0.0,
     "filled_count": 3.0,
     "symbols": 3.0
@@ -20,9 +20,9 @@
     "SOXX": {
       "symbol": "SOXX",
       "name": "미국 반도체 ETF (iShares)",
-      "price": 135.97,
+      "price": 135.8226,
       "prev_close": 133.75,
-      "change_pct": 1.66,
+      "change_pct": 1.55,
       "first_base_price": 133.8415,
       "started": true,
       "steps": [
@@ -33,7 +33,7 @@
           "qty": 5,
           "cost_usd": 669.21,
           "target_price": 142.38,
-          "net_pct": 1.59,
+          "net_pct": 1.48,
           "opened_at": "2026-12-14T18:45:55+09:00",
           "order_id": "106063",
           "source": "auto",
@@ -106,14 +106,14 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T00:16:47+09:00"
+      "last_run_at": "2026-12-15T00:17:59+09:00"
     },
     "SCHD": {
       "symbol": "SCHD",
       "name": "미국 배당성장 ETF (Schwab)",
-      "price": 33.935,
+      "price": 33.94,
       "prev_close": 34.02,
-      "change_pct": -0.25,
+      "change_pct": -0.24,
       "first_base_price": 34.2497,
       "started": true,
       "steps": [
@@ -124,7 +124,7 @@
           "qty": 20,
           "cost_usd": 684.99,
           "target_price": 35.31,
-          "net_pct": -0.92,
+          "net_pct": -0.91,
           "opened_at": "2026-12-14T18:45:55+09:00",
           "order_id": "106086",
           "source": "auto",
@@ -210,14 +210,14 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T00:16:47+09:00"
+      "last_run_at": "2026-12-15T00:17:59+09:00"
     },
     "SGOV": {
       "symbol": "SGOV",
       "name": "미국 초단기국채 ETF (달러파킹)",
-      "price": 100.5501,
+      "price": 100.56,
       "prev_close": 100.55,
-      "change_pct": 0.0,
+      "change_pct": 0.01,
       "first_base_price": null,
       "started": true,
       "steps": [
@@ -236,7 +236,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T00:16:47+09:00"
+      "last_run_at": "2026-12-15T00:17:59+09:00"
     }
   },
   "history": [
@@ -454,12 +454,12 @@
       "rmnd_dqty": "25.0000000000",
       "seln_able_dqty": "25.0000000000",
       "avrg_unpr": "92.792000",
-      "vltn_prls_camt": "-550.0500",
-      "vltn_ert": "-23.7100",
-      "psnt_prc": "70.790000",
-      "prdy_vrss_rsfl_crnc_prc": "1.68000000",
+      "vltn_prls_camt": "-551.0500",
+      "vltn_ert": "-23.7500",
+      "psnt_prc": "70.750000",
+      "prdy_vrss_rsfl_crnc_prc": "1.64000000",
       "byov_camt": "2319.8000",
-      "frcr_vltn_amt": "1769.750",
+      "frcr_vltn_amt": "1768.750",
       "exrt": "1331.5000",
       "ovrs_stck_symb_iscd": "QLD",
       "ovrs_exch_vndr_idno": "0066",
@@ -506,12 +506,12 @@
       "rmnd_dqty": "84.0000000000",
       "seln_able_dqty": "84.0000000000",
       "avrg_unpr": "100.559800",
-      "vltn_prls_camt": "-0.3100",
-      "vltn_ert": "0.0000",
-      "psnt_prc": "100.556300",
-      "prdy_vrss_rsfl_crnc_prc": "0.00630000",
+      "vltn_prls_camt": "-0.8300",
+      "vltn_ert": "-0.0100",
+      "psnt_prc": "100.550000",
+      "prdy_vrss_rsfl_crnc_prc": "0.00000000",
       "byov_camt": "8447.0300",
-      "frcr_vltn_amt": "8446.720",
+      "frcr_vltn_amt": "8446.200",
       "exrt": "1331.5000",
       "ovrs_stck_symb_iscd": "SGOV",
       "ovrs_exch_vndr_idno": "0321",
@@ -532,12 +532,12 @@
       "rmnd_dqty": "5.0000000000",
       "seln_able_dqty": "5.0000000000",
       "avrg_unpr": "133.926000",
-      "vltn_prls_camt": "10.4200",
-      "vltn_ert": "1.5600",
-      "psnt_prc": "136.010000",
-      "prdy_vrss_rsfl_crnc_prc": "2.26000000",
+      "vltn_prls_camt": "9.7700",
+      "vltn_ert": "1.4600",
+      "psnt_prc": "135.880000",
+      "prdy_vrss_rsfl_crnc_prc": "2.13000000",
       "byov_camt": "669.6300",
-      "frcr_vltn_amt": "680.050",
+      "frcr_vltn_amt": "679.400",
       "exrt": "1331.5000",
       "ovrs_stck_symb_iscd": "SOXX",
       "ovrs_exch_vndr_idno": "0537",
