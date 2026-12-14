@@ -1,16 +1,30 @@
 {
-  "name": "메리츠 스플릿 · 차수 자동매매",
+  "name": "메리츠 스플릿 · 미국 US",
   "short_name": "메리츠 스플릿",
-  "description": "메리츠증권 미국주식·ETF 차수 분할매매 대시보드",
-  "start_url": "./index.html",
+  "description": "메리츠증권 미국주식 차수 분할매매 대시보드. QQQ · SOXX · SPY · SCHD · MAGS 차수 현황 및 잔고 정보.",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#64748b",
+  "background_color": "#fff5f5",
+  "theme_color": "#dc2626",
   "lang": "ko",
   "icons": [
-    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
   ]
 }

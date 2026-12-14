@@ -1,11 +1,12 @@
 <!doctype html>
+<!-- magic-split-shared:sha=83b55f093d app=meritz-us -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>메리츠 스플릿 · 차수 자동매매</title>
+<title>메리츠 스플릿 · 미국 US · 차수 자동매매</title>
 <meta name="description" content="메리츠증권 미국주식 차수 분할매매 대시보드. QQQ · SOXX · SPY · SCHD · MAGS 차수 현황 및 잔고 정보.">
-<meta name="theme-color" content="#64748b">
+<meta name="theme-color" content="#dc2626">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -15,19 +16,23 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <style>
   :root {
-    --bg: #f8fafc;
-    --bg-soft: #f1f5f9;
+    --bg: #fff5f5;
+    --bg-soft: #fee2e2;
     --th-bg: #e2e8f0;
-    --line: #cbd5e1;
+    --line: #fecaca;
     --text: #0f172a;
     --muted: #64748b;
-    --blue: #64748b;
+    --blue: #dc2626;
     --red: #e12d39;
     --red-soft: #fff1f2;
     --loss: #2563eb;
     --green: #16a34a;
     --purple: #9333ea;
     --nav-h: 58px;
+    --brand: #dc2626;
+    --brand-dark: #991b1b;
+    --brand-soft: #fee2e2;
+    --brand-line: #fca5a5;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -339,20 +344,62 @@
     opacity: 0; pointer-events: none; transition: 0.2s; z-index: 90;
   }
   .toast.show { opacity: 1; }
+
+  /* ── 증권사 브랜드 테마 (magic-split-shared 가 생성) ── */
+  .topbar { border-bottom: 2px solid var(--brand); }
+  .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .brand-logo { display: inline-flex; width: 26px; height: 26px; align-items: center; justify-content: center; flex: 0 0 auto; }
+  .brand-logo svg { width: 26px; height: 26px; display: block; }
+  .brand-title { color: var(--brand-dark); }
+  .brand-title .split-red { color: var(--brand); }
+  .brand-market { font-size: 10.5px; font-weight: 800; letter-spacing: 0.02em; color: var(--brand);
+    background: var(--brand-soft); border: 1px solid var(--brand-line); border-radius: 999px;
+    padding: 2px 7px; white-space: nowrap; }
+  .btn-order { border-color: var(--brand); color: var(--brand); }
+  .ticker-bar { background: var(--brand-soft); border-bottom: 1px solid var(--brand-line); }
+  .acct-tag { color: var(--brand); }
+  .broker-switch { display: flex; gap: 6px; overflow-x: auto; padding: 7px 14px; background: #fff;
+    border-bottom: 1px solid var(--brand-line); position: sticky; top: 0; z-index: 19; scrollbar-width: none; }
+  .broker-switch::-webkit-scrollbar { display: none; }
+  .broker-switch .bs-label { flex: 0 0 auto; font-size: 10px; font-weight: 800; color: var(--muted);
+    display: flex; align-items: center; padding-right: 2px; letter-spacing: 0.04em; }
+  .bs-item { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
+    font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px; border: 1.5px solid;
+    background: #fff; line-height: 1; }
+  .bs-item span { font-size: 9.5px; font-weight: 700; opacity: 0.75; }
+  .bs-meritz { color: #dc2626; border-color: #fca5a5; }
+  .bs-kiwoom { color: #6d28d9; border-color: #d8b4fe; }
+  .bs-kis { color: #0284c7; border-color: #7dd3fc; }
+  .bs-item.current { color: #fff !important; border-color: transparent !important; }
+  .bs-item.current span { opacity: 0.9; }
+  .bs-meritz.current { background: #dc2626; }
+  .bs-kiwoom.current { background: #6d28d9; }
+  .bs-kis.current { background: #0284c7; }
 </style>
 </head>
 <body>
 <div class="app">
   <header class="topbar">
     <div class="brand">
+      <span class="brand-logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="메리츠증권 미국 US"><rect width="64" height="64" rx="16" fill="#dc2626"/><text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Pretendard, Apple SD Gothic Neo, Noto Sans KR, sans-serif" font-size="30" font-weight="900" fill="#ffffff">M</text></svg>
+</span>
       <div class="brand-title" id="headerTitle">메리츠 <span class="split-red">스플릿</span></div>
+      <span class="brand-market">미국 US</span>
     </div>
     <div class="top-actions">
       <button type="button" class="btn-order" id="btnOpenOrder">주문</button>
-      <button type="button" class="icon-btn" id="btnSwitchTab" title="국내장 스플릿 이동" style="font-size:11px;font-weight:800;width:auto;padding:0 7px">KR ↗</button>
+      <button type="button" class="icon-btn" id="btnSwitchTab" title="국내 KR 스플릿 이동" style="font-size:11px;font-weight:800;width:auto;padding:0 7px">국내 ↗</button>
       <button type="button" class="icon-btn" id="btnRefresh" title="새로고침">⟳</button>
     </div>
   </header>
+
+    <nav class="broker-switch" aria-label="증권사 대시보드 전환">
+    <span class="bs-label">증권사</span>
+    <a class="bs-item bs-meritz" href="https://at6dole3-cmyk.github.io/meritz-kr-magic-split/">메리츠 <span>국내 KR</span></a>
+    <a class="bs-item bs-kiwoom" href="https://at6dole3-cmyk.github.io/kiwoom-kr-magic-split/">키움 <span>국내 KR</span></a>
+    <a class="bs-item bs-meritz current" href="https://at6dole3-cmyk.github.io/meritz-magic-split/" aria-current="page">메리츠 <span>미국 US</span></a>
+    <a class="bs-item bs-kis" href="https://at6dole3-cmyk.github.io/kis-magic-split/">한투 <span>미국 US</span></a>
+  </nav>
 
   <div class="ticker-bar" id="tickerBar">
     <span>📢 <strong>메리츠</strong> 미국주식 스플릿 <span id="topModeLabel">실계좌</span></span>
@@ -672,7 +719,7 @@
 <div class="modal-backdrop" id="orderModal">
   <div class="sheet">
     <div class="sheet-top">
-      <div class="sheet-top-left"><h2>직접 주문 (메리츠 실계좌)</h2></div>
+      <div class="sheet-top-left"><h2>직접 주문 (메리츠증권 실계좌)</h2></div>
       <button type="button" class="icon-btn" data-close="orderModal">✕</button>
     </div>
     <div class="sheet-body">
