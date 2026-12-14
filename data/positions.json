@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T03:28:19+09:00",
+  "updated_at": "2026-12-15T03:29:35+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": false,
@@ -106,7 +106,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T03:28:13+09:00"
+      "last_run_at": "2026-12-15T03:29:28+09:00"
     },
     "QQQM": {
       "symbol": "QQQM",
@@ -223,7 +223,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T03:28:13+09:00"
+      "last_run_at": "2026-12-15T03:29:28+09:00"
     },
     "SCHD": {
       "symbol": "SCHD",
@@ -327,7 +327,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T03:28:13+09:00"
+      "last_run_at": "2026-12-15T03:29:28+09:00"
     }
   },
   "history": [],
@@ -343,12 +343,12 @@
       "rmnd_dqty": "25.0000000000",
       "seln_able_dqty": "25.0000000000",
       "avrg_unpr": "92.792000",
-      "vltn_prls_camt": "-609.3500",
-      "vltn_ert": "-26.2700",
-      "psnt_prc": "68.418200",
-      "prdy_vrss_rsfl_crnc_prc": "-0.69180000",
+      "vltn_prls_camt": "-608.5500",
+      "vltn_ert": "-26.2300",
+      "psnt_prc": "68.450000",
+      "prdy_vrss_rsfl_crnc_prc": "-0.66000000",
       "byov_camt": "2319.8000",
-      "frcr_vltn_amt": "1710.450",
+      "frcr_vltn_amt": "1711.250",
       "exrt": "1331.5000",
       "ovrs_stck_symb_iscd": "QLD",
       "ovrs_exch_vndr_idno": "0066",
@@ -395,12 +395,12 @@
       "rmnd_dqty": "84.0000000000",
       "seln_able_dqty": "84.0000000000",
       "avrg_unpr": "100.559800",
-      "vltn_prls_camt": "-0.2100",
+      "vltn_prls_camt": "0.0100",
       "vltn_ert": "0.0000",
-      "psnt_prc": "100.557400",
-      "prdy_vrss_rsfl_crnc_prc": "0.00740000",
+      "psnt_prc": "100.560000",
+      "prdy_vrss_rsfl_crnc_prc": "0.01000000",
       "byov_camt": "8447.0300",
-      "frcr_vltn_amt": "8446.820",
+      "frcr_vltn_amt": "8447.040",
       "exrt": "1331.5000",
       "ovrs_stck_symb_iscd": "SGOV",
       "ovrs_exch_vndr_idno": "0321",
@@ -421,12 +421,12 @@
       "rmnd_dqty": "5.0000000000",
       "seln_able_dqty": "5.0000000000",
       "avrg_unpr": "133.926000",
-      "vltn_prls_camt": "-9.5900",
-      "vltn_ert": "-1.4300",
-      "psnt_prc": "132.008000",
-      "prdy_vrss_rsfl_crnc_prc": "-1.74200000",
+      "vltn_prls_camt": "-9.5300",
+      "vltn_ert": "-1.4200",
+      "psnt_prc": "132.020000",
+      "prdy_vrss_rsfl_crnc_prc": "-1.73000000",
       "byov_camt": "669.6300",
-      "frcr_vltn_amt": "660.040",
+      "frcr_vltn_amt": "660.100",
       "exrt": "1331.5000",
       "ovrs_stck_symb_iscd": "SOXX",
       "ovrs_exch_vndr_idno": "0537",
