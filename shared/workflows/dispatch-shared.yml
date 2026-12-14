@@ -1,0 +1,36 @@
+name: Notify all dashboards to sync
+
+# 메리츠 저장소의 shared/(공통 화면)가 바뀌면 나머지 세 앱에 동기화를 알린다.
+#   · 같은 증권사(market) 앱은 템플릿이 같아 즉시 다시 그리는 것이 좋다.
+#   · 알림은 repository_dispatch(sync-dashboard) 이고, 받는 쪽은 위 sync-dashboard.yml 이다.
+#   · SYNC_PAT(다른 저장소에 dispatch 할 수 있는 토큰)이 없으면 알림만 건너뛰고,
+#     각 저장소의 6시간 예약 동기화가 대신 맞춘다.
+on:
+  push:
+    paths:
+      - "shared/brands.json"
+      - "shared/templates/**"
+      - "shared/sync_dashboards.py"
+  workflow_dispatch:
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 세 저장소에 동기화 요청
+        env:
+          TOKEN: ${{ secrets.SYNC_PAT }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::warning::SYNC_PAT 없음 — 각 저장소의 6시간 예약 동기화가 처리합니다"
+            exit 0
+          fi
+          for repo in kiwoom-kr-magic-split meritz-magic-split kis-magic-split; do
+            code=$(curl -sS -o /dev/null -w "%{http_code}" -X POST \
+              -H "Authorization: Bearer $TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/at6dole3-cmyk/$repo/dispatches" \
+              -d '{"event_type":"sync-dashboard"}')
+            echo "$repo → HTTP $code"
+          done

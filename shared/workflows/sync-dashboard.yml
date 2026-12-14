@@ -1,0 +1,82 @@
+name: Sync dashboard (magic-split-shared)
+
+# 매직스플릿 대시보드는 공통 템플릿으로 만들어진다. 이 워크플로는
+#   ① 공통 템플릿(공개 저장소 meritz-kr-magic-split/shared)을 내려받아
+#   ② 이 저장소의 화면(index.html)·아이콘·manifest 를 다시 그리고
+#   ③ 바뀐 것이 있으면 커밋한다.
+# 브랜드 색·로고·증권사 이름은 brands.json 값이라 그대로 유지된다.
+#
+# 설치: 이 파일을 각 앱 저장소의 .github/workflows/sync-dashboard.yml 로 올린다.
+#       (Pickle 의 GitHub 연결은 워크플로 파일 푸시를 거절하므로 웹에서 업로드)
+on:
+  push:
+    paths:
+      - "shared/**"
+  repository_dispatch:
+    types: [sync-dashboard]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-dashboard
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+
+      - name: 공통 템플릿 준비
+        run: |
+          set -e
+          SRC="https://raw.githubusercontent.com/at6dole3-cmyk/meritz-kr-magic-split/main/shared"
+          mkdir -p /tmp/shared/templates
+          if [ -f shared/brands.json ]; then
+            echo "이 저장소의 shared/ 를 정본으로 씁니다"
+            cp shared/brands.json shared/sync_dashboards.py /tmp/shared/
+            cp shared/templates/*.template.html /tmp/shared/templates/
+          else
+            echo "meritz-kr-magic-split/shared 에서 내려받습니다"
+            curl -fsSL "$SRC/brands.json" -o /tmp/shared/brands.json
+            curl -fsSL "$SRC/sync_dashboards.py" -o /tmp/shared/sync_dashboards.py
+            for t in kr us; do
+              curl -fsSL "$SRC/templates/$t.template.html" -o "/tmp/shared/templates/$t.template.html"
+            done
+          fi
+
+      - name: 이 저장소의 앱 id 찾기
+        id: app
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          repo = os.environ["GITHUB_REPOSITORY"]
+          brands = json.load(open("/tmp/shared/brands.json"))
+          hit = [a["id"] for a in brands["apps"] if a["repo"] == repo]
+          print("id=" + (hit[0] if hit else ""))
+          PY
+
+      - name: 화면 다시 그리기
+        if: steps.app.outputs.id != ''
+        run: |
+          python3 /tmp/shared/sync_dashboards.py --shared-dir /tmp/shared \
+            --render-app "${{ steps.app.outputs.id }}" --out .
+
+      - name: 바뀐 화면 커밋
+        if: steps.app.outputs.id != ''
+        run: |
+          git config user.name "magic-split-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html manifest.webmanifest assets
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋 생략"
+            exit 0
+          fi
+          git commit -m "chore(brand): 공통 대시보드 동기화 (${{ steps.app.outputs.id }})"
+          git push
