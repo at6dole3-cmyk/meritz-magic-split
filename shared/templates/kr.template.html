@@ -753,9 +753,9 @@
 
 <script>
 (function () {
-  var LS_MEMO = "mms.memo.v1";
+  var LS_MEMO = "mms.memo.{{APP_REPO_NAME}}.v1";
   var LS_PAT = "mms.gh_pat.v1";
-  var LS_CFG = "mms.web_settings.v1";
+  var LS_CFG = "mms.web_settings.{{APP_REPO_NAME}}.v1";
   var data = { settings: { symbols: [], fees: {}, safety: {}, mode: {} }, positions: { symbols: {}, totals: {}, history: [] } };
   var state = {
     view: localStorage.getItem("ms_view") || "balance",
