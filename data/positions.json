@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-14T10:35:43+09:00",
+  "updated_at": "2026-12-14T10:37:20+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": true,
@@ -13,8 +13,8 @@
     "pnl_usd": 0.0,
     "return_pct": 0.0,
     "realized_pnl_usd": 0.0,
-    "filled_count": 0,
-    "symbols": 3
+    "filled_count": 0.0,
+    "symbols": 3.0
   },
   "symbols": {
     "QQQM": {
@@ -106,7 +106,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-14T10:35:41+09:00"
+      "last_run_at": "2026-12-14T10:37:19+09:00"
     },
     "SCHD": {
       "symbol": "SCHD",
@@ -210,7 +210,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-14T10:35:41+09:00"
+      "last_run_at": "2026-12-14T10:37:19+09:00"
     },
     "SGOV": {
       "symbol": "SGOV",
@@ -236,7 +236,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-14T10:35:41+09:00"
+      "last_run_at": "2026-12-14T10:37:19+09:00"
     }
   },
   "history": [],
