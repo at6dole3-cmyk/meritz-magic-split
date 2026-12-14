@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-14T10:05:06+09:00",
+  "updated_at": "2026-12-14T10:06:17+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": true,
@@ -8,12 +8,12 @@
   },
   "cash_usd": 146.1,
   "totals": {
-    "cost_usd": 0.0,
-    "value_usd": 0.0,
-    "pnl_usd": 0.0,
-    "return_pct": 0.0,
+    "cost_usd": 9853.9,
+    "value_usd": 9853.7,
+    "pnl_usd": -0.2,
+    "return_pct": -0.0,
     "realized_pnl_usd": 0.0,
-    "filled_count": 0.0,
+    "filled_count": 1.0,
     "symbols": 3.0
   },
   "symbols": {
@@ -106,7 +106,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-14T10:05:01+09:00"
+      "last_run_at": "2026-12-14T10:06:15+09:00"
     },
     "SCHD": {
       "symbol": "SCHD",
@@ -210,7 +210,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-14T10:05:01+09:00"
+      "last_run_at": "2026-12-14T10:06:15+09:00"
     },
     "SGOV": {
       "symbol": "SGOV",
@@ -236,10 +236,29 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-14T10:05:01+09:00"
+      "last_run_at": "2026-12-14T10:06:15+09:00"
     }
   },
   "history": [
+    {
+      "id": "20261214100615-SGOV-1-BUY-2",
+      "at": "2026-12-14T10:06:15+09:00",
+      "symbol": "SGOV",
+      "name": "미국 초단기국채 ETF (파킹)",
+      "step": 1,
+      "side": "BUY",
+      "qty": 98,
+      "price": 100.55,
+      "fee_usd": 0.0,
+      "realized_pnl_usd": null,
+      "status": "dry_run",
+      "mode": "REAL",
+      "source": "auto",
+      "order_id": "",
+      "note": "유휴 달러 SGOV 강제 매수(파킹)",
+      "dry_run": true,
+      "notified": true
+    },
     {
       "id": "20261214100501-SGOV-1-BUY-1",
       "at": "2026-12-14T10:05:01+09:00",
