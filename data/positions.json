@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T01:55:19+09:00",
+  "updated_at": "2026-12-15T01:56:25+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": false,
@@ -9,9 +9,9 @@
   "cash_usd": 199.08,
   "totals": {
     "cost_usd": 9798.35,
-    "value_usd": 9783.42,
-    "pnl_usd": -14.93,
-    "return_pct": -0.15,
+    "value_usd": 9783.08,
+    "pnl_usd": -15.27,
+    "return_pct": -0.16,
     "realized_pnl_usd": 0.0,
     "filled_count": 3.0,
     "symbols": 3.0
@@ -20,9 +20,9 @@
     "SOXX": {
       "symbol": "SOXX",
       "name": "미국 반도체 ETF (iShares)",
-      "price": 132.51,
+      "price": 132.4525,
       "prev_close": 133.75,
-      "change_pct": -0.93,
+      "change_pct": -0.97,
       "first_base_price": null,
       "started": true,
       "steps": [
@@ -33,7 +33,7 @@
           "qty": 5,
           "cost_usd": 674.15,
           "target_price": 143.43,
-          "net_pct": -1.72,
+          "net_pct": -1.76,
           "opened_at": "2026-12-15T00:54:32+09:00",
           "order_id": "",
           "source": "",
@@ -106,7 +106,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T01:55:13+09:00"
+      "last_run_at": "2026-12-15T01:56:19+09:00"
     },
     "QQQM": {
       "symbol": "QQQM",
@@ -202,7 +202,7 @@
     "SGOV": {
       "symbol": "SGOV",
       "name": "미국 초단기국채 ETF (달러파킹)",
-      "price": 100.5544,
+      "price": 100.555,
       "prev_close": 100.55,
       "change_pct": 0.0,
       "first_base_price": null,
@@ -223,14 +223,14 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T01:55:13+09:00"
+      "last_run_at": "2026-12-15T01:56:19+09:00"
     },
     "SCHD": {
       "symbol": "SCHD",
       "name": "미국 배당성장 ETF (Schwab)",
-      "price": 33.715,
+      "price": 33.71,
       "prev_close": 34.02,
-      "change_pct": -0.9,
+      "change_pct": -0.91,
       "first_base_price": null,
       "started": true,
       "steps": [
@@ -241,7 +241,7 @@
           "qty": 20,
           "cost_usd": 678.0,
           "target_price": 34.98,
-          "net_pct": -0.55,
+          "net_pct": -0.56,
           "opened_at": "2026-12-15T00:54:32+09:00",
           "order_id": "",
           "source": "",
@@ -327,7 +327,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T01:55:13+09:00"
+      "last_run_at": "2026-12-15T01:56:19+09:00"
     }
   },
   "history": [],
@@ -343,12 +343,12 @@
       "rmnd_dqty": "25.0000000000",
       "seln_able_dqty": "25.0000000000",
       "avrg_unpr": "92.792000",
-      "vltn_prls_camt": "-596.3000",
-      "vltn_ert": "-25.7000",
-      "psnt_prc": "68.940000",
-      "prdy_vrss_rsfl_crnc_prc": "-0.17000000",
+      "vltn_prls_camt": "-597.5500",
+      "vltn_ert": "-25.7600",
+      "psnt_prc": "68.890000",
+      "prdy_vrss_rsfl_crnc_prc": "-0.22000000",
       "byov_camt": "2319.8000",
-      "frcr_vltn_amt": "1723.500",
+      "frcr_vltn_amt": "1722.250",
       "exrt": "1331.5000",
       "ovrs_stck_symb_iscd": "QLD",
       "ovrs_exch_vndr_idno": "0066",
@@ -369,12 +369,12 @@
       "rmnd_dqty": "20.0000000000",
       "seln_able_dqty": "20.0000000000",
       "avrg_unpr": "34.250000",
-      "vltn_prls_camt": "-10.7000",
-      "vltn_ert": "-1.5600",
-      "psnt_prc": "33.715000",
-      "prdy_vrss_rsfl_crnc_prc": "-0.30500000",
+      "vltn_prls_camt": "-10.8000",
+      "vltn_ert": "-1.5800",
+      "psnt_prc": "33.710000",
+      "prdy_vrss_rsfl_crnc_prc": "-0.31000000",
       "byov_camt": "685.0000",
-      "frcr_vltn_amt": "674.300",
+      "frcr_vltn_amt": "674.200",
       "exrt": "1331.5000",
       "ovrs_stck_symb_iscd": "SCHD",
       "ovrs_exch_vndr_idno": "0066",
@@ -395,12 +395,12 @@
       "rmnd_dqty": "84.0000000000",
       "seln_able_dqty": "84.0000000000",
       "avrg_unpr": "100.559800",
-      "vltn_prls_camt": "-0.4800",
-      "vltn_ert": "-0.0100",
-      "psnt_prc": "100.554200",
-      "prdy_vrss_rsfl_crnc_prc": "0.00420000",
+      "vltn_prls_camt": "-0.3100",
+      "vltn_ert": "0.0000",
+      "psnt_prc": "100.556300",
+      "prdy_vrss_rsfl_crnc_prc": "0.00630000",
       "byov_camt": "8447.0300",
-      "frcr_vltn_amt": "8446.550",
+      "frcr_vltn_amt": "8446.720",
       "exrt": "1331.5000",
       "ovrs_stck_symb_iscd": "SGOV",
       "ovrs_exch_vndr_idno": "0321",
@@ -421,12 +421,12 @@
       "rmnd_dqty": "5.0000000000",
       "seln_able_dqty": "5.0000000000",
       "avrg_unpr": "133.926000",
-      "vltn_prls_camt": "-6.7300",
-      "vltn_ert": "-1.0100",
-      "psnt_prc": "132.580000",
-      "prdy_vrss_rsfl_crnc_prc": "-1.17000000",
+      "vltn_prls_camt": "-7.4300",
+      "vltn_ert": "-1.1100",
+      "psnt_prc": "132.440000",
+      "prdy_vrss_rsfl_crnc_prc": "-1.31000000",
       "byov_camt": "669.6300",
-      "frcr_vltn_amt": "662.900",
+      "frcr_vltn_amt": "662.200",
       "exrt": "1331.5000",
       "ovrs_stck_symb_iscd": "SOXX",
       "ovrs_exch_vndr_idno": "0537",
