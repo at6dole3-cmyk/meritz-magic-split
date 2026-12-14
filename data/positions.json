@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T06:31:07+09:00",
+  "updated_at": "2026-12-15T06:36:20+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": true,
@@ -106,7 +106,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T06:31:01+09:00"
+      "last_run_at": "2026-12-15T06:36:12+09:00"
     },
     "QQQM": {
       "symbol": "QQQM",
@@ -223,7 +223,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T06:31:01+09:00"
+      "last_run_at": "2026-12-15T06:36:12+09:00"
     },
     "SCHD": {
       "symbol": "SCHD",
@@ -327,7 +327,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T06:31:01+09:00"
+      "last_run_at": "2026-12-15T06:36:12+09:00"
     }
   },
   "history": [],
@@ -343,12 +343,12 @@
       "rmnd_dqty": "25.0000000000",
       "seln_able_dqty": "25.0000000000",
       "avrg_unpr": "92.792000",
-      "vltn_prls_camt": "-623.3000",
-      "vltn_ert": "-26.8700",
-      "psnt_prc": "67.860000",
+      "vltn_prls_camt": "-623.8100",
+      "vltn_ert": "-26.8900",
+      "psnt_prc": "67.839800",
       "prdy_vrss_rsfl_crnc_prc": "-1.86000000",
       "byov_camt": "2319.8000",
-      "frcr_vltn_amt": "1696.500",
+      "frcr_vltn_amt": "1695.990",
       "exrt": "1331.5000",
       "ovrs_stck_symb_iscd": "QLD",
       "ovrs_exch_vndr_idno": "0066",
@@ -369,12 +369,12 @@
       "rmnd_dqty": "20.0000000000",
       "seln_able_dqty": "20.0000000000",
       "avrg_unpr": "34.250000",
-      "vltn_prls_camt": "-11.2000",
-      "vltn_ert": "-1.6400",
-      "psnt_prc": "33.690300",
+      "vltn_prls_camt": "-11.0100",
+      "vltn_ert": "-1.6100",
+      "psnt_prc": "33.699800",
       "prdy_vrss_rsfl_crnc_prc": "-0.39000000",
       "byov_camt": "685.0000",
-      "frcr_vltn_amt": "673.800",
+      "frcr_vltn_amt": "673.990",
       "exrt": "1331.5000",
       "ovrs_stck_symb_iscd": "SCHD",
       "ovrs_exch_vndr_idno": "0066",
@@ -395,12 +395,12 @@
       "rmnd_dqty": "84.0000000000",
       "seln_able_dqty": "84.0000000000",
       "avrg_unpr": "100.559800",
-      "vltn_prls_camt": "-0.8300",
-      "vltn_ert": "-0.0100",
-      "psnt_prc": "100.550000",
+      "vltn_prls_camt": "-0.1700",
+      "vltn_ert": "0.0000",
+      "psnt_prc": "100.557900",
       "prdy_vrss_rsfl_crnc_prc": "0.01000000",
       "byov_camt": "8447.0300",
-      "frcr_vltn_amt": "8446.200",
+      "frcr_vltn_amt": "8446.860",
       "exrt": "1331.5000",
       "ovrs_stck_symb_iscd": "SGOV",
       "ovrs_exch_vndr_idno": "0321",
@@ -421,12 +421,12 @@
       "rmnd_dqty": "5.0000000000",
       "seln_able_dqty": "5.0000000000",
       "avrg_unpr": "133.926000",
-      "vltn_prls_camt": "-16.5300",
-      "vltn_ert": "-2.4700",
-      "psnt_prc": "130.620000",
+      "vltn_prls_camt": "-15.7800",
+      "vltn_ert": "-2.3600",
+      "psnt_prc": "130.770200",
       "prdy_vrss_rsfl_crnc_prc": "-4.39000000",
       "byov_camt": "669.6300",
-      "frcr_vltn_amt": "653.100",
+      "frcr_vltn_amt": "653.850",
       "exrt": "1331.5000",
       "ovrs_stck_symb_iscd": "SOXX",
       "ovrs_exch_vndr_idno": "0537",
