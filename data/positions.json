@@ -1,43 +1,43 @@
 {
   "version": 1,
-  "updated_at": "2026-12-14T18:35:33+09:00",
+  "updated_at": "2026-12-14T18:40:50+09:00",
   "mode": {
     "env": "REAL",
-    "dry_run": true,
+    "dry_run": false,
     "run_mode": "live-data"
   },
   "cash_usd": 10000.0,
   "totals": {
-    "cost_usd": 1354.93,
-    "value_usd": 1353.96,
-    "pnl_usd": -0.97,
-    "return_pct": -0.07,
+    "cost_usd": 0.0,
+    "value_usd": 0.0,
+    "pnl_usd": 0.0,
+    "return_pct": 0.0,
     "realized_pnl_usd": 0.0,
-    "filled_count": 2.0,
+    "filled_count": 0.0,
     "symbols": 3.0
   },
   "symbols": {
     "SOXX": {
       "symbol": "SOXX",
       "name": "미국 반도체 ETF (iShares)",
-      "price": 133.8,
+      "price": 133.74,
       "prev_close": 133.75,
-      "change_pct": 0.04,
+      "change_pct": -0.01,
       "first_base_price": 133.9475,
       "started": true,
       "steps": [
         {
           "step": 1,
-          "status": "filled",
-          "entry_price": 133.9475,
-          "qty": 5,
-          "cost_usd": 669.74,
+          "status": "empty",
+          "entry_price": 0.0,
+          "qty": 0,
+          "cost_usd": 0.0,
           "target_price": 142.5,
           "net_pct": -0.11,
           "opened_at": "2026-12-14T18:29:45+09:00",
           "order_id": "",
           "source": "auto",
-          "simulated": true
+          "simulated": false
         },
         {
           "step": 2,
@@ -106,29 +106,29 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-14T18:35:25+09:00"
+      "last_run_at": "2026-12-14T18:40:38+09:00"
     },
     "SCHD": {
       "symbol": "SCHD",
       "name": "미국 배당성장 ETF (Schwab)",
-      "price": 34.2495,
+      "price": 34.2405,
       "prev_close": 34.02,
-      "change_pct": 0.67,
+      "change_pct": 0.65,
       "first_base_price": 34.2595,
       "started": true,
       "steps": [
         {
           "step": 1,
-          "status": "filled",
-          "entry_price": 34.2595,
-          "qty": 20,
-          "cost_usd": 685.19,
+          "status": "empty",
+          "entry_price": 0.0,
+          "qty": 0,
+          "cost_usd": 0.0,
           "target_price": 35.36,
           "net_pct": -0.03,
           "opened_at": "2026-12-14T18:29:45+09:00",
           "order_id": "",
           "source": "auto",
-          "simulated": true
+          "simulated": false
         },
         {
           "step": 2,
@@ -210,7 +210,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-14T18:35:25+09:00"
+      "last_run_at": "2026-12-14T18:40:38+09:00"
     },
     "SGOV": {
       "symbol": "SGOV",
@@ -236,7 +236,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-14T18:35:25+09:00"
+      "last_run_at": "2026-12-14T18:40:38+09:00"
     }
   },
   "history": [
@@ -291,12 +291,12 @@
       "rmnd_dqty": "25.0000000000",
       "seln_able_dqty": "25.0000000000",
       "avrg_unpr": "92.792000",
-      "vltn_prls_camt": "-578.8000",
-      "vltn_ert": "-24.9500",
-      "psnt_prc": "69.640000",
-      "prdy_vrss_rsfl_crnc_prc": "0.53000000",
+      "vltn_prls_camt": "-579.5500",
+      "vltn_ert": "-24.9800",
+      "psnt_prc": "69.610000",
+      "prdy_vrss_rsfl_crnc_prc": "0.50000000",
       "byov_camt": "2319.8000",
-      "frcr_vltn_amt": "1741.000",
+      "frcr_vltn_amt": "1740.250",
       "exrt": "1331.5000",
       "ovrs_stck_symb_iscd": "QLD",
       "ovrs_exch_vndr_idno": "0066",
