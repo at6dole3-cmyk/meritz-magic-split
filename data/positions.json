@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-14T10:23:21+09:00",
+  "updated_at": "2026-12-14T10:35:43+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": true,
@@ -13,8 +13,8 @@
     "pnl_usd": 0.0,
     "return_pct": 0.0,
     "realized_pnl_usd": 0.0,
-    "filled_count": 0,
-    "symbols": 3
+    "filled_count": 0.0,
+    "symbols": 3.0
   },
   "symbols": {
     "QQQM": {
@@ -106,7 +106,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-14T10:23:19+09:00"
+      "last_run_at": "2026-12-14T10:35:41+09:00"
     },
     "SCHD": {
       "symbol": "SCHD",
@@ -210,7 +210,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-14T10:23:19+09:00"
+      "last_run_at": "2026-12-14T10:35:41+09:00"
     },
     "SGOV": {
       "symbol": "SGOV",
@@ -219,14 +219,14 @@
       "prev_close": 100.5,
       "change_pct": 0.05,
       "first_base_price": null,
-      "started": false,
+      "started": true,
       "steps": [
         {
           "step": 1,
-          "status": "empty",
-          "entry_price": 0.0,
-          "qty": 0,
-          "cost_usd": 0.0,
+          "status": "filled",
+          "entry_price": 100.55,
+          "qty": 98,
+          "cost_usd": 9853.9,
           "target_price": 0.0,
           "net_pct": 0.0,
           "opened_at": "",
@@ -236,9 +236,29 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-14T10:23:19+09:00"
+      "last_run_at": "2026-12-14T10:35:41+09:00"
     }
   },
-  "history": [],
+  "history": [
+    {
+      "id": "20261214103541-SGOV-1-BUY-1",
+      "at": "2026-12-14T10:35:41+09:00",
+      "symbol": "SGOV",
+      "name": "미국 초단기국채 ETF (파킹)",
+      "step": 1,
+      "side": "BUY",
+      "qty": 98,
+      "price": 100.55,
+      "fee_usd": 0.0,
+      "realized_pnl_usd": null,
+      "status": "dry_run",
+      "mode": "REAL",
+      "source": "auto",
+      "order_id": "",
+      "note": "유휴 달러 SGOV 강제 매수(파킹)",
+      "dry_run": true,
+      "notified": true
+    }
+  ],
   "last_run": {}
 }
