@@ -8,106 +8,15 @@
   },
   "cash_usd": 146.1,
   "totals": {
-    "cost_usd": 1727.75,
-    "value_usd": 1727.75,
+    "cost_usd": 0.0,
+    "value_usd": 0.0,
     "pnl_usd": 0.0,
     "return_pct": 0.0,
     "realized_pnl_usd": 0.0,
-    "filled_count": 1,
-    "symbols": 4
+    "filled_count": 0,
+    "symbols": 3
   },
   "symbols": {
-    "QLD": {
-      "symbol": "QLD",
-      "name": "나스닥 100 2배 (ProShares)",
-      "price": 69.11,
-      "prev_close": 67.44,
-      "change_pct": 2.48,
-      "first_base_price": 69.11,
-      "started": true,
-      "steps": [
-        {
-          "step": 1,
-          "status": "filled",
-          "entry_price": 69.11,
-          "qty": 25,
-          "cost_usd": 1727.75,
-          "target_price": 73.26,
-          "net_pct": 0.0,
-          "opened_at": "2026-12-14T10:25:00+09:00",
-          "order_id": "existing",
-          "source": "existing",
-          "simulated": false
-        },
-        {
-          "step": 2,
-          "status": "empty",
-          "entry_price": 0.0,
-          "qty": 0,
-          "cost_usd": 0.0,
-          "target_price": 0.0,
-          "net_pct": 0.0,
-          "opened_at": "",
-          "order_id": "",
-          "source": "",
-          "simulated": false
-        },
-        {
-          "step": 3,
-          "status": "empty",
-          "entry_price": 0.0,
-          "qty": 0,
-          "cost_usd": 0.0,
-          "target_price": 0.0,
-          "net_pct": 0.0,
-          "opened_at": "",
-          "order_id": "",
-          "source": "",
-          "simulated": false
-        },
-        {
-          "step": 4,
-          "status": "empty",
-          "entry_price": 0.0,
-          "qty": 0,
-          "cost_usd": 0.0,
-          "target_price": 0.0,
-          "net_pct": 0.0,
-          "opened_at": "",
-          "order_id": "",
-          "source": "",
-          "simulated": false
-        },
-        {
-          "step": 5,
-          "status": "empty",
-          "entry_price": 0.0,
-          "qty": 0,
-          "cost_usd": 0.0,
-          "target_price": 0.0,
-          "net_pct": 0.0,
-          "opened_at": "",
-          "order_id": "",
-          "source": "",
-          "simulated": false
-        },
-        {
-          "step": 6,
-          "status": "empty",
-          "entry_price": 0.0,
-          "qty": 0,
-          "cost_usd": 0.0,
-          "target_price": 0.0,
-          "net_pct": 0.0,
-          "opened_at": "",
-          "order_id": "",
-          "source": "",
-          "simulated": false
-        }
-      ],
-      "alerts": [],
-      "last_run_at": "2026-12-14T10:25:00+09:00"
-    },
     "QQQM": {
       "symbol": "QQQM",
       "name": "나스닥 100 ETF (Invesco Mini)",
