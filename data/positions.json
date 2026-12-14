@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-14T10:45:34+09:00",
+  "updated_at": "2026-12-14T16:41:44+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": true,
@@ -8,15 +8,104 @@
   },
   "cash_usd": 10000.0,
   "totals": {
-    "cost_usd": 0.0,
-    "value_usd": 0.0,
-    "pnl_usd": 0.0,
-    "return_pct": 0.0,
-    "realized_pnl_usd": 0.0,
-    "filled_count": 0.0,
-    "symbols": 3.0
+    "cost_usd": 2319.8,
+    "value_usd": 1752.0,
+    "pnl_usd": -567.8,
+    "return_pct": -24.48,
+    "realized_pnl_usd": 0.0
   },
   "symbols": {
+    "QLD": {
+      "symbol": "QLD",
+      "name": "나스닥 100 2배 레버리지 ETF (ProShares)",
+      "price": 70.08,
+      "prev_close": 69.11,
+      "change_pct": 1.4,
+      "first_base_price": 92.792,
+      "started": true,
+      "steps": [
+        {
+          "step": 1,
+          "status": "filled",
+          "entry_price": 92.792,
+          "qty": 25,
+          "cost_usd": 2319.8,
+          "target_price": 98.82,
+          "net_pct": 6.5,
+          "opened_at": "2026-12-14T16:43:00+09:00",
+          "order_id": "existing",
+          "source": "existing",
+          "simulated": false
+        },
+        {
+          "step": 2,
+          "status": "empty",
+          "entry_price": 0.0,
+          "qty": 0,
+          "cost_usd": 0.0,
+          "target_price": 0.0,
+          "net_pct": 0.0,
+          "opened_at": "",
+          "order_id": "",
+          "source": "",
+          "simulated": false
+        },
+        {
+          "step": 3,
+          "status": "empty",
+          "entry_price": 0.0,
+          "qty": 0,
+          "cost_usd": 0.0,
+          "target_price": 0.0,
+          "net_pct": 0.0,
+          "opened_at": "",
+          "order_id": "",
+          "source": "",
+          "simulated": false
+        },
+        {
+          "step": 4,
+          "status": "empty",
+          "entry_price": 0.0,
+          "qty": 0,
+          "cost_usd": 0.0,
+          "target_price": 0.0,
+          "net_pct": 0.0,
+          "opened_at": "",
+          "order_id": "",
+          "source": "",
+          "simulated": false
+        },
+        {
+          "step": 5,
+          "status": "empty",
+          "entry_price": 0.0,
+          "qty": 0,
+          "cost_usd": 0.0,
+          "target_price": 0.0,
+          "net_pct": 0.0,
+          "opened_at": "",
+          "order_id": "",
+          "source": "",
+          "simulated": false
+        },
+        {
+          "step": 6,
+          "status": "empty",
+          "entry_price": 0.0,
+          "qty": 0,
+          "cost_usd": 0.0,
+          "target_price": 0.0,
+          "net_pct": 0.0,
+          "opened_at": "",
+          "order_id": "",
+          "source": "",
+          "simulated": false
+        }
+      ],
+      "alerts": [],
+      "last_run_at": "2026-12-14T16:41:44+09:00"
+    },
     "QQQM": {
       "symbol": "QQQM",
       "name": "나스닥 100 ETF (Invesco Mini)",
@@ -106,7 +195,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-14T10:45:33+09:00"
+      "last_run_at": "2026-12-14T16:41:43+09:00"
     },
     "SCHD": {
       "symbol": "SCHD",
@@ -210,7 +299,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-14T10:45:33+09:00"
+      "last_run_at": "2026-12-14T16:41:43+09:00"
     },
     "SGOV": {
       "symbol": "SGOV",
@@ -236,9 +325,37 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-14T10:45:33+09:00"
+      "last_run_at": "2026-12-14T16:41:43+09:00"
     }
   },
   "history": [],
-  "last_run": {}
+  "last_run": {},
+  "account_holdings": [
+    {
+      "prod_cls_name": "일반",
+      "rmnd_clcd": "1",
+      "ovrs_stck_mrkt_tr_cls_code": "01",
+      "crcd": "USD",
+      "iscd": "QLD.AX",
+      "isnm": "PROSHARES QQQ 2X",
+      "rmnd_dqty": "25.0000000000",
+      "seln_able_dqty": "25.0000000000",
+      "avrg_unpr": "92.792000",
+      "vltn_prls_camt": "-567.8000",
+      "vltn_ert": "-24.4800",
+      "psnt_prc": "70.080000",
+      "prdy_vrss_rsfl_crnc_prc": "0.97000000",
+      "byov_camt": "2319.8000",
+      "frcr_vltn_amt": "1752.000",
+      "exrt": "1331.5000",
+      "ovrs_stck_symb_iscd": "QLD",
+      "ovrs_exch_vndr_idno": "0066",
+      "dcpn_loeq_ciph": 4,
+      "ovrs_stck_rsfl_tpcd": "2",
+      "loan_dtl_type_code": "0000",
+      "loan_date": "",
+      "loan_srno": 0,
+      "mtrt_date": ""
+    }
+  ]
 }
