@@ -1,14 +1,14 @@
 {
   "version": 1,
   "account_masked": "****6634",
-  "updated_at": "2026-12-13T23:32:07+09:00",
+  "updated_at": "2026-12-14T15:00:09.034Z",
   "mode": {
     "env": "REAL",
     "dry_run": false
   },
   "fees": {
-    "buy_pct": 0.0,
-    "sell_pct": 0.0,
+    "buy_pct": 0,
+    "sell_pct": 0,
     "sec_pct": 0.00206,
     "extra_sell_pct": 0
   },
@@ -34,9 +34,9 @@
       "auto": true,
       "max_step": 6,
       "sizing": "amount",
-      "first_amount_usd": 800.0,
+      "first_amount_usd": 800,
       "qty": 1,
-      "step_factor": 1.0,
+      "step_factor": 1,
       "drop_pct": 5.5,
       "target_pct": 6.5,
       "base_mode": "prev",
@@ -52,11 +52,11 @@
       "auto": true,
       "max_step": 7,
       "sizing": "amount",
-      "first_amount_usd": 700.0,
+      "first_amount_usd": 700,
       "qty": 1,
-      "step_factor": 1.0,
+      "step_factor": 1,
       "drop_pct": 2.5,
-      "target_pct": 3.0,
+      "target_pct": 3,
       "base_mode": "prev",
       "first_entry": {
         "mode": "market",
@@ -70,11 +70,11 @@
       "auto": false,
       "max_step": 1,
       "sizing": "amount",
-      "first_amount_usd": 100.0,
+      "first_amount_usd": 100,
       "qty": 1,
-      "step_factor": 1.0,
-      "drop_pct": 50.0,
-      "target_pct": 50.0,
+      "step_factor": 1,
+      "drop_pct": 50,
+      "target_pct": 50,
       "base_mode": "prev",
       "first_entry": {
         "mode": "manual",
@@ -87,7 +87,7 @@
     "enabled": true,
     "symbol": "SGOV",
     "exchange": "NYSE",
-    "min_idle_cash_usd": 250.0,
-    "buffer_cash_usd": 120.0
+    "min_idle_cash_usd": 250,
+    "buffer_cash_usd": 120
   }
 }
