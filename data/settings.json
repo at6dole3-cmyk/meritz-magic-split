@@ -4,13 +4,13 @@
   "updated_at": "2026-12-13T23:32:07+09:00",
   "mode": {
     "env": "REAL",
-    "dry_run": true
+    "dry_run": false
   },
   "fees": {
     "buy_pct": 0.0,
     "sell_pct": 0.0,
     "sec_pct": 0.00206,
-    "extra_sell_pct": 0.0
+    "extra_sell_pct": 0
   },
   "safety": {
     "max_capital_usd": 100000,
@@ -24,9 +24,6 @@
     "sell"
   ],
   "baseline_holdings": {
-    "QQQ": 167,
-    "SPY": 15,
-    "SOXX": 15,
     "QLD": 25
   },
   "symbols": [
