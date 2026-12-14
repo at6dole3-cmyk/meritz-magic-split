@@ -28,17 +28,17 @@
   },
   "symbols": [
     {
-      "symbol": "QQQM",
-      "name": "인베스코 나스닥 100 미니 ETF",
+      "symbol": "SOXX",
+      "name": "미국 반도체 ETF (iShares)",
       "exchange": "NASD",
       "auto": true,
-      "max_step": 5,
+      "max_step": 6,
       "sizing": "amount",
       "first_amount_usd": 800.0,
       "qty": 1,
       "step_factor": 1.0,
-      "drop_pct": 3.5,
-      "target_pct": 4.0,
+      "drop_pct": 5.5,
+      "target_pct": 6.5,
       "base_mode": "prev",
       "first_entry": {
         "mode": "market",
@@ -57,24 +57,6 @@
       "step_factor": 1.0,
       "drop_pct": 2.5,
       "target_pct": 3.0,
-      "base_mode": "prev",
-      "first_entry": {
-        "mode": "market",
-        "price": null
-      }
-    },
-    {
-      "symbol": "SOXX",
-      "name": "미국 반도체 ETF (iShares)",
-      "exchange": "NASD",
-      "auto": true,
-      "max_step": 1,
-      "sizing": "amount",
-      "first_amount_usd": 800.0,
-      "qty": 1,
-      "step_factor": 1.0,
-      "drop_pct": 5.5,
-      "target_pct": 6.5,
       "base_mode": "prev",
       "first_entry": {
         "mode": "market",
