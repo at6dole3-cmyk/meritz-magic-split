@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T03:35:21+09:00",
+  "updated_at": "2026-12-15T03:36:42+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": false,
@@ -9,9 +9,9 @@
   "cash_usd": 199.08,
   "totals": {
     "cost_usd": 9798.35,
-    "value_usd": 9783.82,
-    "pnl_usd": -14.53,
-    "return_pct": -0.15,
+    "value_usd": 9784.37,
+    "pnl_usd": -13.98,
+    "return_pct": -0.14,
     "realized_pnl_usd": 0.0,
     "filled_count": 3.0,
     "symbols": 3.0
@@ -20,9 +20,9 @@
     "SOXX": {
       "symbol": "SOXX",
       "name": "미국 반도체 ETF (iShares)",
-      "price": 132.44,
+      "price": 132.4899,
       "prev_close": 133.75,
-      "change_pct": -0.98,
+      "change_pct": -0.94,
       "first_base_price": null,
       "started": true,
       "steps": [
@@ -33,7 +33,7 @@
           "qty": 5,
           "cost_usd": 674.15,
           "target_price": 143.43,
-          "net_pct": -1.77,
+          "net_pct": -1.74,
           "opened_at": "2026-12-15T00:54:32+09:00",
           "order_id": "",
           "source": "",
@@ -106,7 +106,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T03:35:15+09:00"
+      "last_run_at": "2026-12-15T03:36:36+09:00"
     },
     "QQQM": {
       "symbol": "QQQM",
@@ -223,14 +223,14 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T03:35:15+09:00"
+      "last_run_at": "2026-12-15T03:36:36+09:00"
     },
     "SCHD": {
       "symbol": "SCHD",
       "name": "미국 배당성장 ETF (Schwab)",
-      "price": 33.7501,
+      "price": 33.765,
       "prev_close": 34.02,
-      "change_pct": -0.79,
+      "change_pct": -0.75,
       "first_base_price": null,
       "started": true,
       "steps": [
@@ -240,8 +240,8 @@
           "entry_price": 33.9,
           "qty": 20,
           "cost_usd": 678.0,
-          "target_price": 34.99,
-          "net_pct": -0.44,
+          "target_price": 34.98,
+          "net_pct": -0.4,
           "opened_at": "2026-12-15T00:54:32+09:00",
           "order_id": "",
           "source": "",
@@ -327,7 +327,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T03:35:15+09:00"
+      "last_run_at": "2026-12-15T03:36:36+09:00"
     }
   },
   "history": [],
@@ -343,12 +343,12 @@
       "rmnd_dqty": "25.0000000000",
       "seln_able_dqty": "25.0000000000",
       "avrg_unpr": "92.792000",
-      "vltn_prls_camt": "-603.6200",
-      "vltn_ert": "-26.0200",
-      "psnt_prc": "68.647400",
-      "prdy_vrss_rsfl_crnc_prc": "-0.46260000",
+      "vltn_prls_camt": "-600.3000",
+      "vltn_ert": "-25.8800",
+      "psnt_prc": "68.780000",
+      "prdy_vrss_rsfl_crnc_prc": "-0.33000000",
       "byov_camt": "2319.8000",
-      "frcr_vltn_amt": "1716.180",
+      "frcr_vltn_amt": "1719.500",
       "exrt": "1331.5000",
       "ovrs_stck_symb_iscd": "QLD",
       "ovrs_exch_vndr_idno": "0066",
@@ -369,12 +369,12 @@
       "rmnd_dqty": "20.0000000000",
       "seln_able_dqty": "20.0000000000",
       "avrg_unpr": "34.250000",
-      "vltn_prls_camt": "-10.0000",
-      "vltn_ert": "-1.4600",
-      "psnt_prc": "33.750100",
-      "prdy_vrss_rsfl_crnc_prc": "-0.26990000",
+      "vltn_prls_camt": "-9.8000",
+      "vltn_ert": "-1.4300",
+      "psnt_prc": "33.760100",
+      "prdy_vrss_rsfl_crnc_prc": "-0.25990000",
       "byov_camt": "685.0000",
-      "frcr_vltn_amt": "675.000",
+      "frcr_vltn_amt": "675.200",
       "exrt": "1331.5000",
       "ovrs_stck_symb_iscd": "SCHD",
       "ovrs_exch_vndr_idno": "0066",
@@ -421,12 +421,12 @@
       "rmnd_dqty": "5.0000000000",
       "seln_able_dqty": "5.0000000000",
       "avrg_unpr": "133.926000",
-      "vltn_prls_camt": "-7.4300",
-      "vltn_ert": "-1.1100",
-      "psnt_prc": "132.440000",
-      "prdy_vrss_rsfl_crnc_prc": "-1.31000000",
+      "vltn_prls_camt": "-7.1100",
+      "vltn_ert": "-1.0600",
+      "psnt_prc": "132.505000",
+      "prdy_vrss_rsfl_crnc_prc": "-1.24500000",
       "byov_camt": "669.6300",
-      "frcr_vltn_amt": "662.200",
+      "frcr_vltn_amt": "662.520",
       "exrt": "1331.5000",
       "ovrs_stck_symb_iscd": "SOXX",
       "ovrs_exch_vndr_idno": "0537",
