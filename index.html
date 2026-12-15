@@ -1,6 +1,6 @@
 <!-- magic-split-shared template v3 · 2026-12-14 (동기화 검증 라운드) -->
 <!doctype html>
-<!-- magic-split-shared:sha=a057070700 app=meritz-us -->
+<!-- magic-split-shared:sha=04cf0b6953 app=meritz-us -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
@@ -2185,8 +2185,8 @@
     var when = at.slice(5, 10).replace("-", ".") + " " + at.slice(11, 16);
     return '<div class="os-item">' +
       '<span class="os-tag ' + (isSell ? "sell" : "buy") + '">' + (isSell ? "매도" : "매수") + "</span>" +
-      '<div><div class="os-item-name">' + name + '<span class="os-item-code">' + sym + "</span></div>" +
-      '<div class="os-item-sub">' + (h.step ? h.step + "차 · " : "") + when + osStatusKo(h.status) + "</div></div>" +
+      '<div><div class="os-item-name">' + name + "</div>" +
+      '<div class="os-item-sub">' + sym + (h.step ? " · " + h.step + "차" : "") + " · " + when + osStatusKo(h.status) + "</div></div>" +
       '<div class="os-item-r num">' + osFmtQty(h.qty || 0) + "주 · " + fUsd(h.price) +
       '<div class="r2">' + fUsd(Number(h.qty || 0) * Number(h.price || 0)) + "</div></div></div>";
   }
@@ -2249,8 +2249,8 @@
         var filled = Number(o.filled_qty || 0);
         return '<div class="os-item">' +
           '<span class="os-tag ' + (isSell ? "sell" : "buy") + '">' + (isSell ? "매도" : "매수") + "</span>" +
-          '<div><div class="os-item-name">' + name + '<span class="os-item-code">' + sym + "</span></div>" +
-          '<div class="os-item-sub">주문가 ' + fUsd(o.price) + (when ? " · " + when : "") + "</div></div>" +
+          '<div><div class="os-item-name">' + name + "</div>" +
+          '<div class="os-item-sub">' + sym + " · 주문가 " + fUsd(o.price) + (when ? " · " + when : "") + "</div></div>" +
           '<div class="os-item-r num">잔여 ' + osFmtQty(o.qty) + "주" +
           (filled ? '<div class="r2">체결 ' + osFmtQty(filled) + "주</div>" : '<div class="r2">' + fUsd(o.amount) + "</div>") +
           "</div></div>";
