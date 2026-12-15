@@ -346,6 +346,24 @@
   }
   .toast.show { opacity: 1; }
 
+  /* ── 수량 불일치 경고 (증권사 잔고 ↔ 차수 기록) ── */
+  .qty-warn {
+    margin: 8px 12px 0; padding: 10px 12px; border-radius: 12px;
+    background: #fff1f2; border: 1.5px solid #fda4af; color: #9f1239;
+    font-size: 12.5px; font-weight: 700; line-height: 1.5;
+  }
+  .qty-warn[hidden] { display: none; }
+  .qty-warn .qw-head { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 900; margin-bottom: 4px; }
+  .qty-warn ul { margin: 0; padding-left: 16px; }
+  .qty-warn li { margin: 2px 0; word-break: keep-all; }
+  .qty-warn .qw-sub { margin-top: 6px; font-weight: 600; color: #b91c1c; opacity: .9; font-size: 11.5px; }
+  .warn-chip {
+    display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 4px;
+    background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5;
+    font-size: 9.5px; font-weight: 800; vertical-align: middle; white-space: nowrap;
+  }
+  .auto-badge.lock { background: #dc2626; box-shadow: 0 0 0 2px #fecaca; }
+
   /* ── 증권사 브랜드 테마 (magic-split-shared 가 생성) ── */
   .topbar { border-bottom: 2px solid var(--brand); }
   .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
@@ -399,6 +417,7 @@
     <span>📢 <strong>{{BRAND_NAME}}</strong> {{MARKET_NAME}} 스플릿 <span id="topModeLabel">실계좌</span></span>
     <span class="num" id="topUpdated">-</span>
   </div>
+  <div id="qtyWarnBox" class="qty-warn" hidden></div>
 
   <!-- 1. 잔고 뷰 -->
   <section class="view active" id="view-balance">
@@ -439,6 +458,7 @@
     <div class="info-section">
       <div class="info-head">
         <div><span class="info-title">잔고 정보</span><span class="acct-tag" id="acctTagSteps">({{BRAND_NAME}} : REAL)</span></div>
+        <span class="acct-tag" id="stepsStatusMeta" style="margin-left:auto;font-weight:700;"></span>
       </div>
       <div class="step-sum-grid num">
         <div class="step-sum-left">
@@ -646,6 +666,7 @@
         <button type="button" class="icon-btn" data-close="symCfgModal">✕</button>
       </div>
     </div>
+    <div class="qty-warn" id="scWarn" style="margin:10px 14px 0" hidden></div>
     <div class="sheet-body" style="padding:0">
       <div class="cfg-header-band">
         <div class="left-title">
@@ -785,6 +806,59 @@
     el.addEventListener("click", function () { closeModal(el.dataset.close); });
   });
 
+
+  // ── 수량 불일치 잠금 표시 ────────────────────────────────────────────────
+  // 엔진이 positions.json 에 남긴 auto·manual_lock·qty_mismatch_warning 을 그대로 보여 준다.
+  function symState(sym) {
+    var m = (data.positions && data.positions.symbols) ? data.positions.symbols : {};
+    return m[sym] || null;
+  }
+  function isQtyLocked(sym) {
+    var s = symState(sym);
+    return !!(s && (s.manual_lock || s.qty_mismatch_warning));
+  }
+  function symWarn(sym) {
+    var s = symState(sym);
+    if (!s) return "";
+    return String(s.qty_mismatch_warning || (s.manual_lock ? (s.manual_lock_reason || "") : "") || "");
+  }
+  function symIsAuto(c) {
+    var s = symState(c.symbol);
+    if (s && s.auto !== undefined && s.auto !== null) return !!s.auto;
+    return !!c.auto;
+  }
+  function warnChip(sym) {
+    if (!isQtyLocked(sym)) return "";
+    var s = symState(sym) || {};
+    var tip = symWarn(sym) || "수량 불일치";
+    if (s.broker_qty != null && s.expected_qty != null) tip += " (" + s.broker_qty + "주 vs " + s.expected_qty + "주)";
+    return '<span class="warn-chip" title="' + tip + '">⚠ 수량불일치</span>';
+  }
+  function autoBadge(c) {
+    var isAuto = symIsAuto(c);
+    var locked = isQtyLocked(c.symbol);
+    return '<span class="auto-badge ' + (isAuto ? "" : "m") + (locked ? " lock" : "") + '"' +
+      (locked ? ' title="수량 불일치로 수동 모드 전환됨"' : "") + '>' + (isAuto ? "A" : "M") + '</span>';
+  }
+  function renderQtyWarnings(pos, symCfgs) {
+    var box = document.getElementById("qtyWarnBox");
+    if (!box) return;
+    var items = [], seen = {};
+    function add(text) {
+      var t = String(text || "").replace(/^⚠️?\s*/, "").trim();
+      if (!t || seen[t]) return;
+      seen[t] = 1;
+      items.push(t);
+    }
+    (pos.warnings || []).forEach(add);
+    (symCfgs || []).forEach(function (c) { add(symWarn(c.symbol)); });
+    if (!items.length) { box.hidden = true; box.innerHTML = ""; return; }
+    box.innerHTML = '<div class="qw-head">⚠️ 수량 불일치 ' + items.length + '건 — 수동 모드 전환됨</div>' +
+      '<ul>' + items.map(function (t) { return '<li>' + t + '</li>'; }).join("") + '</ul>' +
+      '<div class="qw-sub">증권사 실제 보유 수량과 대시보드 차수 기록이 달라 해당 종목의 추가 매수·매도를 막았습니다. 수량을 맞추면 다음 회차에 자동으로 풀립니다.</div>';
+    box.hidden = false;
+  }
+
   function renderAll() {
     var cfg = data.settings || { symbols: [], fees: {}, safety: {}, mode: {} };
     var pos = data.positions || { symbols: {}, totals: {}, history: [] };
@@ -795,8 +869,14 @@
     var titles = { balance: '{{BRAND_NAME}} <span class="split-red">스플릿</span>', steps: "차수 정보", history: "매매 내역", auto: "자동 매매 내역", more: "설정 · 더보기" };
     document.getElementById("headerTitle").innerHTML = titles[state.view] || "{{SHORT_NAME}}";
     document.getElementById("tickerBar").style.display = state.view === "balance" ? "flex" : "none";
+    var updatedStr = (pos.updated_at || "").replace("T", " ").slice(0, 16);
     document.getElementById("topModeLabel").textContent = isDry ? "조회전용(DRY_RUN)" : "실주문 ON";
-    document.getElementById("topUpdated").textContent = (pos.updated_at || "").replace("T", " ").slice(0, 16);
+    document.getElementById("topUpdated").textContent = updatedStr;
+    var stepsMetaEl = document.getElementById("stepsStatusMeta");
+    if (stepsMetaEl) {
+      stepsMetaEl.textContent = (isDry ? "조회전용(DRY_RUN)" : "실주문 ON") + (updatedStr ? " · " + updatedStr.slice(5) : "");
+      stepsMetaEl.style.color = isDry ? "var(--muted)" : "var(--accent-dark, #16a34a)";
+    }
 
     var acctMasked = pos.account_masked || (cfg.account_masked) || "****";
     var acctText = "({{BRAND_NAME}} : " + acctMasked + ")";
@@ -831,6 +911,7 @@
 
     var symCfgs = cfg.symbols || [];
     var symMap = pos.symbols || {};
+    renderQtyWarnings(pos, symCfgs);
 
     document.getElementById("balCountTh").textContent = "종목명(" + symCfgs.length + ")";
     document.getElementById("balTbody").innerHTML = symCfgs.map(function (c) {
@@ -843,7 +924,7 @@
       var sRet = sCost > 0 ? (sPnl / sCost * 100) : 0;
       var chg = Number(s.change_pct || 0);
       return '<tr data-sym="' + c.symbol + '">' +
-        '<td>' + c.symbol + '<div style="font-weight:500;color:var(--muted);font-size:10.5px">' + (c.name || "") + '</div></td>' +
+        '<td>' + c.symbol + warnChip(c.symbol) + '<div style="font-weight:500;color:var(--muted);font-size:10.5px">' + (c.name || "") + '</div></td>' +
         '<td>' + (s.price ? s.price.toFixed(2) : "-") + '</td>' +
         '<td><span class="chg-pill ' + signCls(chg) + '">' + (s.price ? chg.toFixed(2) : "-") + '</span></td>' +
         '<td>' + (avg ? avg.toFixed(2) : "-") + '</td>' +
@@ -863,9 +944,9 @@
       var steps = s.steps || [];
       var chg = Number(s.change_pct || 0);
       var row = '<tr data-sym="' + c.symbol + '">' +
-        '<td>' + c.symbol + '<div style="font-weight:500;color:var(--muted);font-size:10.5px">' + (c.name || "") + '</div></td>' +
+        '<td>' + c.symbol + warnChip(c.symbol) + '<div style="font-weight:500;color:var(--muted);font-size:10.5px">' + (c.name || "") + '</div></td>' +
         '<td style="text-align:center"><span class="chg-pill ' + signCls(chg) + '">' + (s.price ? chg.toFixed(2) : "-") + '</span></td>' +
-        '<td style="text-align:center"><span class="auto-badge ' + (c.auto ? '' : 'm') + '">' + (c.auto ? 'A' : 'M') + '</span></td>';
+        '<td style="text-align:center">' + autoBadge(c) + '</td>';
       for (var k = 0; k < maxCols; k++) {
         var st = steps[k];
         if (k >= (c.max_step || 5)) row += '<td class="step-cell empty"></td>';
@@ -1085,6 +1166,9 @@
     var c = (data.settings.symbols || []).find(function (x) { return x.symbol === sym; });
     var s = (data.positions.symbols || {})[sym] || {};
     if (!c) return;
+    var _scWarn = symWarn(sym);
+    var _scWarnEl = document.getElementById("scWarn");
+    if (_scWarnEl) { _scWarnEl.textContent = _scWarn; _scWarnEl.hidden = !_scWarn; }
     document.getElementById("scTitle").textContent = sym;
     document.getElementById("scPrice").textContent = s.price ? s.price.toFixed(2) : "-";
     var chg = Number(s.change_pct || 0);
@@ -1092,8 +1176,9 @@
     scChg.textContent = s.price ? (chg.toFixed(2) + "%") : "-";
     scChg.className = "num " + signCls(chg);
     var badge = document.getElementById("scBadge");
-    badge.textContent = c.auto ? "A" : "M";
-    badge.className = "auto-badge " + (c.auto ? "" : "m");
+    var _scAuto = symIsAuto(c);
+    badge.textContent = _scAuto ? "A" : "M";
+    badge.className = "auto-badge " + (_scAuto ? "" : "m") + (isQtyLocked(sym) ? " lock" : "");
     document.getElementById("scMaxStep").value = String(c.max_step || 5);
     document.querySelectorAll('input[name="scAuto"]').forEach(function (r) { r.checked = (r.value === String(!!c.auto)); });
     document.getElementById("batchDrop").value = "-" + c.drop_pct;
