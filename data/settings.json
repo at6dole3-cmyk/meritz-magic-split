@@ -18,6 +18,10 @@
     "max_orders_per_run": 10,
     "min_order_usd": 20
   },
+  "adaptive": {
+    "enabled": true,
+    "note": "매수·매도 기준 좁은 가변(0.85~1.25배) — 20일선 위 0.85/1.15배, 아래 1.25/0.85배"
+  },
   "price_buffer_pct": 0.3,
   "notify_events": [
     "buy",
@@ -37,8 +41,8 @@
       "first_amount_usd": 800,
       "qty": 1,
       "step_factor": 1,
-      "drop_pct": 5.5,
-      "target_pct": 6.5,
+      "drop_pct": 5.0,
+      "target_pct": 5.0,
       "base_mode": "prev",
       "first_entry": {
         "mode": "market",
@@ -56,7 +60,7 @@
       "qty": 1,
       "step_factor": 1,
       "drop_pct": 2.5,
-      "target_pct": 3,
+      "target_pct": 3.0,
       "base_mode": "prev",
       "first_entry": {
         "mode": "market",
