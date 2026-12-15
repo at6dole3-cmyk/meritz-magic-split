@@ -114,6 +114,8 @@
       },
       price_buffer_pct: num(src.price_buffer_pct, 0.3),
       notify_events: Array.isArray(src.notify_events) ? src.notify_events : ['buy', 'sell'],
+      // 실현 수익 자동 환전 — 화면에서 저장해도 설정이 지워지지 않게 그대로 넘긴다
+      profit_auto_fx: normalizeProfitFx(src.profit_auto_fx),
       symbols: []
     };
     var list = Array.isArray(src.symbols) ? src.symbols : [];
@@ -125,6 +127,20 @@
       out.symbols.push(sym);
     });
     return out;
+  }
+
+  function normalizeProfitFx(raw) {
+    var src = raw && typeof raw === 'object' ? raw : {};
+    var until = String(src.until_date || '').trim();
+    return {
+      enabled: src.enabled === undefined ? false : !!src.enabled,
+      threshold_usd: Math.max(1, num(src.threshold_usd, 100)),
+      until_date: /^\d{4}-\d{2}-\d{2}$/.test(until) ? until : '',
+      cooldown_minutes: Math.round(clamp(num(src.cooldown_minutes, 30), 0, 1440)),
+      max_per_day: Math.round(clamp(num(src.max_per_day, 1), 0, 10)),
+      min_interval_minutes: Math.round(clamp(num(src.min_interval_minutes, 60), 0, 1440)),
+      currency: 'USD'
+    };
   }
 
   function normalizeSymbol(raw) {

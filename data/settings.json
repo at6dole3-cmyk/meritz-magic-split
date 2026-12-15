@@ -89,5 +89,14 @@
     "exchange": "NYSE",
     "min_idle_cash_usd": 250,
     "buffer_cash_usd": 120
+  },
+  "profit_auto_fx": {
+    "enabled": true,
+    "threshold_usd": 100,
+    "until_date": "2026-12-31",
+    "cooldown_minutes": 30,
+    "max_per_day": 1,
+    "min_interval_minutes": 60,
+    "currency": "USD"
   }
 }
