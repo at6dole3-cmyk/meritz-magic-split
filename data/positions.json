@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T14:45:52+09:00",
+  "updated_at": "2026-12-15T14:51:09+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": true,
@@ -106,7 +106,14 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T14:45:41+09:00"
+      "last_run_at": "2026-12-15T14:50:57+09:00",
+      "auto": true,
+      "manual_lock": false,
+      "manual_lock_reason": "",
+      "manual_lock_at": "",
+      "qty_mismatch_warning": "",
+      "broker_qty": 5,
+      "expected_qty": 5
     },
     "QQQM": {
       "symbol": "QQQM",
@@ -197,7 +204,14 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-14T16:41:44+09:00"
+      "last_run_at": "2026-12-14T16:41:44+09:00",
+      "auto": null,
+      "manual_lock": false,
+      "manual_lock_reason": "",
+      "manual_lock_at": "",
+      "qty_mismatch_warning": "",
+      "broker_qty": null,
+      "expected_qty": null
     },
     "SGOV": {
       "symbol": "SGOV",
@@ -223,7 +237,14 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T14:45:41+09:00"
+      "last_run_at": "2026-12-15T14:50:57+09:00",
+      "auto": false,
+      "manual_lock": false,
+      "manual_lock_reason": "",
+      "manual_lock_at": "",
+      "qty_mismatch_warning": "",
+      "broker_qty": 84,
+      "expected_qty": 84
     },
     "SCHD": {
       "symbol": "SCHD",
@@ -327,7 +348,14 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T14:45:41+09:00"
+      "last_run_at": "2026-12-15T14:50:57+09:00",
+      "auto": true,
+      "manual_lock": false,
+      "manual_lock_reason": "",
+      "manual_lock_at": "",
+      "qty_mismatch_warning": "",
+      "broker_qty": 20,
+      "expected_qty": 20
     }
   },
   "history": [],
@@ -437,5 +465,6 @@
       "loan_srno": 0,
       "mtrt_date": ""
     }
-  ]
+  ],
+  "warnings": []
 }
