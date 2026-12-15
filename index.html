@@ -1,6 +1,6 @@
 <!-- magic-split-shared template v3 · 2026-12-14 (동기화 검증 라운드) -->
 <!doctype html>
-<!-- magic-split-shared:sha=099da38dea app=meritz-us -->
+<!-- magic-split-shared:sha=cffeda4c0f app=meritz-us -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
@@ -448,6 +448,7 @@
     <div class="info-section">
       <div class="info-head">
         <div><span class="info-title">잔고 정보</span><span class="acct-tag" id="acctTagSteps">(메리츠 : REAL)</span></div>
+        <span class="acct-tag" id="stepsStatusMeta" style="margin-left:auto;font-weight:700;"></span>
       </div>
       <div class="step-sum-grid num">
         <div class="step-sum-left">
@@ -804,8 +805,14 @@
     var titles = { balance: '메리츠 <span class="split-red">스플릿</span>', steps: "차수 정보", history: "매매 내역", auto: "자동 매매 내역", more: "설정 · 더보기" };
     document.getElementById("headerTitle").innerHTML = titles[state.view] || "메리츠 스플릿";
     document.getElementById("tickerBar").style.display = state.view === "balance" ? "flex" : "none";
+    var updatedStr = (pos.updated_at || "").replace("T", " ").slice(0, 16);
     document.getElementById("topModeLabel").textContent = isDry ? "조회전용(DRY_RUN)" : "실주문 ON";
-    document.getElementById("topUpdated").textContent = (pos.updated_at || "").replace("T", " ").slice(0, 16);
+    document.getElementById("topUpdated").textContent = updatedStr;
+    var stepsMetaEl = document.getElementById("stepsStatusMeta");
+    if (stepsMetaEl) {
+      stepsMetaEl.textContent = (isDry ? "조회전용(DRY_RUN)" : "실주문 ON") + (updatedStr ? " · " + updatedStr.slice(5) : "");
+      stepsMetaEl.style.color = isDry ? "var(--muted)" : "var(--accent-dark, #16a34a)";
+    }
 
     var acctMasked = pos.account_masked || (cfg.account_masked) || "****";
     var acctText = "(메리츠 : " + acctMasked + ")";
