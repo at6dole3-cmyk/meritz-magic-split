@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T10:56:21+09:00",
+  "updated_at": "2026-12-15T11:01:55+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": true,
@@ -106,7 +106,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T10:56:09+09:00"
+      "last_run_at": "2026-12-15T11:01:43+09:00"
     },
     "QQQM": {
       "symbol": "QQQM",
@@ -223,7 +223,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T10:56:09+09:00"
+      "last_run_at": "2026-12-15T11:01:43+09:00"
     },
     "SCHD": {
       "symbol": "SCHD",
@@ -327,7 +327,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T10:56:09+09:00"
+      "last_run_at": "2026-12-15T11:01:43+09:00"
     }
   },
   "history": [],
@@ -343,12 +343,12 @@
       "rmnd_dqty": "25.0000000000",
       "seln_able_dqty": "25.0000000000",
       "avrg_unpr": "92.792000",
-      "vltn_prls_camt": "-631.0500",
-      "vltn_ert": "-27.2000",
-      "psnt_prc": "67.550000",
-      "prdy_vrss_rsfl_crnc_prc": "0.30000000",
+      "vltn_prls_camt": "-634.8000",
+      "vltn_ert": "-27.3600",
+      "psnt_prc": "67.400000",
+      "prdy_vrss_rsfl_crnc_prc": "0.15000000",
       "byov_camt": "2319.8000",
-      "frcr_vltn_amt": "1688.750",
+      "frcr_vltn_amt": "1685.000",
       "exrt": "1321.5000",
       "ovrs_stck_symb_iscd": "QLD",
       "ovrs_exch_vndr_idno": "0066",
@@ -421,12 +421,12 @@
       "rmnd_dqty": "5.0000000000",
       "seln_able_dqty": "5.0000000000",
       "avrg_unpr": "133.926000",
-      "vltn_prls_camt": "-20.8800",
-      "vltn_ert": "-3.1200",
-      "psnt_prc": "129.750000",
-      "prdy_vrss_rsfl_crnc_prc": "0.39000000",
+      "vltn_prls_camt": "-21.8800",
+      "vltn_ert": "-3.2700",
+      "psnt_prc": "129.550000",
+      "prdy_vrss_rsfl_crnc_prc": "0.19000000",
       "byov_camt": "669.6300",
-      "frcr_vltn_amt": "648.750",
+      "frcr_vltn_amt": "647.750",
       "exrt": "1321.5000",
       "ovrs_stck_symb_iscd": "SOXX",
       "ovrs_exch_vndr_idno": "0537",
