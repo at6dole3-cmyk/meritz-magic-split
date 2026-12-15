@@ -847,7 +847,7 @@
     S.settings.safety.max_capital_usd = M.num($('#sCapital').value, 5000);
     S.settings.safety.simulated_cash_usd = M.num($('#sSimCash').value, 5000);
     S.settings.safety.max_orders_per_run = Math.max(1, Math.round(M.num($('#sMaxOrders').value, 10)));
-    S.settings.price_buffer_pct = M.num($('#sBuffer').value, 0.3);
+    S.settings.price_buffer_pct = M.num($('#sBuffer').value, 0);
 
     var repo = ($('#sRepo').value || DEFAULT_REPO).trim().replace(/^https:\/\/github.com\//, '').replace(/\.git$/, '');
     S.gh.repo = repo;

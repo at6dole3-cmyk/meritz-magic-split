@@ -112,7 +112,7 @@
         max_orders_per_run: Math.round(num(safety.max_orders_per_run, 10)),
         min_order_usd: num(safety.min_order_usd, 20)
       },
-      price_buffer_pct: num(src.price_buffer_pct, 0.3),
+      price_buffer_pct: num(src.price_buffer_pct, 0),
       notify_events: Array.isArray(src.notify_events) ? src.notify_events : ['buy', 'sell'],
       // 실현 수익 자동 환전 — 화면에서 저장해도 설정이 지워지지 않게 그대로 넘긴다
       profit_auto_fx: normalizeProfitFx(src.profit_auto_fx),
