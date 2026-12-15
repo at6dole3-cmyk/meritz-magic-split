@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T14:51:09+09:00",
+  "updated_at": "2026-12-15T14:56:25+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": true,
@@ -106,7 +106,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T14:50:57+09:00",
+      "last_run_at": "2026-12-15T14:56:13+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -237,7 +237,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T14:50:57+09:00",
+      "last_run_at": "2026-12-15T14:56:13+09:00",
       "auto": false,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -348,7 +348,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-15T14:50:57+09:00",
+      "last_run_at": "2026-12-15T14:56:13+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
