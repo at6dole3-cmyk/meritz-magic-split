@@ -364,6 +364,26 @@
   }
   .auto-badge.lock { background: #dc2626; box-shadow: 0 0 0 2px #fecaca; }
 
+  /* ── 예수금 구성·미체결 주문 (주문가능현금 + 미체결 매수) ── */
+  .cash-note {
+    margin-top: 8px; padding-top: 7px; border-top: 1px dashed var(--line);
+    font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.45;
+    word-break: keep-all;
+  }
+  .cash-note[hidden] { display: none; }
+  .open-orders { border-bottom: 1px solid var(--line); background: var(--bg-soft, #f8fafc); }
+  .open-orders[hidden] { display: none; }
+  .open-orders .oo-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 14px 5px; font-size: 12.5px; font-weight: 800;
+  }
+  .open-orders .oo-head .oo-sum { font-weight: 700; color: var(--muted); font-size: 11.5px; }
+  .open-orders table.oo-table { font-size: 12px; }
+  .open-orders table.oo-table th { background: transparent; }
+  .open-orders table.oo-table th, .open-orders table.oo-table td { padding: 6px 8px; }
+  .open-orders .oo-buy { color: #dc2626; font-weight: 800; }
+  .open-orders .oo-sell { color: #2563eb; font-weight: 800; }
+
   /* ── 증권사 브랜드 테마 (magic-split-shared 가 생성) ── */
   .topbar { border-bottom: 2px solid var(--brand); }
   .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
@@ -433,6 +453,21 @@
         <div class="bal-row"><span class="bal-lbl">평가손익</span><span class="bal-val" id="bPnl">0원</span></div>
         <div class="bal-row"><span class="bal-lbl">평가금액</span><span class="bal-val" id="bVal">0원</span></div>
         <div class="bal-row"><span class="bal-lbl">수익률(%)</span><span class="bal-val" id="bRet">0.00%</span></div>
+      </div>
+      <div class="cash-note num" id="cashNote" hidden></div>
+    </div>
+    <div class="open-orders" id="openOrdersBox" hidden>
+      <div class="oo-head">
+        <span>🧾 미체결 주문 <b id="ooCount">0</b>건 <span style="font-weight:600;color:var(--muted);font-size:11px">(예수금·추정자산에 포함)</span></span>
+        <span class="oo-sum num" id="ooSum">-</span>
+      </div>
+      <div class="tbl-wrap">
+        <table class="ms-table oo-table">
+          <thead>
+            <tr><th>종목</th><th>구분</th><th>수량</th><th>단가</th><th>금액</th></tr>
+          </thead>
+          <tbody id="ooBody"></tbody>
+        </table>
       </div>
     </div>
     <div class="tbl-wrap">
@@ -856,6 +891,40 @@
     box.hidden = false;
   }
 
+  function renderOpenOrders(pos, cashOrderable) {
+    // 주문가능현금에는 미체결 매수에 묶인 돈이 이미 빠져 있다 → 예수금·추정자산에 되살려 더한다.
+    var note = document.getElementById("cashNote");
+    var box = document.getElementById("openOrdersBox");
+    var rows = (pos.open_orders || []).filter(function (o) { return Number(o.qty) > 0; });
+    var buy = Number((pos.pending_buy_krw != null ? pos.pending_buy_krw : pos.pending_buy_usd) || 0);
+    var sell = Number((pos.pending_sell_krw != null ? pos.pending_sell_krw : pos.pending_sell_usd) || 0);
+    if (note) {
+      if (buy > 0 || sell > 0) {
+        note.hidden = false;
+        note.textContent = "예수금 = 주문가능 " + fUsd(cashOrderable) + " + 미체결 매수 " + fUsd(buy) +
+          (sell > 0 ? " · 미체결 매도 " + fUsd(sell) + "은 보유 평가금액에 포함" : "");
+      } else {
+        note.hidden = true;
+        note.textContent = "";
+      }
+    }
+    if (!box) return;
+    if (!rows.length) { box.hidden = true; return; }
+    document.getElementById("ooCount").textContent = rows.length;
+    document.getElementById("ooSum").textContent =
+      "매수 " + fUsd(buy) + (sell > 0 ? " · 매도 " + fUsd(sell) : "");
+    document.getElementById("ooBody").innerHTML = rows.map(function (o) {
+      var isBuy = String(o.side || "").toUpperCase() === "BUY";
+      return '<tr>' +
+        '<td>' + (o.symbol || "-") + '<div style="font-weight:500;color:var(--muted);font-size:10.5px">' + (o.name || "") + '</div></td>' +
+        '<td style="text-align:center"><span class="' + (isBuy ? "oo-buy" : "oo-sell") + '">' + (isBuy ? "매수" : "매도") + '</span></td>' +
+        '<td class="num">' + Number(o.qty || 0).toLocaleString("ko-KR") + '</td>' +
+        '<td class="num">' + fUsd(o.price) + '</td>' +
+        '<td class="num">' + fUsd(o.amount) + '</td></tr>';
+    }).join("");
+    box.hidden = false;
+  }
+
   function renderAll() {
     var cfg = data.settings || { symbols: [], fees: {}, safety: {}, mode: {} };
     var pos = data.positions || { symbols: {}, totals: {}, history: [] };
@@ -884,7 +953,9 @@
     pill.textContent = isDry ? "중지됨" : "작동중";
     pill.className = "pill-state" + (isDry ? "" : " on");
 
-    var cash = Number((pos.cash_krw != null ? pos.cash_krw : pos.cash_usd) || 0);
+    var cashOrderable = Number((pos.cash_krw != null ? pos.cash_krw : pos.cash_usd) || 0);
+    var pendingBuy = Number((pos.pending_buy_krw != null ? pos.pending_buy_krw : pos.pending_buy_usd) || 0);
+    var cash = cashOrderable + pendingBuy;      // 총 예수금(미체결 매수 포함)
     var cost = Number((tot.cost_krw != null ? tot.cost_krw : tot.cost_usd) || 0);
     var val = Number((tot.value_krw != null ? tot.value_krw : tot.value_usd) || 0);
     var pnl = Number((tot.pnl_krw != null ? tot.pnl_krw : tot.pnl_usd) || 0);
@@ -920,6 +991,7 @@
 
     document.getElementById("bCash").textContent = fUsd(cash);
     document.getElementById("bCap").textContent = fUsd(cash + totBalVal);
+    renderOpenOrders(pos, cashOrderable);
     document.getElementById("bCost").textContent = fUsd(totBalCost);
     document.getElementById("bVal").textContent = fUsd(totBalVal);
     var bPnl = document.getElementById("bPnl");
