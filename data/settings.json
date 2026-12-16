@@ -1,15 +1,15 @@
 {
   "version": 1,
   "account_masked": "****6634",
-  "updated_at": "2026-12-14T15:00:09.034Z",
+  "updated_at": "2026-12-16T04:29:45.743Z",
   "mode": {
     "env": "REAL",
     "dry_run": false
   },
   "fees": {
-    "buy_pct": 0.0,
-    "sell_pct": 0.0,
-    "sec_pct": 0.0,
+    "buy_pct": 0,
+    "sell_pct": 0,
+    "sec_pct": 0,
     "extra_sell_pct": 0
   },
   "safety": {
@@ -18,11 +18,20 @@
     "max_orders_per_run": 10,
     "min_order_usd": 20
   },
-  "adaptive": {
+  "profit_auto_fx": {
     "enabled": true,
+    "threshold_usd": 100,
+    "until_date": "2026-12-31",
+    "cooldown_minutes": 30,
+    "max_per_day": 1,
+    "min_interval_minutes": 60,
+    "currency": "USD"
+  },
+  "adaptive": {
+    "enabled": false,
     "note": "매수·매도 기준 좁은 가변(0.85~1.25배) — 20일선 위 0.85/1.15배, 아래 1.25/0.85배"
   },
-  "price_buffer_pct": 0.0,
+  "price_buffer_pct": 0,
   "notify_events": [
     "buy",
     "sell"
@@ -36,13 +45,13 @@
       "name": "미국 반도체 ETF (iShares)",
       "exchange": "NASD",
       "auto": true,
-      "max_step": 6,
+      "max_step": 5,
       "sizing": "amount",
       "first_amount_usd": 800,
       "qty": 1,
       "step_factor": 1,
-      "drop_pct": 5.0,
-      "target_pct": 5.0,
+      "drop_pct": 5,
+      "target_pct": 5,
       "base_mode": "prev",
       "first_entry": {
         "mode": "market",
@@ -60,7 +69,7 @@
       "qty": 1,
       "step_factor": 1,
       "drop_pct": 2.5,
-      "target_pct": 3.0,
+      "target_pct": 3,
       "base_mode": "prev",
       "first_entry": {
         "mode": "market",
@@ -93,14 +102,5 @@
     "exchange": "NYSE",
     "min_idle_cash_usd": 250,
     "buffer_cash_usd": 120
-  },
-  "profit_auto_fx": {
-    "enabled": true,
-    "threshold_usd": 100,
-    "until_date": "2026-12-31",
-    "cooldown_minutes": 30,
-    "max_per_day": 1,
-    "min_interval_minutes": 60,
-    "currency": "USD"
   }
 }
