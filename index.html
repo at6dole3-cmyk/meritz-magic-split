@@ -1,6 +1,6 @@
 <!-- magic-split-shared template v3 · 2026-12-14 (동기화 검증 라운드) -->
 <!doctype html>
-<!-- magic-split-shared:sha=a2a9957bcf app=meritz-us -->
+<!-- magic-split-shared:sha=6f47824edb app=meritz-us -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
@@ -801,6 +801,15 @@
     font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   table.closed-tbl td.sym { font-weight: 700; text-align: left; padding-left: 4px; font-size: 11.5px; }
+  table.closed-tbl td.px { line-height: 1.25; padding-top: 7px; padding-bottom: 7px; }
+  table.closed-tbl td.px span { display: block; font-size: 10px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+  table.closed-tbl td.px .bp { color: var(--muted); }
+  table.closed-tbl td.px .sp { color: #0f172a; }
+  .hist-step {
+    display: inline-block; min-width: 27px; padding: 1px 4px; border-radius: 6px;
+    background: var(--brand-soft); color: var(--brand-dark); border: 1px solid var(--brand-line);
+    font-size: 10.5px; font-weight: 800; line-height: 1.4; text-align: center;
+  }
   .closed-empty { text-align: center; padding: 76px 16px 96px; color: var(--muted); font-size: 14px; }
   .closed-empty-ic {
     display: inline-flex; align-items: center; justify-content: center;
@@ -855,22 +864,6 @@
         <div class="bal-row"><span class="bal-lbl">수익률(%)</span><span class="bal-val" id="bRet">0.00%</span></div>
       </div>
       <div class="cash-note num" id="cashNote" hidden></div>
-    </div>
-    <div class="fx-box" id="fxBox" hidden>
-      <div class="fx-head">
-        <span class="fx-title">실현 수익 자동 환전<span class="fx-chip" id="fxStatus">-</span></span>
-        <span class="fx-until num" id="fxUntil">-</span>
-      </div>
-      <div class="fx-bar"><span class="fx-fill" id="fxFill"></span></div>
-      <div class="fx-nums num">
-        <span>미환전 <b id="fxUnconv">$0.00</b> / <span id="fxThr">$100.00</span></span>
-        <span id="fxConverted">환전 누적 $0.00</span>
-      </div>
-      <div class="fx-msg" id="fxMsg" hidden></div>
-      <details class="fx-hist" id="fxHistBox" hidden>
-        <summary>환전 내역 <span id="fxHistCount">0</span>건</summary>
-        <div id="fxHistBody"></div>
-      </details>
     </div>
     <div class="open-orders" id="openOrdersBox" hidden>
       <div class="oo-head">
@@ -949,14 +942,30 @@
       <div class="closed-sum-row"><span>총 실현손익</span><b class="num" id="histPnl">0</b></div>
       <div class="closed-sum-row"><span>수익률(%)</span><b class="num" id="histRet">0.00%</b><span class="closed-cnt num" id="histCount">(총 매매 0건)</span></div>
     </div>
+    <div class="fx-box" id="fxBox" hidden>
+      <div class="fx-head">
+        <span class="fx-title">실현 수익 자동 환전<span class="fx-chip" id="fxStatus">-</span></span>
+        <span class="fx-until num" id="fxUntil">-</span>
+      </div>
+      <div class="fx-bar"><span class="fx-fill" id="fxFill"></span></div>
+      <div class="fx-nums num">
+        <span>미환전 <b id="fxUnconv">$0.00</b> / <span id="fxThr">$100.00</span></span>
+        <span id="fxConverted">환전 누적 $0.00</span>
+      </div>
+      <div class="fx-msg" id="fxMsg" hidden></div>
+      <details class="fx-hist" id="fxHistBox" hidden>
+        <summary>환전 내역 <span id="fxHistCount">0</span>건</summary>
+        <div id="fxHistBody"></div>
+      </details>
+    </div>
     <div class="tbl-wrap">
       <table class="closed-tbl">
         <colgroup>
-          <col style="width:11%"><col style="width:14%"><col style="width:28%">
-          <col style="width:9%"><col style="width:9%"><col style="width:14%"><col style="width:15%">
+          <col style="width:11%"><col style="width:10%"><col style="width:22%">
+          <col style="width:7%"><col style="width:23%"><col style="width:13%"><col style="width:14%">
         </colgroup>
         <thead>
-          <tr><th>차수</th><th>날짜</th><th>종목명</th><th>수량</th><th>구분</th><th>손익</th><th>수익률</th></tr>
+          <tr><th>차수</th><th>날짜</th><th>종목명</th><th>수량</th><th>매수/매도</th><th>손익</th><th>수익률</th></tr>
         </thead>
         <tbody id="histTbody"></tbody>
       </table>
@@ -1597,11 +1606,19 @@
   }
 
   // ── 종료 매매 내역 (매도 · 차수별 실현손익만) ──────────────────────────────
-  //  · 매수(BUY)·주문접수·미체결은 화면과 합계 어디에도 넣지 않는다.
-  //    미니 PC가 positions.json 을 계속 덮어써도 여기서 매도만 걸러 내므로 매수는 다시 뜨지 않는다.
-  //  · 매도 원가는 (매도금액 - 매도비용 - 실현손익)으로 되돌려 구한다(엔진 fees.py 와 같은 식).
+  //  · 매수(BUY)는 화면과 합계 어디에도 넣지 않는다.
+  //  · 실제 체결된 매도(status=filled/manual …)만 보여 준다.
+  //    주문접수(submitted)·미체결(pending/open)·실패(failed)·취소(cancelled/rejected)·
+  //    모의(dry_run)·알림(alert)은 모두 제외 — '미체결은 빼고'(12-17).
+  //  · 손익: realized_pnl(_krw/_usd) 값이 있으면 그 값, 없거나 null·0이면 같은 종목·차수의
+  //    직전 매수(BUY) 단가/수량 또는 positions 해당 차수의 매수 원가와 매칭해
+  //    (매도가 - 매수가) * 수량 - 수수료 로 계산한다.
+  //  · 수익률 = 손익 / 매수금액(수수료 포함) * 100.
   //  · 날짜 바에서 일별(하루) / 월별(그 달 전체)을 골라 실현 수익을 본다.
-  var HIST_SKIP = { failed: 1, rejected: 1, canceled: 1, cancelled: 1, alert: 1 };
+  var HIST_FILLED = { filled: 1, manual: 1, executed: 1, complete: 1, completed: 1, done: 1 };
+  var HIST_BUY_OK = { filled: 1, manual: 1, submitted: 1, executed: 1, complete: 1, completed: 1, done: 1 };
+  var HIST_CUR = "usd";            // 시장 통화
+  var HIST_ALT = "krw";            // 반대 통화 필드
   var WEEK_KO = ["일", "월", "화", "수", "목", "금", "토"];
   var histState = {
     sort: localStorage.getItem("ms_hist_sort") === "asc" ? "asc" : "desc",
@@ -1619,30 +1636,179 @@
   function histDaysInMonth(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
   function histMoney(v) { return fUsd(v); }        // 국내 = 원, 미국 = $ (앱 공통 표기)
 
+  function histNum(v) {
+    if (v === null || v === undefined || v === "" || typeof v === "boolean") return null;
+    var n = Number(v);
+    return isFinite(n) ? n : null;
+  }
+  // _krw/_usd 접미어와 이름 없는 필드를 현재 시장 통화 우선으로 읽는다.
+  function histPick(obj, base, extra) {
+    if (!obj) return null;
+    var names = [base + "_" + HIST_CUR, base + "_" + HIST_ALT, base].concat(extra || []);
+    for (var i = 0; i < names.length; i++) {
+      if (!Object.prototype.hasOwnProperty.call(obj, names[i])) continue;
+      var n = histNum(obj[names[i]]);
+      if (n !== null) return n;
+    }
+    return null;
+  }
+  // 실제 체결 완료로 보는 매도 상태만 통과(filled/manual/executed…).
+  // submitted(주문접수)·pending·open(미체결), failed·rejected·cancelled(실패·취소),
+  // dry_run(모의)·alert(알림)은 전부 제외된다.
+  function histIsFilled(h) {
+    return !!HIST_FILLED[String((h || {}).status || "").trim().toLowerCase()];
+  }
+  // 매수 근거 → 매도 수량만큼의 매수 원가(수수료 포함). 원가 > 0 일 때만 돌려준다.
+  function histBasisFor(c, qty) {
+    if (!c || !(qty > 0)) return null;
+    var bq = Number(c.buyQty || 0);
+    if (!(bq > 0)) bq = qty;
+    var ratio = qty / bq;
+    var cost = null, buyFee = 0;
+    if (c.costTotal != null && c.costTotal > 0) {        // 총 매수금액(수수료 포함)
+      cost = c.costTotal * ratio;
+    } else if (c.buyPrice != null && c.buyPrice > 0) { // 단가 × 수량 + 매수 수수료
+      buyFee = (c.buyFee != null && c.buyFee > 0) ? c.buyFee * ratio : 0;
+      cost = c.buyPrice * qty + buyFee;
+    }
+    if (cost == null || !(cost > 0)) return null;
+    var bp = (c.buyPrice != null && c.buyPrice > 0) ? c.buyPrice : (bq > 0 ? c.costTotal / bq : null);
+    return { cost: cost, buyPrice: bp, buyFee: buyFee, isCost: !(c.buyPrice > 0) };
+  }
+  // 같은 종목·같은 차수의 매수 근거 찾기
+  //   1) 매도 기록 자체의 cost_basis·cost·buy_price·avg_price·entry_price
+  //   2) history 의 직전 매수(BUY) — 같은 라운드(직전 매도 이후)의 매수를 가중평균
+  //   3) positions.symbols[종목].steps[차수] 의 entry_price·cost
+  function histBuyBasis(h, history, symbols) {
+    var sym = String(h.symbol || "");
+    var step = Number(h.step || 0);
+    var qty = Number(h.qty || 0);
+    if (!(qty > 0)) return null;
+
+    var ownQty = histPick(h, "buy_qty", ["entry_qty"]);
+    var own = histBasisFor({
+      costTotal: histPick(h, "cost_basis", ["cost", "buy_cost", "buy_amount", "cost_amount"]),
+      buyPrice: histPick(h, "buy_price", ["avg_price", "entry_price", "buy_avg_price", "purchase_price"]),
+      buyQty: (ownQty != null && ownQty > 0) ? ownQty : qty,
+      buyFee: histPick(h, "buy_fee", ["entry_fee"])
+    }, qty);
+    if (own) return own;
+
+    var sellAt = String(h.at || "");
+    var ev = [];
+    for (var i = 0; i < history.length; i++) {
+      var e = history[i] || {};
+      if (String(e.symbol || "") !== sym) continue;
+      if (step > 0 && Number(e.step || 0) !== step) continue;
+      var eat = String(e.at || "");
+      if (!eat) continue;
+      if (sellAt && eat > sellAt) continue;
+      ev.push(e);
+    }
+    ev.sort(function (a, b) { return String(a.at).localeCompare(String(b.at)); });
+    var buys = [];
+    for (var k = 0; k < ev.length; k++) {
+      var x = ev[k];
+      if (x === h) continue;
+      var xs = String(x.side || "").toUpperCase();
+      if (xs === "SELL") {
+        if (histIsFilled(x)) buys = [];          // 새 라운드 시작 — 앞선 매수는 다른 라운드
+        continue;
+      }
+      if (xs !== "BUY") continue;
+      if (!HIST_BUY_OK[String(x.status || "").trim().toLowerCase()]) continue;
+      var bp = histNum(x.price);
+      if (bp == null || !(bp > 0)) bp = histPick(x, "entry_price", ["buy_price", "avg_price"]);
+      var bq = histNum(x.qty);
+      if (!(bp > 0) || !(bq > 0)) continue;
+      buys.push({ price: bp, qty: bq, fee: histPick(x, "fee", ["commission"]) || 0 });
+    }
+    if (buys.length) {
+      var tq = 0, amt = 0, bfee = 0;
+      for (var j = 0; j < buys.length; j++) {
+        tq += buys[j].qty;
+        amt += buys[j].price * buys[j].qty;
+        bfee += buys[j].fee;
+      }
+      var fromHist = histBasisFor({ buyPrice: amt / tq, buyQty: tq, buyFee: bfee }, qty);
+      if (fromHist) return fromHist;
+    }
+
+    var sObj = symbols ? symbols[sym] : null;
+    var st = null;
+    if (sObj && sObj.steps && sObj.steps.length) {
+      for (var n = 0; n < sObj.steps.length; n++) {
+        var y = sObj.steps[n] || {};
+        if (Number(y.step || (n + 1)) === step) { st = y; break; }
+      }
+      if (!st && step >= 1) st = sObj.steps[step - 1] || null;
+      if (st) {
+        var opened = String(st.opened_at || "");
+        if (sellAt && opened && opened > sellAt) st = null;   // 매도 뒤 새로 산 차수는 다른 원가
+        if (st && String(st.status || "").trim().toLowerCase() === "empty") st = null;
+      }
+    }
+    if (st) {
+      var stQty = histNum(st.qty);
+      var fromPos = histBasisFor({
+        costTotal: histPick(st, "cost", ["cost_basis"]),
+        buyPrice: histPick(st, "entry_price", ["buy_price", "avg_price"]),
+        buyQty: (stQty != null && stQty > 0) ? stQty : qty,
+        buyFee: null
+      }, qty);
+      if (fromPos) return fromPos;
+    }
+    return null;
+  }
+
   function histSellRows() {
     var out = [];
-    var list = (data.positions && data.positions.history) || [];
+    var pos = data.positions || {};
+    var list = pos.history || [];
+    var symbols = pos.symbols || {};
     for (var i = 0; i < list.length; i++) {
       var h = list[i] || {};
-      if (String(h.side || "").toUpperCase() !== "SELL") continue;              // 매수는 아예 제외
-      if (HIST_SKIP[String(h.status || "").toLowerCase()]) continue;            // 실패·취소 매도 제외
+      if (String(h.side || "").toUpperCase() !== "SELL") continue;   // 매수는 아예 제외
+      if (!histIsFilled(h)) continue;                                // 실제 체결된 매도만 (미체결·실패·취소 제외)
       var at = String(h.at || "");
       var day = at.slice(0, 10);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
       var qty = Number(h.qty || 0);
       var price = Number(h.price || 0);
+      if (!(qty > 0) || !(price > 0)) continue;
       var gross = qty * price;
-      var fee = Number(h.fee_krw != null ? h.fee_krw : (h.fee_usd != null ? h.fee_usd : 0)) || 0;
-      var raw = (h.realized_pnl_krw != null) ? h.realized_pnl_krw : h.realized_pnl_usd;
-      var pnl = (raw == null || raw === "") ? null : Number(raw);
-      var cost = (pnl == null) ? null : (gross - fee - pnl);                     // 매수 원가(수수료 포함)
+      var fee = histPick(h, "fee", ["commission", "fee_amount"]) || 0;
+      var basis = histBuyBasis(h, list, symbols);
+      var exPnl = histPick(h, "realized_pnl", ["realized_profit"]);
+      var rp = histPick(h, "return_pct", ["return_rate", "profit_pct", "pnl_pct"]);
+      var pnl = null, cost = null, ret = null;
+      if (exPnl != null && exPnl !== 0) {              // 기록된 실현손익이 있으면 그 값을 우선
+        pnl = exPnl;
+        cost = basis ? basis.cost : null;
+        if (cost == null || !(cost > 0)) cost = (gross - fee - pnl > 0) ? (gross - fee - pnl) : null;
+      } else if (basis) {                              // 없거나 null·0 → 매수 원가와 매칭해 계산
+        cost = basis.cost;
+        pnl = gross - fee - cost;                      // (매도가 - 매수가) * 수량 - 수수료
+      } else if (exPnl === 0) {
+        pnl = 0;
+        cost = (gross - fee > 0) ? (gross - fee) : null;
+      }
+      if (pnl != null && cost != null && cost > 0) ret = pnl / cost * 100;
+      if (ret == null && rp != null) ret = rp;
+      var buyPrice = null, buyIsCost = true;
+      if (basis && basis.buyPrice != null && basis.buyPrice > 0 && !basis.isCost) {
+        buyPrice = basis.buyPrice; buyIsCost = false;  // 직전 매수 단가
+      } else if (cost != null && qty > 0) {
+        buyPrice = cost / qty;                         // 원가(수수료 포함) ÷ 수량
+      } else if (basis && basis.buyPrice != null && basis.buyPrice > 0) {
+        buyPrice = basis.buyPrice;
+      }
       var full = String(h.name || h.symbol || "");
-      var nm = full.replace(/\s*\([^)]*\)\s*$/, "").trim() || full;            // 긴 꼬리말은 빼고 보여 준다
+      var nm = full.replace(/\s*\([^)]*\)\s*$/, "").trim() || full;  // 긴 꼬리말은 빼고 보여 준다
       out.push({
         at: at, day: day, step: Number(h.step || 0), qty: qty,
-        name: nm, full: full,
-        gross: gross, cost: cost, pnl: pnl,
-        ret: (cost != null && cost > 0 && pnl != null) ? (pnl / cost * 100) : null
+        name: nm, full: full, gross: gross, fee: fee, cost: cost, pnl: pnl, ret: ret,
+        sellPrice: price, buyPrice: buyPrice, buyIsCost: buyIsCost
       });
     }
     return out;
@@ -1746,14 +1912,18 @@
     var html = rows.map(function (r) {
       var pnlTxt = r.pnl == null ? "-" : ((r.pnl > 0 ? "+" : "") + histMoney(r.pnl));
       var retTxt = r.ret == null ? "-" : ((r.ret > 0 ? "+" : "") + r.ret.toFixed(2) + "%");
+      var buyTxt = r.buyPrice == null ? "-" : histMoney(r.buyPrice);
+      var buyLbl = r.buyIsCost ? "원가 " : "매수 ";
+      var pxTitle = buyLbl.trim() + " " + buyTxt + " · 매도 " + histMoney(r.sellPrice);
+      var stepTxt = r.step ? '<span class="hist-step">' + r.step + "차</span>" : "-";
       return "<tr>" +
-        '<td class="num">' + (r.step ? r.step + "차" : "-") + "</td>" +
+        '<td class="num">' + stepTxt + "</td>" +
         '<td class="num">' + r.day.slice(5, 7) + "." + r.day.slice(8, 10) + "</td>" +
         '<td class="sym" title="' + histEsc(r.full) + '">' + histEsc(r.name) + "</td>" +
         '<td class="num">' + r.qty + "</td>" +
-        "<td>매도</td>" +
-        '<td class="num ' + signCls(r.pnl || 0) + '">' + pnlTxt + "</td>" +
-        '<td class="num ' + signCls(r.ret || 0) + '">' + retTxt + "</td></tr>";
+        '<td class="px num" title="' + histEsc(pxTitle) + '"><span class="bp">' + buyLbl + histEsc(buyTxt) + '</span><span class="sp">매도 ' + histEsc(histMoney(r.sellPrice)) + "</span></td>" +
+        '<td class="num ' + signCls(r.pnl == null ? 0 : r.pnl) + '">' + pnlTxt + "</td>" +
+        '<td class="num ' + signCls(r.ret == null ? 0 : r.ret) + '">' + retTxt + "</td></tr>";
     }).join("");
     if (histState.html !== html) { histState.html = html; tbody.innerHTML = html; }
   }
