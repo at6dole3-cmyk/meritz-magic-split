@@ -1,6 +1,6 @@
 <!-- magic-split-shared template v3 · 2026-12-14 (동기화 검증 라운드) -->
 <!doctype html>
-<!-- magic-split-shared:sha=6556694017 app=meritz-us -->
+<!-- magic-split-shared:sha=2fd0ec6a15 app=meritz-us -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
@@ -175,6 +175,49 @@
   .toggle-row input:checked + .toggle-track .toggle-knob { transform: translateX(19px); }
   .toggle-row input:focus-visible + .toggle-track { outline: 2px solid var(--brand, #2563eb); outline-offset: 2px; }
   .toggle-note { margin: 8px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+
+  /* ── 매매폭 방식(고정값 / Adaptive) — 종목 설정 모달 · 종목명 아래 배지 ── */
+  .cfg-mode-band {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    padding: 7px 10px; background: #f8fafc; border-bottom: 1px solid var(--line);
+    font-size: 11px; white-space: nowrap;
+  }
+  .cfg-mode-band .mode-lbl { font-weight: 800; color: var(--text); }
+  .cfg-mode-band .mode-scope { margin-left: auto; font-size: 10px; font-weight: 700; color: var(--muted); }
+  .seg-mode {
+    display: inline-flex; border: 1px solid var(--line); border-radius: 7px;
+    overflow: hidden; background: #fff;
+  }
+  .seg-mode label {
+    position: relative; display: inline-flex; align-items: center;
+    padding: 3px 9px; font-size: 11px; font-weight: 800; color: var(--muted); cursor: pointer;
+  }
+  .seg-mode label + label { border-left: 1px solid var(--line); }
+  .seg-mode input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .seg-mode label.on { background: var(--brand, #2563eb); color: #fff; }
+  .seg-mode label:has(input:focus-visible) { outline: 2px solid var(--brand, #2563eb); outline-offset: -2px; }
+  .ad-badge {
+    display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px;
+    background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe;
+    font-size: 10.5px; font-weight: 800; white-space: nowrap;
+  }
+  .ad-badge[hidden] { display: none; }
+  .ad-eff {
+    font-size: 11px; font-weight: 800; color: #4338ca;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .ad-eff[hidden] { display: none; }
+  .ad-eff .buy { color: #2563eb; }
+  .ad-eff .sell { color: var(--red, #dc2626); }
+  .ad-note {
+    margin: 0; padding: 5px 10px 7px; background: #f8fafc; border-bottom: 1px solid var(--line);
+    font-size: 10.5px; font-weight: 600; color: var(--muted); line-height: 1.45; word-break: keep-all;
+  }
+  .ad-chip {
+    display: inline-block; margin-top: 2px; padding: 0 5px; border-radius: 999px;
+    background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe;
+    font-size: 9.5px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
   .btn {
     border: 1px solid var(--line); background: #fff; color: var(--text);
     border-radius: 10px; padding: 10px 14px; font-size: 13.5px; font-weight: 700;
@@ -910,11 +953,11 @@
       <div class="card">
         <h3>화면 표시</h3>
         <label class="toggle-row">
-          <span>총 평가 손익 표시</span>
+          <span>총 평가 손익 · 수익률 표시</span>
           <input type="checkbox" id="fShowTotalPnl">
           <span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>
         </label>
-        <p class="toggle-note">끄면 잔고·차수정보의 총 평가 손익이 빈칸으로 보입니다. 필요할 때 켜면 바로 표시됩니다.</p>
+        <p class="toggle-note">끄면 잔고·차수정보의 총 평가 손익과 수익률(%)이 빈칸으로 보입니다. 필요할 때 켜면 둘 다 바로 표시됩니다.</p>
       </div>
       <div class="card">
         <h3>기본 수수료 · 한도</h3>
@@ -1068,6 +1111,17 @@
         </div>
         <button type="button" class="btn-cfg-save" id="scSaveBtn">저장</button>
       </div>
+      <div class="cfg-mode-band" id="scModeBand">
+        <span class="mode-lbl">매매폭 방식</span>
+        <div class="seg-mode" id="scModeSeg" role="radiogroup" aria-label="매매폭 방식">
+          <label id="scModeFixedLbl"><input type="radio" name="scAdaptive" value="fixed">고정값</label>
+          <label id="scModeAdLbl"><input type="radio" name="scAdaptive" value="adaptive">Adaptive (가변)</label>
+        </div>
+        <span class="ad-badge" id="scAdBadge" hidden>Adaptive 적용 중</span>
+        <span class="ad-eff" id="scAdEff" hidden></span>
+        <span class="mode-scope">전 종목 공통</span>
+      </div>
+      <p class="ad-note" id="scAdNote">기준 %는 아래 차수 입력칸에 넣은 값입니다. Adaptive 는 20일선 <b>위</b>면 매수 하락폭을 기준의 0.85배(최소 1%)로 좁히고 목표수익을 1.15배로 넓히며, 20일선 <b>아래</b>면 하락폭을 1.25배로 넓히고 목표수익을 0.85배로 좁힙니다.</p>
       <div class="cfg-type-bar">
         <label><input type="checkbox" id="scAutoBuyChk" checked> <span class="txt-red">자동매수</span></label>
         <select class="metric-select" style="padding:3px 8px;font-size:12px"><option>지정가</option><option>시장가</option></select>
@@ -1244,6 +1298,75 @@
   function fComma(v) { return Math.round(pNum(v)).toLocaleString("en-US"); }
   function signCls(v) { return v > 0 ? "up" : v < 0 ? "down" : ""; }
   function showTotalPnl() { return localStorage.getItem(LS_SHOW_PNL) === "1"; }
+
+  // ── 매매폭 방식(Adaptive) ────────────────────────────────────────────────
+  // 엔진은 settings.adaptive.enabled 하나만 읽는다(전 종목 공통 스위치).
+  // 그래서 모달의 선택도 이 값을 그대로 쓰고, 화면에는 '전 종목 공통'이라고 밝힌다.
+  function advAdaptiveOn() {
+    var a = (data.settings && data.settings.adaptive) || null;
+    return !!(a && a.enabled);
+  }
+  // 엔진(Python round(v, 2))와 같은 반올림 — 정확히 0.5 면 짝수로, 그 밖에는 보통 반올림
+  function advRound2(v) {
+    var x = v * 100;
+    var f = Math.floor(x);
+    var d = x - f;
+    var r = (d > 0.5) ? f + 1 : (d < 0.5 ? f : (f % 2 === 0 ? f : f + 1));
+    return r / 100;
+  }
+  // 엔진 adaptive_intervals 와 같은 식 — 20일선 위 0.85 / 1.15배, 아래 1.25 / 0.85배, 최소 1%
+  function advIntervals(drop, target, price, ma20) {
+    drop = Number(drop || 0);
+    target = Number(target || 0);
+    if (!(Number(ma20) > 0) || !(Number(price) > 0)) return null;
+    if (Number(price) >= Number(ma20)) {
+      return [Math.max(1.0, advRound2(drop * 0.85)), advRound2(target * 1.15)];
+    }
+    return [advRound2(drop * 1.25), Math.max(1.0, advRound2(target * 0.85))];
+  }
+  function advPairText(iv) {
+    return "-" + iv[0].toFixed(2) + "% / +" + iv[1].toFixed(2) + "%";
+  }
+  // 종목명 아래 한 줄 — Adaptive 가 켜져 있으면 그 종목의 현재 실효 매매폭을 보여 준다.
+  function advChip(c) {
+    if (!advAdaptiveOn()) return "";
+    var s = symState(c.symbol) || {};
+    var iv = advIntervals(c.drop_pct, c.target_pct, s.price, s.ma20);
+    var txt = iv ? ("Adaptive " + advPairText(iv)) : "Adaptive · 기준값";
+    return '<div><span class="ad-chip" title="Adaptive 적용 중 — 20일선 대비 현재 위치에 따라 기준 %에 배수를 적용합니다">' +
+      txt + '</span></div>';
+  }
+  // 모달 — 고정값/Adaptive 선택 표시 + 기준 % 입력에 따른 현재 실효 매매폭
+  function syncSymCfgAdaptive() {
+    var picked = document.querySelector('input[name="scAdaptive"]:checked');
+    var isAd = !!(picked && picked.value === "adaptive");
+    var fixedLbl = document.getElementById("scModeFixedLbl");
+    var adLbl = document.getElementById("scModeAdLbl");
+    if (fixedLbl) fixedLbl.classList.toggle("on", !isAd);
+    if (adLbl) adLbl.classList.toggle("on", isAd);
+    var badge = document.getElementById("scAdBadge");
+    if (badge) badge.hidden = !isAd;
+    var note = document.getElementById("scAdNote");
+    if (note) note.style.background = isAd ? "#eef2ff" : "";
+    var eff = document.getElementById("scAdEff");
+    if (!eff) return;
+    if (!isAd) { eff.hidden = true; eff.textContent = ""; return; }
+    var c = (data.settings.symbols || []).find(function (x) { return x.symbol === state.activeSym; }) || {};
+    var s = (data.positions.symbols || {})[state.activeSym] || {};
+    var dEl = document.querySelector(".sc-drop");
+    var tEl = document.getElementById("scTgt1");
+    var drop = dEl ? Math.abs(Number(dEl.value || 0)) : Math.abs(Number(c.drop_pct || 0));
+    var target = tEl ? Math.abs(Number(tEl.value || 0)) : Math.abs(Number(c.target_pct || 0));
+    var iv = advIntervals(drop, target, s.price, s.ma20);
+    eff.hidden = false;
+    if (!iv) {
+      eff.innerHTML = '현재 실효: 기준값 그대로 <span style="font-weight:700;color:var(--muted)">(20일선 없음)</span>';
+      return;
+    }
+    var where = (Number(s.price) >= Number(s.ma20)) ? "20일선 위" : "20일선 아래";
+    eff.innerHTML = '현재 실효: <span class="buy">-' + iv[0].toFixed(2) + '%</span> / <span class="sell">+' +
+      iv[1].toFixed(2) + '%</span> <span style="font-weight:700;color:var(--muted)">(' + where + ')</span>';
+  }
 
   function openModal(id) { document.getElementById(id).classList.add("open"); }
   function closeModal(id) { document.getElementById(id).classList.remove("open"); }
@@ -1469,12 +1592,14 @@
     bPnl.textContent = showPnl ? ((pnl > 0 ? "+" : "") + fUsd(pnl)) : "\u00A0";
     bPnl.className = "bal-val" + (showPnl ? " " + signCls(pnl) : "");
     var bRet = document.getElementById("bRet");
-    bRet.textContent = (ret > 0 ? "+" : "") + ret.toFixed(2) + "%";
-    bRet.className = "bal-val " + signCls(ret);
+    // 수익률도 같은 스위치로 함께 가린다 — 꺼져 있으면 빈칸(줄은 그대로 둔다)
+    bRet.textContent = showPnl ? ((ret > 0 ? "+" : "") + ret.toFixed(2) + "%") : "\u00A0";
+    bRet.className = "bal-val" + (showPnl ? " " + signCls(ret) : "");
     document.getElementById("sPnl").textContent = bPnl.textContent;
     document.getElementById("sPnl").className = bPnl.className;
-    document.getElementById("sRet").textContent = bRet.textContent;
-    document.getElementById("sRet").className = "bal-val " + signCls(ret);
+    var sRetEl = document.getElementById("sRet");
+    sRetEl.textContent = bRet.textContent;
+    sRetEl.className = bRet.className;
 
     var symCfgs = cfg.symbols || [];
     var symMap = pos.symbols || {};
@@ -1491,7 +1616,7 @@
       var sRet = sCost > 0 ? (sPnl / sCost * 100) : 0;
       var chg = Number(s.change_pct || 0);
       return '<tr data-sym="' + c.symbol + '">' +
-        '<td>' + c.symbol + warnChip(c.symbol) + '<div style="font-weight:500;color:var(--muted);font-size:10.5px">' + (c.name || "") + '</div></td>' +
+        '<td>' + c.symbol + warnChip(c.symbol) + '<div style="font-weight:500;color:var(--muted);font-size:10.5px">' + (c.name || "") + '</div>' + advChip(c) + '</td>' +
         '<td>' + (s.price ? s.price.toFixed(2) : "-") + '</td>' +
         '<td><span class="chg-pill ' + signCls(chg) + '">' + (s.price ? chg.toFixed(2) : "-") + '</span></td>' +
         '<td>' + (avg ? avg.toFixed(2) : "-") + '</td>' +
@@ -1511,7 +1636,7 @@
       var steps = s.steps || [];
       var chg = Number(s.change_pct || 0);
       var row = '<tr data-sym="' + c.symbol + '">' +
-        '<td>' + c.symbol + warnChip(c.symbol) + '<div style="font-weight:500;color:var(--muted);font-size:10.5px">' + (c.name || "") + '</div></td>' +
+        '<td>' + c.symbol + warnChip(c.symbol) + '<div style="font-weight:500;color:var(--muted);font-size:10.5px">' + (c.name || "") + '</div>' + advChip(c) + '</td>' +
         '<td style="text-align:center"><span class="chg-pill ' + signCls(chg) + '">' + (s.price ? chg.toFixed(2) : "-") + '</span></td>' +
         '<td style="text-align:center">' + autoBadge(c) + '</td>';
       for (var k = 0; k < maxCols; k++) {
@@ -1738,6 +1863,10 @@
       document.querySelectorAll(".sc-tgt").forEach(function (el) { if (!el.disabled && t !== "") el.value = t; });
       toast("모든 차수에 일괄 적용했습니다. 저장을 누르면 반영됩니다.");
     };
+    document.querySelectorAll('input[name="scAdaptive"]').forEach(function (r) {
+      r.checked = (r.value === (advAdaptiveOn() ? "adaptive" : "fixed"));
+    });
+    syncSymCfgAdaptive();
     openModal("symCfgModal");
   }
 
@@ -1785,6 +1914,13 @@
     if (d1) c.drop_pct = Math.abs(Number(d1.value || c.drop_pct));
     if (t1) c.target_pct = Math.abs(Number(t1.value || c.target_pct));
     if (a1) c.first_amount_usd = pNum(a1.value) || c.first_amount_usd;
+    var adSel = document.querySelector('input[name="scAdaptive"]:checked');
+    if (adSel) {
+      // 엔진은 settings.adaptive.enabled 만 읽는다 — note 등 기존 키는 건드리지 않고 그대로 둔다.
+      var adBlock = (data.settings.adaptive && typeof data.settings.adaptive === "object") ? data.settings.adaptive : {};
+      adBlock.enabled = (adSel.value === "adaptive");
+      data.settings.adaptive = adBlock;
+    }
     data.settings.updated_at = new Date().toISOString();
     var badge = document.getElementById("scBadge");
     if (badge) {
@@ -1816,6 +1952,18 @@
     showPnlToggle.addEventListener("change", function () {
       localStorage.setItem(LS_SHOW_PNL, showPnlToggle.checked ? "1" : "0");
       renderAll();
+    });
+  }
+
+  // 매매폭 방식 — 모달을 다시 그려도 살아 있도록 위임으로 듣는다.
+  var scModalEl = document.getElementById("symCfgModal");
+  if (scModalEl) {
+    scModalEl.addEventListener("change", function (e) {
+      if (e.target && e.target.name === "scAdaptive") syncSymCfgAdaptive();
+    });
+    scModalEl.addEventListener("input", function (e) {
+      var t = e.target;
+      if (t && ((t.classList && t.classList.contains("sc-drop")) || t.id === "scTgt1")) syncSymCfgAdaptive();
     });
   }
 
