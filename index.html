@@ -1,6 +1,6 @@
 <!-- magic-split-shared template v3 · 2026-12-14 (동기화 검증 라운드) -->
 <!doctype html>
-<!-- magic-split-shared:sha=6f47824edb app=meritz-us -->
+<!-- magic-split-shared:sha=25580b7088 app=meritz-us -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
@@ -1622,7 +1622,7 @@
   var WEEK_KO = ["일", "월", "화", "수", "목", "금", "토"];
   var histState = {
     sort: localStorage.getItem("ms_hist_sort") === "asc" ? "asc" : "desc",
-    sel: null, sig: "", html: null
+    sel: null, manual: false, sig: "", html: null
   };
 
   function histEsc(s) {
@@ -1822,11 +1822,16 @@
   }
   function histBaseSel(rows) {
     var base = histTodayKst();
-    if (rows.length) base = histSortRows(rows)[0].day;      // 매도가 있었던 가장 최근 날
+    var latest = "";
+    for (var i = 0; i < rows.length; i++) {                  // 매도가 있었던 가장 최근 날 (정렬과 무관)
+      if (rows[i].day > latest) latest = rows[i].day;
+    }
+    if (latest) base = latest;
     return { y: Number(base.slice(0, 4)), m: Number(base.slice(5, 7)), d: Number(base.slice(8, 10)) };
   }
-  function histCurSel() {
-    if (!histState.sel) histState.sel = histBaseSel(histSellRows());
+  function histCurSel(rows) {
+    // 사용자가 날짜 바를 직접 움직이기 전에는 매도가 있는 최근 날을 따라간다.
+    if (!histState.manual || !histState.sel) histState.sel = histBaseSel(rows || histSellRows());
     return histState.sel;
   }
   function histFillSel(allRows, sel) {
@@ -1867,7 +1872,7 @@
     var tbody = document.getElementById("histTbody");
     if (!tbody) return;
     var allRows = histSellRows();
-    var sel = histCurSel();
+    var sel = histCurSel(allRows);
     if (sel.d > histDaysInMonth(sel.y, sel.m)) sel.d = 0;
     histFillSel(allRows, sel);
 
@@ -1939,6 +1944,7 @@
       t.setUTCDate(t.getUTCDate() + dir);
       histState.sel = { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() };
     }
+    histState.manual = true;
     renderClosedHistory();
   }
   function histBind() {
@@ -1950,16 +1956,19 @@
     document.getElementById("histYear").onchange = function () {
       var s = histCurSel();
       histState.sel = { y: Number(this.value), m: s.m, d: s.d };
+      histState.manual = true;
       renderClosedHistory();
     };
     document.getElementById("histMonth").onchange = function () {
       var s = histCurSel();
       histState.sel = { y: s.y, m: Number(this.value), d: s.d };
+      histState.manual = true;
       renderClosedHistory();
     };
     document.getElementById("histDay").onchange = function () {
       var s = histCurSel();
       histState.sel = { y: s.y, m: s.m, d: Number(this.value) };
+      histState.manual = true;
       renderClosedHistory();
     };
     var sortBtn = document.getElementById("btnHistSort");
