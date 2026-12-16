@@ -1,6 +1,6 @@
 <!-- magic-split-shared template v3 · 2026-12-14 (동기화 검증 라운드) -->
 <!doctype html>
-<!-- magic-split-shared:sha=3932039d1e app=meritz-us -->
+<!-- magic-split-shared:sha=b1e7e60c4e app=meritz-us -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
@@ -176,7 +176,7 @@
   .toggle-row input:focus-visible + .toggle-track { outline: 2px solid var(--brand, #2563eb); outline-offset: 2px; }
   .toggle-note { margin: 8px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
 
-  /* ── 매매폭 방식(고정값 / Adaptive) — 종목 설정 모달 · 종목명 아래 배지 ── */
+  /* ── 매매폭 방식(고정값 / Adaptive) — 종목 설정 모달 ── */
   .cfg-mode-band {
     display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
     padding: 7px 10px; background: #f8fafc; border-bottom: 1px solid var(--line);
@@ -212,11 +212,6 @@
   .ad-note {
     margin: 0; padding: 5px 10px 7px; background: #f8fafc; border-bottom: 1px solid var(--line);
     font-size: 10.5px; font-weight: 600; color: var(--muted); line-height: 1.45; word-break: keep-all;
-  }
-  .ad-chip {
-    display: inline-block; margin-top: 2px; padding: 0 5px; border-radius: 999px;
-    background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe;
-    font-size: 9.5px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums;
   }
   .btn {
     border: 1px solid var(--line); background: #fff; color: var(--text);
@@ -1324,20 +1319,6 @@
     }
     return [advRound2(drop * 1.25), Math.max(1.0, advRound2(target * 0.85))];
   }
-  function advPairText(iv) {
-    return "-" + iv[0].toFixed(2) + "% / +" + iv[1].toFixed(2) + "%";
-  }
-  // 종목명 아래 한 줄 — Adaptive 가 켜져 있으면 그 종목의 현재 실효 매매폭을 보여 준다.
-  // 차수가 1개뿐인 종목(파킹·단타 1회)은 가변 매매폭이 쓰이지 않아 표시하지 않는다.
-  function advChip(c) {
-    if (!advAdaptiveOn()) return "";
-    if ((Number(c.max_step) || 1) <= 1) return "";
-    var s = symState(c.symbol) || {};
-    var iv = advIntervals(c.drop_pct, c.target_pct, s.price, s.ma20);
-    var txt = iv ? ("Adaptive " + advPairText(iv)) : "Adaptive · 기준값";
-    return '<div><span class="ad-chip" title="Adaptive 적용 중 — 20일선 대비 현재 위치에 따라 기준 %에 배수를 적용합니다">' +
-      txt + '</span></div>';
-  }
   // 모달 — 고정값/Adaptive 선택 표시 + 기준 % 입력에 따른 현재 실효 매매폭
   function syncSymCfgAdaptive() {
     var picked = document.querySelector('input[name="scAdaptive"]:checked');
@@ -1618,7 +1599,7 @@
       var sRet = sCost > 0 ? (sPnl / sCost * 100) : 0;
       var chg = Number(s.change_pct || 0);
       return '<tr data-sym="' + c.symbol + '">' +
-        '<td>' + c.symbol + warnChip(c.symbol) + '<div style="font-weight:500;color:var(--muted);font-size:10.5px">' + (c.name || "") + '</div>' + advChip(c) + '</td>' +
+        '<td>' + c.symbol + warnChip(c.symbol) + '<div style="font-weight:500;color:var(--muted);font-size:10.5px">' + (c.name || "") + '</div></td>' +
         '<td>' + (s.price ? s.price.toFixed(2) : "-") + '</td>' +
         '<td><span class="chg-pill ' + signCls(chg) + '">' + (s.price ? chg.toFixed(2) : "-") + '</span></td>' +
         '<td>' + (avg ? avg.toFixed(2) : "-") + '</td>' +
@@ -1638,7 +1619,7 @@
       var steps = s.steps || [];
       var chg = Number(s.change_pct || 0);
       var row = '<tr data-sym="' + c.symbol + '">' +
-        '<td>' + c.symbol + warnChip(c.symbol) + '<div style="font-weight:500;color:var(--muted);font-size:10.5px">' + (c.name || "") + '</div>' + advChip(c) + '</td>' +
+        '<td>' + c.symbol + warnChip(c.symbol) + '<div style="font-weight:500;color:var(--muted);font-size:10.5px">' + (c.name || "") + '</div></td>' +
         '<td style="text-align:center"><span class="chg-pill ' + signCls(chg) + '">' + (s.price ? chg.toFixed(2) : "-") + '</span></td>' +
         '<td style="text-align:center">' + autoBadge(c) + '</td>';
       for (var k = 0; k < maxCols; k++) {
