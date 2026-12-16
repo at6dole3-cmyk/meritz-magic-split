@@ -1,6 +1,6 @@
 <!-- magic-split-shared template v3 · 2026-12-14 (동기화 검증 라운드) -->
 <!doctype html>
-<!-- magic-split-shared:sha=04cf0b6953 app=meritz-us -->
+<!-- magic-split-shared:sha=6556694017 app=meritz-us -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
@@ -166,6 +166,15 @@
     font-size: 14px; background: #fff; color: var(--text); width: 100%; font-family: inherit;
   }
   .btn-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  /* ── 표시 설정 토글 (설정 · 더보기) ── */
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13.5px; font-weight: 700; cursor: pointer; -webkit-user-select: none; user-select: none; }
+  .toggle-row input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .toggle-track { position: relative; flex: 0 0 auto; width: 46px; height: 27px; border-radius: 999px; background: #cbd5e1; transition: background .18s ease; }
+  .toggle-knob { position: absolute; top: 3px; left: 3px; width: 21px; height: 21px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(15,23,42,.35); transition: transform .18s ease; }
+  .toggle-row input:checked + .toggle-track { background: var(--brand, #2563eb); }
+  .toggle-row input:checked + .toggle-track .toggle-knob { transform: translateX(19px); }
+  .toggle-row input:focus-visible + .toggle-track { outline: 2px solid var(--brand, #2563eb); outline-offset: 2px; }
+  .toggle-note { margin: 8px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
   .btn {
     border: 1px solid var(--line); background: #fff; color: var(--text);
     border-radius: 10px; padding: 10px 14px; font-size: 13.5px; font-weight: 700;
@@ -756,7 +765,7 @@
         <div class="bal-row"><span class="bal-lbl">예수금D2</span><span class="bal-val" id="bCash">0.00$</span></div>
         <div class="bal-row"><span class="bal-lbl">추정자산</span><span class="bal-val" id="bCap">0.00$</span></div>
         <div class="bal-row"><span class="bal-lbl">매입금액</span><span class="bal-val" id="bCost">0.00$</span></div>
-        <div class="bal-row"><span class="bal-lbl">평가손익</span><span class="bal-val" id="bPnl">0.00$</span></div>
+        <div class="bal-row"><span class="bal-lbl">평가손익</span><span class="bal-val" id="bPnl">&nbsp;</span></div>
         <div class="bal-row"><span class="bal-lbl">평가금액</span><span class="bal-val" id="bVal">0.00$</span></div>
         <div class="bal-row"><span class="bal-lbl">수익률(%)</span><span class="bal-val" id="bRet">0.00%</span></div>
       </div>
@@ -819,7 +828,7 @@
       </div>
       <div class="step-sum-grid num">
         <div class="step-sum-left">
-          <div class="step-sum-row"><span class="bal-lbl">총 평가손익</span><span class="bal-val" id="sPnl">0.00$</span></div>
+          <div class="step-sum-row"><span class="bal-lbl">총 평가손익</span><span class="bal-val" id="sPnl">&nbsp;</span></div>
           <div class="step-sum-row"><span class="bal-lbl">수익률(%)</span><span class="bal-val" id="sRet">0.00%</span></div>
         </div>
         <div class="info-right">
@@ -898,6 +907,15 @@
   <!-- 5. 더보기(설정) 뷰 -->
   <section class="view" id="view-more">
     <div class="pad-box">
+      <div class="card">
+        <h3>화면 표시</h3>
+        <label class="toggle-row">
+          <span>총 평가 손익 표시</span>
+          <input type="checkbox" id="fShowTotalPnl">
+          <span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>
+        </label>
+        <p class="toggle-note">끄면 잔고·차수정보의 총 평가 손익이 빈칸으로 보입니다. 필요할 때 켜면 바로 표시됩니다.</p>
+      </div>
       <div class="card">
         <h3>기본 수수료 · 한도</h3>
         <div class="form-grid">
@@ -1205,6 +1223,7 @@
   var LS_MEMO = "mms.memo.meritz-magic-split.v1";
   var LS_PAT = "mms.gh_pat.v1";
   var LS_CFG = "mms.web_settings.meritz-magic-split.v1";
+  var LS_SHOW_PNL = "mms.show_total_pnl.v1";   // 총 평가 손익 표시 여부(기본 꺼짐 = 빈칸)
   var data = { settings: { symbols: [], fees: {}, safety: {}, mode: {} }, positions: { symbols: {}, totals: {}, history: [] } };
   var state = {
     view: localStorage.getItem("ms_view") || "balance",
@@ -1224,6 +1243,7 @@
   function pNum(v) { return Number(String(v == null ? 0 : v).replace(/,/g, "")) || 0; }
   function fComma(v) { return Math.round(pNum(v)).toLocaleString("en-US"); }
   function signCls(v) { return v > 0 ? "up" : v < 0 ? "down" : ""; }
+  function showTotalPnl() { return localStorage.getItem(LS_SHOW_PNL) === "1"; }
 
   function openModal(id) { document.getElementById(id).classList.add("open"); }
   function closeModal(id) { document.getElementById(id).classList.remove("open"); }
@@ -1444,14 +1464,15 @@
     renderFx(pos, tot);
     document.getElementById("bCost").textContent = fUsd(cost);
     document.getElementById("bVal").textContent = fUsd(val);
+    var showPnl = showTotalPnl();   // 설정 · 더보기에서 켜기 전에는 숫자를 채우지 않고 빈칸으로 둔다
     var bPnl = document.getElementById("bPnl");
-    bPnl.textContent = (pnl > 0 ? "+" : "") + fUsd(pnl);
-    bPnl.className = "bal-val " + signCls(pnl);
+    bPnl.textContent = showPnl ? ((pnl > 0 ? "+" : "") + fUsd(pnl)) : "\u00A0";
+    bPnl.className = "bal-val" + (showPnl ? " " + signCls(pnl) : "");
     var bRet = document.getElementById("bRet");
     bRet.textContent = (ret > 0 ? "+" : "") + ret.toFixed(2) + "%";
     bRet.className = "bal-val " + signCls(ret);
     document.getElementById("sPnl").textContent = bPnl.textContent;
-    document.getElementById("sPnl").className = "bal-val " + signCls(pnl);
+    document.getElementById("sPnl").className = bPnl.className;
     document.getElementById("sRet").textContent = bRet.textContent;
     document.getElementById("sRet").className = "bal-val " + signCls(ret);
 
@@ -1787,6 +1808,16 @@
     localStorage.setItem(LS_PAT, document.getElementById("fGhPat").value.trim());
     toast("GitHub PAT가 저장되었습니다.");
   });
+
+  // 총 평가 손익 표시 토글 — 이 기기에만 저장(localStorage). 기본은 꺼짐(빈칸).
+  var showPnlToggle = document.getElementById("fShowTotalPnl");
+  if (showPnlToggle) {
+    showPnlToggle.checked = showTotalPnl();
+    showPnlToggle.addEventListener("change", function () {
+      localStorage.setItem(LS_SHOW_PNL, showPnlToggle.checked ? "1" : "0");
+      renderAll();
+    });
+  }
 
   document.getElementById("qBuy").onclick = function () { openOrderFor(state.activeSym, "BUY"); };
   document.getElementById("qSell").onclick = function () { openOrderFor(state.activeSym, "SELL"); };
