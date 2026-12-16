@@ -830,6 +830,7 @@
     var url = String(u && u.url ? u.url : u);
     if (url.indexOf("data/positions.json") >= 0) return resp(FIX_POS);
     if (url.indexOf("data/settings.json") >= 0) return resp(FIX_SET);
+    if (url.indexOf("api.github.com") >= 0) return Promise.resolve(new Response("{}", { status: 404, headers: { "Content-Type": "application/json" } }));
     return of.apply(window, arguments);
   };
 })();
