@@ -1,6 +1,6 @@
 <!-- magic-split-shared template v3 · 2026-12-14 (동기화 검증 라운드) -->
 <!doctype html>
-<!-- magic-split-shared:sha=2fd0ec6a15 app=meritz-us -->
+<!-- magic-split-shared:sha=3932039d1e app=meritz-us -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
@@ -1328,8 +1328,10 @@
     return "-" + iv[0].toFixed(2) + "% / +" + iv[1].toFixed(2) + "%";
   }
   // 종목명 아래 한 줄 — Adaptive 가 켜져 있으면 그 종목의 현재 실효 매매폭을 보여 준다.
+  // 차수가 1개뿐인 종목(파킹·단타 1회)은 가변 매매폭이 쓰이지 않아 표시하지 않는다.
   function advChip(c) {
     if (!advAdaptiveOn()) return "";
+    if ((Number(c.max_step) || 1) <= 1) return "";
     var s = symState(c.symbol) || {};
     var iv = advIntervals(c.drop_pct, c.target_pct, s.price, s.ma20);
     var txt = iv ? ("Adaptive " + advPairText(iv)) : "Adaptive · 기준값";
