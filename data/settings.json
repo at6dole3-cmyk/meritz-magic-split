@@ -28,7 +28,7 @@
     "currency": "USD"
   },
   "adaptive": {
-    "enabled": false,
+    "enabled": true,
     "note": "매수·매도 기준 좁은 가변(0.85~1.25배) — 20일선 위 0.85/1.15배, 아래 1.25/0.85배"
   },
   "price_buffer_pct": 0,
