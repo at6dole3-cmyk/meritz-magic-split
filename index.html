@@ -1,6 +1,6 @@
 <!-- magic-split-shared template v3 · 2026-12-14 (동기화 검증 라운드) -->
 <!doctype html>
-<!-- magic-split-shared:sha=24f52409a9 app=meritz-us -->
+<!-- magic-split-shared:sha=d6467d02f3 app=meritz-us -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
@@ -775,7 +775,10 @@
   }
   .closed-nav:active { opacity: .55; }
   .closed-sel {
-    flex: 1 1 0; min-width: 0; height: 34px; padding: 0 2px;
+    flex: 1 1 0; min-width: 0; height: 34px; padding: 0 17px 0 2px;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%2364748b' stroke-width='1.8'%3E%3Cpath d='M1 2l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 6px center; background-size: 9px auto;
+    padding-right: 17px;
     border: 1px solid var(--line); border-radius: 8px; background: #fff;
     color: var(--text); font-family: inherit; font-size: 13.5px; font-weight: 700;
     text-align: center; text-align-last: center;
@@ -797,7 +800,7 @@
     padding: 11px 2px; border-bottom: 1px solid var(--line); text-align: center;
     font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  table.closed-tbl td.sym { font-weight: 700; text-align: left; padding-left: 4px; }
+  table.closed-tbl td.sym { font-weight: 700; text-align: left; padding-left: 4px; font-size: 11.5px; }
   .closed-empty { text-align: center; padding: 76px 16px 96px; color: var(--muted); font-size: 14px; }
   .closed-empty-ic {
     display: inline-flex; align-items: center; justify-content: center;
@@ -949,8 +952,8 @@
     <div class="tbl-wrap">
       <table class="closed-tbl">
         <colgroup>
-          <col style="width:12%"><col style="width:15%"><col style="width:25%">
-          <col style="width:11%"><col style="width:11%"><col style="width:14%"><col style="width:12%">
+          <col style="width:12%"><col style="width:14%"><col style="width:30%">
+          <col style="width:10%"><col style="width:10%"><col style="width:13%"><col style="width:11%">
         </colgroup>
         <thead>
           <tr><th>차수</th><th>날짜</th><th>종목명</th><th>수량</th><th>구분</th><th>손익</th><th>수익률</th></tr>
@@ -1633,9 +1636,11 @@
       var raw = (h.realized_pnl_krw != null) ? h.realized_pnl_krw : h.realized_pnl_usd;
       var pnl = (raw == null || raw === "") ? null : Number(raw);
       var cost = (pnl == null) ? null : (gross - fee - pnl);                     // 매수 원가(수수료 포함)
+      var full = String(h.name || h.symbol || "");
+      var nm = full.replace(/\s*\([^)]*\)\s*$/, "").trim() || full;            // 긴 꼬리말은 빼고 보여 준다
       out.push({
         at: at, day: day, step: Number(h.step || 0), qty: qty,
-        name: h.name || String(h.symbol || ""),
+        name: nm, full: full,
         gross: gross, cost: cost, pnl: pnl,
         ret: (cost != null && cost > 0 && pnl != null) ? (pnl / cost * 100) : null
       });
@@ -1744,7 +1749,7 @@
       return "<tr>" +
         '<td class="num">' + (r.step ? r.step + "차" : "-") + "</td>" +
         '<td class="num">' + r.day.slice(5, 7) + "." + r.day.slice(8, 10) + "</td>" +
-        '<td class="sym" title="' + histEsc(r.name) + '">' + histEsc(r.name) + "</td>" +
+        '<td class="sym" title="' + histEsc(r.full) + '">' + histEsc(r.name) + "</td>" +
         '<td class="num">' + r.qty + "</td>" +
         "<td>매도</td>" +
         '<td class="num ' + signCls(r.pnl || 0) + '">' + pnlTxt + "</td>" +
