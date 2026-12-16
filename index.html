@@ -1,6 +1,6 @@
 <!-- magic-split-shared template v3 · 2026-12-14 (동기화 검증 라운드) -->
 <!doctype html>
-<!-- magic-split-shared:sha=b1e7e60c4e app=meritz-us -->
+<!-- magic-split-shared:sha=24f52409a9 app=meritz-us -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
@@ -761,6 +761,49 @@
     border: 1px solid var(--line); font-size: 12.5px; color: #111827;
     user-select: all; -webkit-user-select: all; word-break: keep-all;
   }
+
+  /* ── 종료 매매 내역 (매도 · 차수별 실현손익) ─────────────────────────── */
+  .hist-sort-btn { color: #374151; }
+  .hist-sort-btn[aria-pressed="asc"] { color: var(--blue); }
+  .closed-bar {
+    display: flex; align-items: center; gap: 6px;
+    padding: 10px 10px; border-bottom: 1px solid var(--line); background: #fff;
+  }
+  .closed-nav {
+    flex: 0 0 auto; width: 24px; height: 34px; border: none; background: transparent;
+    color: #374151; font-size: 21px; font-weight: 700; line-height: 1; cursor: pointer; padding: 0;
+  }
+  .closed-nav:active { opacity: .55; }
+  .closed-sel {
+    flex: 1 1 0; min-width: 0; height: 34px; padding: 0 2px;
+    border: 1px solid var(--line); border-radius: 8px; background: #fff;
+    color: var(--text); font-family: inherit; font-size: 13.5px; font-weight: 700;
+    text-align: center; text-align-last: center;
+    appearance: none; -webkit-appearance: none;
+  }
+  .closed-sum { padding: 10px 14px 12px; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
+  .closed-sum-row { display: flex; align-items: baseline; gap: 10px; font-size: 13px; }
+  .closed-sum-row > span:first-child { color: var(--muted); font-size: 12.5px; flex: 0 0 auto; min-width: 74px; }
+  .closed-sum-row b { font-weight: 800; font-size: 15px; }
+  .closed-cnt { margin-left: auto; color: var(--muted); font-size: 12px; font-weight: 700; }
+  table.closed-tbl { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 12px; background: #fff; }
+  table.closed-tbl th {
+    background: var(--th-bg); color: #374151; font-weight: 700; padding: 9px 2px;
+    border-bottom: 1px solid var(--line); border-right: 1px solid var(--line);
+    text-align: center; white-space: nowrap; font-size: 12px;
+  }
+  table.closed-tbl th:last-child { border-right: none; }
+  table.closed-tbl td {
+    padding: 11px 2px; border-bottom: 1px solid var(--line); text-align: center;
+    font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  table.closed-tbl td.sym { font-weight: 700; text-align: left; padding-left: 4px; }
+  .closed-empty { text-align: center; padding: 76px 16px 96px; color: var(--muted); font-size: 14px; }
+  .closed-empty-ic {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 46px; height: 46px; margin-bottom: 16px; border-radius: 50%;
+    border: 1.5px solid #d5d9de; color: #a2a9b1; font-size: 22px; font-weight: 700; font-style: normal;
+  }
 </style>
 </head>
 <body>
@@ -773,6 +816,7 @@
     </div>
     <div class="top-actions">
       <button type="button" class="btn-order" id="btnOpenOrder">주문</button>
+      <button type="button" class="icon-btn hist-sort-btn" id="btnHistSort" title="정렬" aria-label="정렬" aria-pressed="true" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 3 4 8.5h3V20h2V8.5h3L8 3Zm8 18 4-5.5h-3V3.5h-2V15.5h-3L16 21Z" fill="currentColor"/></svg></button>
       <div class="broker-dd" id="brokerDd">
         <button type="button" class="broker-dd-btn" id="brokerDdBtn" aria-expanded="false">🇺🇸 미국 <span class="dd-caret">▾</span></button>
         <div class="broker-dd-menu" id="brokerDdMenu" hidden>
@@ -887,15 +931,37 @@
     </div>
   </section>
 
-  <!-- 3. 매매내역 뷰 -->
+  <!-- 3. 종료 매매 내역 뷰 (매도·차수별 실현손익만) -->
   <section class="view" id="view-history">
-    <div class="info-section">
-      <div class="info-head">
-        <span class="info-title">전체 매매 내역</span>
-        <span class="acct-tag" id="histCount">0건</span>
-      </div>
+    <div class="closed-bar">
+      <button type="button" class="closed-nav" id="histPrev" aria-label="이전 기간">‹</button>
+      <select id="histYear" class="closed-sel num" aria-label="연도"></select>
+      <select id="histMonth" class="closed-sel num" aria-label="월"></select>
+      <select id="histDay" class="closed-sel num" aria-label="일 또는 월별"></select>
+      <button type="button" class="closed-nav" id="histNext" aria-label="다음 기간">›</button>
     </div>
-    <div id="histList"></div>
+    <div class="closed-sum">
+      <div class="closed-sum-row"><span>총 매입금액</span><b class="num" id="histCost">0</b></div>
+      <div class="closed-sum-row"><span>총 매도금액</span><b class="num" id="histValue">0</b></div>
+      <div class="closed-sum-row"><span>총 실현손익</span><b class="num" id="histPnl">0</b></div>
+      <div class="closed-sum-row"><span>수익률(%)</span><b class="num" id="histRet">0.00%</b><span class="closed-cnt num" id="histCount">(총 매매 0건)</span></div>
+    </div>
+    <div class="tbl-wrap">
+      <table class="closed-tbl">
+        <colgroup>
+          <col style="width:12%"><col style="width:15%"><col style="width:25%">
+          <col style="width:11%"><col style="width:11%"><col style="width:14%"><col style="width:12%">
+        </colgroup>
+        <thead>
+          <tr><th>차수</th><th>날짜</th><th>종목명</th><th>수량</th><th>구분</th><th>손익</th><th>수익률</th></tr>
+        </thead>
+        <tbody id="histTbody"></tbody>
+      </table>
+    </div>
+    <div class="closed-empty" id="histEmpty" hidden>
+      <i class="closed-empty-ic" aria-hidden="true">!</i>
+      <div>내역이 없습니다</div>
+    </div>
   </section>
 
   <!-- 4. 자동매매 내역 뷰 -->
@@ -1527,6 +1593,210 @@
     box.hidden = false;
   }
 
+  // ── 종료 매매 내역 (매도 · 차수별 실현손익만) ──────────────────────────────
+  //  · 매수(BUY)·주문접수·미체결은 화면과 합계 어디에도 넣지 않는다.
+  //    미니 PC가 positions.json 을 계속 덮어써도 여기서 매도만 걸러 내므로 매수는 다시 뜨지 않는다.
+  //  · 매도 원가는 (매도금액 - 매도비용 - 실현손익)으로 되돌려 구한다(엔진 fees.py 와 같은 식).
+  //  · 날짜 바에서 일별(하루) / 월별(그 달 전체)을 골라 실현 수익을 본다.
+  var HIST_SKIP = { failed: 1, rejected: 1, canceled: 1, cancelled: 1, alert: 1 };
+  var WEEK_KO = ["일", "월", "화", "수", "목", "금", "토"];
+  var histState = {
+    sort: localStorage.getItem("ms_hist_sort") === "asc" ? "asc" : "desc",
+    sel: null, sig: "", html: null
+  };
+
+  function histEsc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function histPad(n) { return (n < 10 ? "0" : "") + n; }
+  function histTodayKst() { return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }
+  function histWeekday(y, m, d) { return new Date(Date.UTC(y, m - 1, d)).getUTCDay(); }
+  function histDaysInMonth(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+  function histMoney(v) { return fUsd(v); }        // 국내 = 원, 미국 = $ (앱 공통 표기)
+
+  function histSellRows() {
+    var out = [];
+    var list = (data.positions && data.positions.history) || [];
+    for (var i = 0; i < list.length; i++) {
+      var h = list[i] || {};
+      if (String(h.side || "").toUpperCase() !== "SELL") continue;              // 매수는 아예 제외
+      if (HIST_SKIP[String(h.status || "").toLowerCase()]) continue;            // 실패·취소 매도 제외
+      var at = String(h.at || "");
+      var day = at.slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
+      var qty = Number(h.qty || 0);
+      var price = Number(h.price || 0);
+      var gross = qty * price;
+      var fee = Number(h.fee_krw != null ? h.fee_krw : (h.fee_usd != null ? h.fee_usd : 0)) || 0;
+      var raw = (h.realized_pnl_krw != null) ? h.realized_pnl_krw : h.realized_pnl_usd;
+      var pnl = (raw == null || raw === "") ? null : Number(raw);
+      var cost = (pnl == null) ? null : (gross - fee - pnl);                     // 매수 원가(수수료 포함)
+      out.push({
+        at: at, day: day, step: Number(h.step || 0), qty: qty,
+        name: h.name || String(h.symbol || ""),
+        gross: gross, cost: cost, pnl: pnl,
+        ret: (cost != null && cost > 0 && pnl != null) ? (pnl / cost * 100) : null
+      });
+    }
+    return out;
+  }
+  function histSortRows(rows) {
+    return rows.slice().sort(function (a, b) {
+      var c = String(a.at).localeCompare(String(b.at));
+      if (!c) c = a.step - b.step;
+      return histState.sort === "asc" ? c : -c;
+    });
+  }
+  function histBaseSel(rows) {
+    var base = histTodayKst();
+    if (rows.length) base = histSortRows(rows)[0].day;      // 매도가 있었던 가장 최근 날
+    return { y: Number(base.slice(0, 4)), m: Number(base.slice(5, 7)), d: Number(base.slice(8, 10)) };
+  }
+  function histCurSel() {
+    if (!histState.sel) histState.sel = histBaseSel(histSellRows());
+    return histState.sel;
+  }
+  function histFillSel(allRows, sel) {
+    var yearSel = document.getElementById("histYear");
+    var monSel = document.getElementById("histMonth");
+    var daySel = document.getElementById("histDay");
+    if (!yearSel || !monSel || !daySel) return;
+    var years = {};
+    for (var i = 0; i < allRows.length; i++) years[Number(allRows[i].day.slice(0, 4))] = 1;
+    years[sel.y] = 1;
+    years[Number(histTodayKst().slice(0, 4))] = 1;
+    var yList = Object.keys(years).map(Number).sort(function (a, b) { return a - b; });
+    var daySet = {};
+    for (var j = 0; j < allRows.length; j++) {
+      if (Number(allRows[j].day.slice(0, 4)) === sel.y && Number(allRows[j].day.slice(5, 7)) === sel.m) {
+        daySet[Number(allRows[j].day.slice(8, 10))] = 1;
+      }
+    }
+    var sig = yList.join(",") + "|" + sel.y + "|" + sel.m + "|" + Object.keys(daySet).join(",");
+    if (histState.sig !== sig) {
+      histState.sig = sig;
+      yearSel.innerHTML = yList.map(function (y) { return '<option value="' + y + '">' + y + "</option>"; }).join("");
+      var mh = "";
+      for (var m = 1; m <= 12; m++) mh += '<option value="' + m + '">' + m + "</option>";
+      monSel.innerHTML = mh;
+      var dim = histDaysInMonth(sel.y, sel.m);
+      var dh = '<option value="0">월별(전체)</option>';
+      for (var d = 1; d <= dim; d++) {
+        dh += '<option value="' + d + '">' + d + " (" + WEEK_KO[histWeekday(sel.y, sel.m, d)] + ")</option>";
+      }
+      daySel.innerHTML = dh;
+    }
+    yearSel.value = String(sel.y);
+    monSel.value = String(sel.m);
+    daySel.value = String(sel.d > histDaysInMonth(sel.y, sel.m) ? 0 : sel.d);
+  }
+  function renderClosedHistory() {
+    var tbody = document.getElementById("histTbody");
+    if (!tbody) return;
+    var allRows = histSellRows();
+    var sel = histCurSel();
+    if (sel.d > histDaysInMonth(sel.y, sel.m)) sel.d = 0;
+    histFillSel(allRows, sel);
+
+    var ym = sel.y + "-" + histPad(sel.m);
+    var rows = allRows.filter(function (r) {
+      if (r.day.slice(0, 7) !== ym) return false;
+      return sel.d ? r.day === ym + "-" + histPad(sel.d) : true;
+    });
+    rows = histSortRows(rows);
+
+    var cost = 0, gross = 0, pnl = 0;
+    for (var i = 0; i < rows.length; i++) {
+      gross += rows[i].gross;
+      if (rows[i].pnl != null) pnl += rows[i].pnl;
+      if (rows[i].cost != null) cost += rows[i].cost;
+    }
+    var ret = cost > 0 ? (pnl / cost * 100) : 0;
+    var costEl = document.getElementById("histCost");
+    var valEl = document.getElementById("histValue");
+    var pnlEl = document.getElementById("histPnl");
+    var retEl = document.getElementById("histRet");
+    if (costEl) costEl.textContent = histMoney(cost);
+    if (valEl) valEl.textContent = histMoney(gross);
+    if (pnlEl) {
+      pnlEl.textContent = (pnl > 0 ? "+" : "") + histMoney(pnl);
+      pnlEl.className = "num " + signCls(pnl);
+    }
+    if (retEl) {
+      retEl.textContent = (ret > 0 ? "+" : "") + ret.toFixed(2) + "%";
+      retEl.className = "num " + signCls(ret);
+    }
+    var cntEl = document.getElementById("histCount");
+    if (cntEl) cntEl.textContent = "(총 매매 " + rows.length + "건)";
+
+    var emptyEl = document.getElementById("histEmpty");
+    if (!rows.length) {
+      if (histState.html !== "") { histState.html = ""; tbody.innerHTML = ""; }
+      if (emptyEl) emptyEl.hidden = false;
+      return;
+    }
+    if (emptyEl) emptyEl.hidden = true;
+    var html = rows.map(function (r) {
+      var pnlTxt = r.pnl == null ? "-" : ((r.pnl > 0 ? "+" : "") + histMoney(r.pnl));
+      var retTxt = r.ret == null ? "-" : ((r.ret > 0 ? "+" : "") + r.ret.toFixed(2) + "%");
+      return "<tr>" +
+        '<td class="num">' + (r.step ? r.step + "차" : "-") + "</td>" +
+        '<td class="num">' + r.day.slice(5, 7) + "." + r.day.slice(8, 10) + "</td>" +
+        '<td class="sym" title="' + histEsc(r.name) + '">' + histEsc(r.name) + "</td>" +
+        '<td class="num">' + r.qty + "</td>" +
+        "<td>매도</td>" +
+        '<td class="num ' + signCls(r.pnl || 0) + '">' + pnlTxt + "</td>" +
+        '<td class="num ' + signCls(r.ret || 0) + '">' + retTxt + "</td></tr>";
+    }).join("");
+    if (histState.html !== html) { histState.html = html; tbody.innerHTML = html; }
+  }
+  function histShift(dir) {
+    var sel = histCurSel();
+    if (!sel.d) {                                   // 월별 모드 = 한 달씩 이동
+      var m = sel.m + dir, y = sel.y;
+      if (m < 1) { m = 12; y -= 1; }
+      else if (m > 12) { m = 1; y += 1; }
+      histState.sel = { y: y, m: m, d: 0 };
+    } else {                                        // 일별 모드 = 하루씩 이동
+      var t = new Date(Date.UTC(sel.y, sel.m - 1, sel.d));
+      t.setUTCDate(t.getUTCDate() + dir);
+      histState.sel = { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() };
+    }
+    renderClosedHistory();
+  }
+  function histBind() {
+    var prev = document.getElementById("histPrev");
+    var next = document.getElementById("histNext");
+    if (!prev || !next) return;
+    prev.onclick = function () { histShift(-1); };
+    next.onclick = function () { histShift(1); };
+    document.getElementById("histYear").onchange = function () {
+      var s = histCurSel();
+      histState.sel = { y: Number(this.value), m: s.m, d: s.d };
+      renderClosedHistory();
+    };
+    document.getElementById("histMonth").onchange = function () {
+      var s = histCurSel();
+      histState.sel = { y: s.y, m: Number(this.value), d: s.d };
+      renderClosedHistory();
+    };
+    document.getElementById("histDay").onchange = function () {
+      var s = histCurSel();
+      histState.sel = { y: s.y, m: s.m, d: Number(this.value) };
+      renderClosedHistory();
+    };
+    var sortBtn = document.getElementById("btnHistSort");
+    if (sortBtn) sortBtn.onclick = function () {
+      histState.sort = histState.sort === "desc" ? "asc" : "desc";
+      localStorage.setItem("ms_hist_sort", histState.sort);
+      this.setAttribute("aria-pressed", histState.sort === "desc" ? "true" : "false");
+      renderClosedHistory();
+      toast(histState.sort === "desc" ? "최신순으로 정렬했습니다." : "오래된순으로 정렬했습니다.");
+    };
+  }
+
   function renderAll() {
     var cfg = data.settings || { symbols: [], fees: {}, safety: {}, mode: {} };
     var pos = data.positions || { symbols: {}, totals: {}, history: [] };
@@ -1534,9 +1804,13 @@
     var mode = cfg.mode || pos.mode || {};
     var isDry = mode.dry_run !== false;
 
-    var titles = { balance: '메리츠 <span class="split-red">스플릿</span>', steps: "차수 정보", history: "매매 내역", auto: "자동 매매 내역", more: "설정 · 더보기" };
+    var titles = { balance: '메리츠 <span class="split-red">스플릿</span>', steps: "차수 정보", history: "종료 매매 내역", auto: "자동 매매 내역", more: "설정 · 더보기" };
     document.getElementById("headerTitle").innerHTML = titles[state.view] || "메리츠 스플릿";
     document.getElementById("tickerBar").style.display = state.view === "balance" ? "flex" : "none";
+    var histSortBtn = document.getElementById("btnHistSort");
+    if (histSortBtn) histSortBtn.hidden = state.view !== "history";
+    var brokerBox = document.getElementById("brokerDd");
+    if (brokerBox) brokerBox.style.display = state.view === "history" ? "none" : "";   // 사진과 같은 상단 구성
     var updatedStr = (pos.updated_at || "").replace("T", " ").slice(0, 16);
     document.getElementById("topModeLabel").textContent = isDry ? "조회전용(DRY_RUN)" : "실주문 ON";
     document.getElementById("topUpdated").textContent = updatedStr;
@@ -1635,13 +1909,7 @@
       return row + '</tr>';
     }).join("");
 
-    var hist = pos.history || [];
-    document.getElementById("histCount").textContent = hist.length + "건";
-    document.getElementById("histList").innerHTML = hist.length ? hist.map(function (h) {
-      return '<div class="log-item"><div><strong>' + h.symbol + ' ' + h.step + '차 ' + (h.side === "BUY" ? "매수" : "익절") + '</strong>' +
-        '<div style="font-size:11.5px;color:var(--muted)">' + (h.at || "").replace("T", " ").slice(0, 16) + '</div></div>' +
-        '<div class="num" style="text-align:right"><strong>' + h.qty + '주 · ' + fUsd(h.price) + '</strong></div></div>';
-    }).join("") : '<div class="empty-state">아직 체결된 매매 내역이 없습니다.</div>';
+    renderClosedHistory();
 
     var logs = (pos.auto_logs && pos.auto_logs.length) ? pos.auto_logs : (pos.history || []);
     var days = Number(document.getElementById("autoRange").value || 2);
@@ -2585,6 +2853,7 @@
   document.getElementById("btnRefresh").onclick = function () { doRefresh(this); };
   bindOrderScreen();
 
+  histBind();
   switchView(state.view);
   loadData();
   setInterval(function () {
