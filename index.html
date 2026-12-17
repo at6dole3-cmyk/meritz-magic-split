@@ -1,6 +1,6 @@
 <!-- magic-split-shared template v3 · 2026-12-14 (동기화 검증 라운드) -->
 <!doctype html>
-<!-- magic-split-shared:sha=7a732004b6 app=meritz-us -->
+<!-- magic-split-shared:sha=db21ebbc20 app=meritz-us -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
@@ -1488,17 +1488,21 @@
     box.hidden = false;
   }
 
-  function renderOpenOrders(pos, cashOrderable) {
+  function renderOpenOrders(pos, cashOrderable, settlePending) {
     // 주문가능금액에는 미체결 매수에 묶인 돈이 이미 빠져 있다 → 예수금·추정자산에 되살려 더한다.
+    // 매도 후 정산 대기 금액은 cash_total/cash_d2 에서 온 차이(settlePending)로 함께 보여 준다.
     var note = document.getElementById("cashNote");
     var box = document.getElementById("openOrdersBox");
     var rows = (pos.open_orders || []).filter(function (o) { return Number(o.qty) > 0; });
     var buy = Number(pos.pending_buy_usd || 0);
     var sell = Number(pos.pending_sell_usd || 0);
+    var settle = Number(settlePending || 0);
     if (note) {
-      if (buy > 0 || sell > 0) {
+      if (buy > 0 || sell > 0 || settle > 0) {
         note.hidden = false;
-        note.textContent = "예수금 = 주문가능 " + fUsd(cashOrderable) + " + 미체결 매수 " + fUsd(buy) +
+        note.textContent = "예수금 = 주문가능 " + fUsd(cashOrderable) +
+          (buy > 0 ? " + 미체결 매수 " + fUsd(buy) : "") +
+          (settle > 0 ? " + 정산대기 " + fUsd(settle) : "") +
           (sell > 0 ? " · 미체결 매도 " + fUsd(sell) + "은 보유 평가금액에 포함" : "");
       } else {
         note.hidden = true;
@@ -2015,7 +2019,12 @@
 
     var cashOrderable = Number(pos.cash_usd || 0);
     var pendingBuy = Number(pos.pending_buy_usd || 0);
-    var cash = cashOrderable + pendingBuy;      // 총 예수금(미체결 매수 포함)
+    var cashBase = cashOrderable + pendingBuy;  // 주문가능 + 미체결 매수
+    // 엔진이 남긴 총 예수금(정산 대기 포함) — 있으면 그것을 쓰고, 예수금·추정자산에 함께 반영한다.
+    var cashTotalField = Number(pos.cash_total_usd || 0);
+    var cashD2Field = Number(pos.cash_d2_usd || 0);
+    var cash = Math.max(cashBase, cashTotalField, cashD2Field);   // 총 예수금(미체결 매수 + 매도 후 정산 대기 포함)
+    var settlePending = Math.max(0, cash - cashBase);            // 정산 대기로 더해진 금액
     var cost = Number(tot.cost_usd || 0);
     var val = Number(tot.value_usd || 0);
     var pnl = Number(tot.pnl_usd || 0);
@@ -2024,7 +2033,7 @@
 
     document.getElementById("bCash").textContent = fUsd(cash);
     document.getElementById("bCap").textContent = fUsd(cash + val);
-    renderOpenOrders(pos, cashOrderable);
+    renderOpenOrders(pos, cashOrderable, settlePending);
     renderFx(pos, tot);
     document.getElementById("bCost").textContent = fUsd(cost);
     document.getElementById("bVal").textContent = fUsd(val);
