@@ -1,7 +1,7 @@
 {
   "version": 1,
   "account_masked": "****6634",
-  "updated_at": "2026-12-17T14:50:00.000Z",
+  "updated_at": "2026-12-17T14:52:00.000Z",
   "mode": {
     "env": "REAL",
     "dry_run": false
@@ -35,20 +35,20 @@
       "symbol": "SOXX",
       "name": "미국 반도체 ETF (iShares)",
       "exchange": "NASD",
-      "auto": true,
-      "max_step": 1,
+      "auto": false,
+      "max_step": 6,
       "sizing": "amount",
       "first_amount_usd": 800,
       "qty": 1,
       "step_factor": 1,
       "drop_pct": 5.0,
-      "target_pct": 0.15,
+      "target_pct": 5.0,
       "base_mode": "prev",
       "first_entry": {
         "mode": "manual",
         "price": null
       },
-      "note": "청산 대기(12-17) — 1차 5주 $143.49 매수가 위(+0.15%, 목표 ≈$143.71)에서만 매도. 2차 이하 매수 차단(max_step=1), 재진입 차단(first_entry=manual)."
+      "note": "12-17 청산 완료 — 1차 5주 $143.49 → 23:48 $144.09 매도(실현 +$3.00). auto=false로 자동매매 꺼짐. 재진입 차단(first_entry=manual) 유지."
     },
     {
       "symbol": "SCHD",
