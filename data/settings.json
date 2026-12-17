@@ -90,11 +90,11 @@
     }
   ],
   "cash_parking": {
-    "enabled": true,
+    "enabled": false,
     "symbol": "SGOV",
     "exchange": "NYSE",
-    "min_idle_cash_usd": 250,
-    "buffer_cash_usd": 120
+    "min_idle_cash_usd": 1150,
+    "buffer_cash_usd": 1000
   },
   "profit_auto_fx": {
     "enabled": true,
