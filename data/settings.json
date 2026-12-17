@@ -1,7 +1,7 @@
 {
   "version": 1,
   "account_masked": "****6634",
-  "updated_at": "2026-12-17T14:52:00.000Z",
+  "updated_at": "2026-12-17T15:26:00.000Z",
   "mode": {
     "env": "REAL",
     "dry_run": false
@@ -35,7 +35,7 @@
       "symbol": "SOXX",
       "name": "미국 반도체 ETF (iShares)",
       "exchange": "NASD",
-      "auto": false,
+      "auto": true,
       "max_step": 6,
       "sizing": "amount",
       "first_amount_usd": 800,
@@ -45,10 +45,10 @@
       "target_pct": 5.0,
       "base_mode": "prev",
       "first_entry": {
-        "mode": "manual",
-        "price": null
+        "mode": "price",
+        "price": 141.21
       },
-      "note": "12-17 청산 완료 — 1차 5주 $143.49 → 23:48 $144.09 매도(실현 +$3.00). auto=false로 자동매매 꺼짐. 재진입 차단(first_entry=manual) 유지."
+      "note": "12-18 재진입 설정 — 판 가격 $144.09 기준 -2%인 $141.21 이하에서 1차 $800 자동 매수. 현금 부족분은 SGOV 파킹 매도로 충당(cash_parking on)."
     },
     {
       "symbol": "SCHD",
@@ -90,7 +90,7 @@
     }
   ],
   "cash_parking": {
-    "enabled": false,
+    "enabled": true,
     "symbol": "SGOV",
     "exchange": "NYSE",
     "min_idle_cash_usd": 1150,
