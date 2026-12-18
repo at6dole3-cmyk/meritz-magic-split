@@ -1,6 +1,6 @@
 <!-- magic-split-shared template v3 · 2026-12-14 (동기화 검증 라운드) -->
 <!doctype html>
-<!-- magic-split-shared:sha=27cf8ca1ae app=meritz-us -->
+<!-- magic-split-shared:sha=ff1a695de2 app=meritz-us -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
@@ -2139,6 +2139,7 @@
     if (!box) return;
     var q = qldSummary();
     if (!q) { box.hidden = true; return; }
+    box.hidden = false;
     var sym = q.symbol || "QLD", sig = q.signal_symbol || "QQQ";
     var qty = Number(q.qld_qty || 0);
     var px = Number(q.price || 0), avg = Number(q.avg_price || 0);
