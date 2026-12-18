@@ -1,7 +1,7 @@
 {
   "version": 1,
   "account_masked": "****6634",
-  "updated_at": "2026-12-18T15:22:40.405Z",
+  "updated_at": "2026-12-19T08:20:00+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": false
@@ -104,5 +104,18 @@
     "exchange": "NYSE",
     "min_idle_cash_usd": 1150,
     "buffer_cash_usd": 1000
+  },
+  "qld_daily": {
+    "enabled": true,
+    "symbol": "QLD",
+    "signal_symbol": "QQQ",
+    "exchange": "AMEX",
+    "signal_exchange": "NASD",
+    "buy_qty": 1,
+    "start_date": "2026-12-19",
+    "ath_basis": "high",
+    "ath_range": "10y",
+    "restart_after_full_sell": false,
+    "note": "2026-12-19 08:14 동주 님 지시(#[73271]) — 메리츠 미장 지금부터 매일 QLD 1주씩 매수, QQQ 사상 최고점(전일까지 일봉 장중 고가) 도달 시 QLD 전량 매도. 전량 매도 후 재적립은 restart_after_full_sell=false(중단) 기본."
   }
 }
