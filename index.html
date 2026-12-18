@@ -1,6 +1,6 @@
 <!-- magic-split-shared template v3 · 2026-12-14 (동기화 검증 라운드) -->
 <!doctype html>
-<!-- magic-split-shared:sha=00c4d3024a app=meritz-us -->
+<!-- magic-split-shared:sha=13c8e1dbd0 app=meritz-us -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
@@ -133,6 +133,7 @@
   td.step-cell { text-align: center !important; min-width: 52px; font-weight: 700; }
   td.step-cell.filled { background: var(--red-soft) !important; }
   td.step-cell.empty { color: #d1d5db; }
+  td.step-cell .step-sub { font-size: 9.5px; font-weight: 700; color: var(--muted); line-height: 1.1; margin-top: 1px; }
 
   /* ── 자동 매매 내역 고정 6열 표 ── */
   table.auto-log-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 11px; background: #fff; }
@@ -1403,6 +1404,19 @@
     if (!(entry > 0) || !(qty > 0) || !(now > 0)) return 0;
     return (now * (1 - symFeePct(c)) - entry * (1 + symBuyPct(c) / 100)) * qty;
   }
+  // 목표가로 팔았을 때 수수료·세금 차감 후 실수령 순수익률(%) — 엔진 net_return_pct 와 같은 식
+  function symTargetNetPct(c, entry, targetPrice) {
+    entry = Number(entry || 0); targetPrice = Number(targetPrice || 0);
+    if (!(entry > 0) || !(targetPrice > 0)) return 0;
+    return ((targetPrice * (1 - symFeePct(c))) / (entry * (1 + symBuyPct(c) / 100)) - 1) * 100;
+  }
+  // 수수료·세금 차감 후 순수익 netPct%가 남는 매도 목표가 — 엔진 step_target 과 같은 식(0.01달러 올림)
+  function symTargetPrice(c, entry, netPct) {
+    entry = Number(entry || 0); netPct = Number(netPct || 0);
+    if (!(entry > 0)) return 0;
+    var raw = entry * (1 + symBuyPct(c) / 100) * (1 + netPct / 100) / (1 - symFeePct(c));
+    return Math.ceil(Math.round(raw * 1e8) / 1e8 * 100) / 100;
+  }
 
   // ── 매매폭 방식(Adaptive) ────────────────────────────────────────────────
   // 엔진은 settings.adaptive.enabled 하나만 읽는다(전 종목 공통 스위치).
@@ -2143,10 +2157,21 @@
         var st = steps[k];
         if (k >= (c.max_step || 5)) row += '<td class="step-cell empty"></td>';
         else if (st && st.status === "filled") {
-          var cellVal = state.metric === "target" ? Number(st.target_price || 0).toFixed(1)
+          var cellVal = state.metric === "target" ? Number(st.target_price || 0).toFixed(2)
             : state.metric === "pnl" ? symNetPnl(c, st.entry_price, st.qty, s.price).toFixed(1)
             : (s.price ? symNetRetPct(c, st.entry_price, s.price) : Number(st.net_pct || 0)).toFixed(2);
-          row += '<td class="step-cell filled ' + (state.metric === "target" ? "" : signCls(Number(cellVal))) + '">' + cellVal + '</td>';
+          // 목표가 칸에는 그 가격에서 수수료·세금을 빼고 남는 순수익률을 함께 보여 준다
+          var cellSub = "", cellTitle = "";
+          if (state.metric === "target" && Number(st.target_price || 0) > 0) {
+            var tNet = symTargetNetPct(c, st.entry_price, st.target_price);
+            cellSub = '<div class="step-sub">' + (tNet >= 0 ? "+" : "") + tNet.toFixed(2) + '%</div>';
+            cellTitle = ' title="목표가 ' + cellVal + ' — 수수료·세금 차감 후 실수령 순 ' + (tNet >= 0 ? "+" : "") + tNet.toFixed(2) + '%"';
+          } else if (state.metric === "pct") {
+            cellTitle = ' title="수수료·세금 차감 후 실수령 수익률(%)"';
+          } else if (state.metric === "pnl") {
+            cellTitle = ' title="수수료·세금 차감 후 실수령 평가손익"';
+          }
+          row += '<td class="step-cell filled ' + (state.metric === "target" ? "" : signCls(Number(cellVal))) + '"' + cellTitle + '>' + cellVal + cellSub + '</td>';
         } else row += '<td class="step-cell empty">-</td>';
       }
       return row + '</tr>';
