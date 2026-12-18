@@ -1,10 +1,10 @@
 {
   "version": 1,
   "account_masked": "****6634",
-  "updated_at": "2026-12-18T12:25:00.000Z",
+  "updated_at": "2026-12-18T12:30:00.000Z",
   "mode": {
     "env": "REAL",
-    "dry_run": false
+    "dry_run": true
   },
   "fees": {
     "buy_pct": 0.0,
