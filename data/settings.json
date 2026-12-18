@@ -1,7 +1,7 @@
 {
   "version": 1,
   "account_masked": "****6634",
-  "updated_at": "2026-12-18T15:12:00.000Z",
+  "updated_at": "2026-12-18T15:16:00.000Z",
   "mode": {
     "env": "REAL",
     "dry_run": false
@@ -38,17 +38,17 @@
       "auto": true,
       "max_step": 5,
       "sizing": "amount",
-      "first_amount_usd": 200,
+      "first_amount_usd": 400,
       "qty": 1,
       "step_factor": 1,
       "drop_pct": 5.0,
       "target_pct": 5.0,
       "base_mode": "prev",
       "first_entry": {
-        "mode": "market",
+        "mode": "manual",
         "price": null
       },
-      "note": "2026-12-19 00:12 동주 님 지시([#73068] 1주 들어가자) — SOXX 1차 시장가 진입 1주 한정 임시 설정($200 상한 → int(200/현재가)=1주). 체결 확인 즉시 first_amount_usd 400·first_entry price 140.0으로 복원 예정."
+      "note": "2026-12-19 00:12 동주 님 지시([#73068] 1주 들어가자)로 SOXX 1차 시장가 1주 진입(주문 2794106·$143.945) 완료 후 임시 설정 원복. 00:12 지시 '1차 진입 140 매수 걸어 놓은 건 삭제'에 따라 first_entry manual(null)로 복원($140 조건 삭제)·first_amount_usd 400 복원, auto true·매직 파라미터($400×5차, −5%/+5%) 유지."
     },
     {
       "symbol": "SCHD",
