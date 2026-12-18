@@ -1,7 +1,7 @@
 {
   "version": 1,
   "account_masked": "****6634",
-  "updated_at": "2026-12-18T14:52:00.000Z",
+  "updated_at": "2026-12-18T14:58:00.000Z",
   "mode": {
     "env": "REAL",
     "dry_run": false
@@ -35,7 +35,7 @@
       "symbol": "SOXX",
       "name": "미국 반도체 ETF (iShares)",
       "exchange": "NASD",
-      "auto": false,
+      "auto": true,
       "max_step": 5,
       "sizing": "amount",
       "first_amount_usd": 400,
@@ -45,10 +45,10 @@
       "target_pct": 5.0,
       "base_mode": "prev",
       "first_entry": {
-        "mode": "manual",
-        "price": null
+        "mode": "price",
+        "price": 140.0
       },
-      "note": "2026-12-18 23:45 동주 님 지시 — SOXX 1차 설정 전부 취소($141.21 지정가 대기 해제, first_entry manual·auto false). 23:49 미국 1호 폐기·재가동(mode.dry_run false) — 매직 파라미터($400×5차, −5%/+5%)는 그대로."
+      "note": "2026-12-18 23:53 동주 님 지시 — SOXX 1차 진입 조건 $140 이하로 변경(first_entry price 140.0·auto true), 실전 가동(mode.dry_run false). 매직 파라미터($400×5차, −5%/+5%)는 그대로."
     },
     {
       "symbol": "SCHD",
