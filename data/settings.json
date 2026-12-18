@@ -1,7 +1,7 @@
 {
   "version": 1,
   "account_masked": "****6634",
-  "updated_at": "2026-12-19T08:20:00+09:00",
+  "updated_at": "2026-12-19T08:45:00+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": false
@@ -115,7 +115,7 @@
     "start_date": "2026-12-19",
     "ath_basis": "high",
     "ath_range": "10y",
-    "restart_after_full_sell": false,
-    "note": "2026-12-19 08:14 동주 님 지시(#[73271]) — 메리츠 미장 지금부터 매일 QLD 1주씩 매수, QQQ 사상 최고점(전일까지 일봉 장중 고가) 도달 시 QLD 전량 매도. 전량 매도 후 재적립은 restart_after_full_sell=false(중단) 기본."
+    "restart_after_full_sell": true,
+    "note": "2026-12-19 동주 님 지시(#[73271]) — 메리츠 미장 지금부터 매일 QLD 1주씩 매수, QQQ 사상 최고점(전일까지 일봉 장중 고가) 도달 시 QLD 전량 매도(기존 보유 QLD 25주 포함 — 12-19 선택 카드 1번). 전량 매도 후 다음 거래일부터 다시 매일 1주 적립 재개(restart_after_full_sell=true, 단 QQQ 가 최고점 이상인 구간에서는 매수 대기)."
   }
 }

@@ -1,6 +1,6 @@
 <!-- magic-split-shared template v3 · 2026-12-14 (동기화 검증 라운드) -->
 <!doctype html>
-<!-- magic-split-shared:sha=8d1d663c6d app=meritz-us -->
+<!-- magic-split-shared:sha=27cf8ca1ae app=meritz-us -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
@@ -2199,9 +2199,9 @@
     } else {
       lines.push("매도 조건: " + sig + " 사상 최고점 도달 시 " + sym + " 전량 매도 — 최고점은 다음 엔진 회차에 계산됩니다.");
     }
-    if (q.cycle_stopped) {
-      lines.push(q.restart_after_full_sell ? "전량 매도 후 재적립: 다음 거래일부터 다시 매일 1주." : "전량 매도 후 재적립: 중단.");
-    }
+    lines.push(q.restart_after_full_sell
+      ? "전량 매도 후: 다음 거래일부터 다시 매일 1주 적립(QQQ가 최고점 이상인 구간에서는 대기)."
+      : "전량 매도 후: 재적립 중단.");
     var notes = (q.notes || []).filter(function (x) { return !!x; });
     if (notes.length) lines.push("최근: " + notes[notes.length - 1]);
     var msgEl = document.getElementById("qldMsg");
