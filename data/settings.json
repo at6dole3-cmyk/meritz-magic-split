@@ -1,7 +1,7 @@
 {
   "version": 1,
   "account_masked": "****6634",
-  "updated_at": "2026-12-18T12:30:00.000Z",
+  "updated_at": "2026-12-18T14:50:00.000Z",
   "mode": {
     "env": "REAL",
     "dry_run": true
@@ -35,7 +35,7 @@
       "symbol": "SOXX",
       "name": "미국 반도체 ETF (iShares)",
       "exchange": "NASD",
-      "auto": true,
+      "auto": false,
       "max_step": 5,
       "sizing": "amount",
       "first_amount_usd": 400,
@@ -45,10 +45,10 @@
       "target_pct": 5.0,
       "base_mode": "prev",
       "first_entry": {
-        "mode": "price",
-        "price": 141.21
+        "mode": "manual",
+        "price": null
       },
-      "note": "2026-12-18 20:00 4-AI 최종 합의(미국 1호 하이브리드) — 매직 cap $4,000: SOXX $400×5차($2,000, −5%/+5%) · first_entry price 141.21 유지(3:1) · 전 차수 청산 후 200일선 필터는 엔진 미지원이라 지정가 재대기"
+      "note": "2026-12-18 23:45 동주 님 지시 — SOXX 1차 설정 전부 취소($141.21 지정가 대기 해제, first_entry manual·auto false). 매직 파라미터($400×5차, −5%/+5%)는 그대로, 운영 중지(mode.dry_run true) 유지."
     },
     {
       "symbol": "SCHD",
