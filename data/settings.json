@@ -1,7 +1,7 @@
 {
   "version": 1,
   "account_masked": "****6634",
-  "updated_at": "2026-12-18T15:22:17.657Z",
+  "updated_at": "2026-12-18T15:22:40.405Z",
   "mode": {
     "env": "REAL",
     "dry_run": false
@@ -47,7 +47,7 @@
       "auto": true,
       "max_step": 5,
       "sizing": "amount",
-      "first_amount_usd": 400,
+      "first_amount_usd": 800,
       "qty": 1,
       "step_factor": 1,
       "drop_pct": 5,
