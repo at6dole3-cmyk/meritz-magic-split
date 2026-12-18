@@ -1,7 +1,7 @@
 {
   "version": 1,
   "account_masked": "****6634",
-  "updated_at": "2026-12-17T15:26:00.000Z",
+  "updated_at": "2026-12-18T12:25:00.000Z",
   "mode": {
     "env": "REAL",
     "dry_run": false
@@ -36,9 +36,9 @@
       "name": "미국 반도체 ETF (iShares)",
       "exchange": "NASD",
       "auto": true,
-      "max_step": 6,
+      "max_step": 5,
       "sizing": "amount",
-      "first_amount_usd": 800,
+      "first_amount_usd": 400,
       "qty": 1,
       "step_factor": 1,
       "drop_pct": 5.0,
@@ -48,7 +48,7 @@
         "mode": "price",
         "price": 141.21
       },
-      "note": "12-18 재진입 설정 — 판 가격 $144.09 기준 -2%인 $141.21 이하에서 1차 $800 자동 매수. 현금 부족분은 SGOV 파킹 매도로 충당(cash_parking on)."
+      "note": "2026-12-18 20:00 4-AI 최종 합의(미국 1호 하이브리드) — 매직 cap $4,000: SOXX $400×5차($2,000, −5%/+5%) · first_entry price 141.21 유지(3:1) · 전 차수 청산 후 200일선 필터는 엔진 미지원이라 지정가 재대기"
     },
     {
       "symbol": "SCHD",
@@ -57,7 +57,7 @@
       "auto": true,
       "max_step": 7,
       "sizing": "amount",
-      "first_amount_usd": 700,
+      "first_amount_usd": 125,
       "qty": 1,
       "step_factor": 1,
       "drop_pct": 2.5,
@@ -67,7 +67,7 @@
         "mode": "manual",
         "price": null
       },
-      "note": "1차까지 모두 익절되면 새 1차 자동 매수를 멈춤(12-17, first_entry=manual). 보유 차수의 2~7차 매수·1~7차 익절은 그대로 자동."
+      "note": "2026-12-18 20:00 4-AI 최종 합의(미국 1호 하이브리드) — 매직 cap $4,000: 기존 1차 20주@33.90·2차 21주@32.9307($1,369.55)은 그대로, 잔여 3~7차 5회×$125($625) → SCHD 총 ~$1,995 · first_entry manual 유지(2:2 동률 → 현행 유지)"
     },
     {
       "symbol": "SGOV",
@@ -86,7 +86,7 @@
         "mode": "manual",
         "price": null
       },
-      "note": "유휴 달러 자동 파킹·강제 매도 전용"
+      "note": "유휴 달러 자동 파킹·강제 매도 전용 (2026-12-18 20:00: SGOV 버퍼 $1,000 유지, 12-31 전량정리 예약 취소 4/4 합의)"
     }
   ],
   "cash_parking": {
