@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-19T11:30:50+09:00",
+  "updated_at": "2026-12-19T11:36:13+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": true,
@@ -29,9 +29,9 @@
       "price": 149.1238,
       "prev_close": 148.78,
       "change_pct": 0.23,
-      "ma20": 135.265,
-      "rsi14": 59.29,
-      "atr_pct": 4.99,
+      "ma20": 135.8045,
+      "rsi14": 57.19,
+      "atr_pct": 4.98,
       "first_base_price": 143.945,
       "started": true,
       "steps": [
@@ -115,7 +115,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-19T11:30:32+09:00",
+      "last_run_at": "2026-12-19T11:35:55+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -231,9 +231,9 @@
       "price": 100.298,
       "prev_close": 100.246,
       "change_pct": 0.05,
-      "ma20": 100.5585,
-      "rsi14": 36.73,
-      "atr_pct": 0.04,
+      "ma20": 100.5425,
+      "rsi14": 23.08,
+      "atr_pct": 0.06,
       "first_base_price": null,
       "started": true,
       "steps": [
@@ -252,7 +252,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-19T11:30:32+09:00",
+      "last_run_at": "2026-12-19T11:35:55+09:00",
       "auto": false,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -267,9 +267,9 @@
       "price": 34.2501,
       "prev_close": 33.69,
       "change_pct": 1.66,
-      "ma20": 34.7085,
-      "rsi14": 26.76,
-      "atr_pct": 1.43,
+      "ma20": 34.708,
+      "rsi14": 36.2,
+      "atr_pct": 1.48,
       "first_base_price": null,
       "started": true,
       "steps": [
@@ -366,7 +366,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-19T11:30:32+09:00",
+      "last_run_at": "2026-12-19T11:35:55+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -798,7 +798,7 @@
     "max_per_day": 1,
     "min_interval_minutes": 60,
     "currency": "USD",
-    "updated_at": "2026-12-19T11:30:32+09:00",
+    "updated_at": "2026-12-19T11:35:55+09:00",
     "status": "waiting",
     "label": "수익 적립 중",
     "reason": "미환전 실현 수익 $62.79 — 기준 $100.00 까지 $37.21 남음",
