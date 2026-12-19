@@ -1,6 +1,6 @@
 <!-- magic-split-shared template v3 · 2026-12-14 (동기화 검증 라운드) -->
 <!doctype html>
-<!-- magic-split-shared:sha=ff1a695de2 app=meritz-us -->
+<!-- magic-split-shared:sha=34793ff633 app=meritz-us -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
@@ -565,7 +565,7 @@
   .os-refresh svg { width: 24px; height: 24px; display: block; }
   .os-refresh.spin { animation: spin 0.7s linear infinite; }
   .os-tabs {
-    flex: 0 0 auto; display: grid; grid-template-columns: repeat(4, 1fr);
+    flex: 0 0 auto; display: grid; grid-template-columns: repeat(5, 1fr);
     border-bottom: 1px solid #eceff3; background: #fff;
   }
   .os-tab {
@@ -583,7 +583,8 @@
   .os-tab[data-ostab="sell"].active { color: var(--loss); }
   .os-tab[data-ostab="sell"].active::after { background: var(--loss); }
   .os-tab[data-ostab="done"].active::after,
-  .os-tab[data-ostab="open"].active::after { background: #111827; }
+  .os-tab[data-ostab="open"].active::after,
+  .os-tab[data-ostab="req"].active::after { background: #111827; }
 
   .os-body {
     flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
@@ -786,6 +787,27 @@
     border: 1px solid var(--line); font-size: 12.5px; color: #111827;
     user-select: all; -webkit-user-select: all; word-break: keep-all;
   }
+
+  /* ── 원클릭 즉시 주문(manual_orders) ─────────────────────────────────── */
+  .os-req-head {
+    display: flex; align-items: center; justify-content: space-between; padding: 10px 14px;
+    font-size: 12px; color: #6b7280; border-bottom: 1px solid var(--line); word-break: keep-all;
+  }
+  .os-req-head b { color: var(--text); }
+  .os-req-item {
+    display: flex; align-items: flex-start; gap: 8px; padding: 11px 12px;
+    border-bottom: 1px solid var(--line); background: #fff;
+  }
+  .os-req-item .req-main { flex: 1 1 auto; min-width: 0; }
+  .os-req-item .req-name { font-size: 13.5px; font-weight: 700; }
+  .os-req-item .req-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.45; word-break: keep-all; }
+  .os-req-item .req-right { text-align: right; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+  .req-badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 800; border: 1px solid; }
+  .req-badge.pending { color: #92400e; background: #fef3c7; border-color: #fcd34d; }
+  .req-badge.submitted { color: #1d4ed8; background: #dbeafe; border-color: #93c5fd; }
+  .req-badge.filled { color: #166534; background: #dcfce7; border-color: #86efac; }
+  .req-badge.rejected { color: #b91c1c; background: #fee2e2; border-color: #fca5a5; }
+  .req-badge.skipped { color: #4b5563; background: #f3f4f6; border-color: #d1d5db; }
 
   /* ── 종료 매매 내역 (매도 · 차수별 실현손익) ─────────────────────────── */
   .hist-sort-btn { color: #374151; }
@@ -1296,6 +1318,7 @@
     <button type="button" role="tab" class="os-tab" data-ostab="sell" aria-selected="false">매도</button>
     <button type="button" role="tab" class="os-tab" data-ostab="done" aria-selected="false">체결</button>
     <button type="button" role="tab" class="os-tab" data-ostab="open" aria-selected="false">미체결</button>
+    <button type="button" role="tab" class="os-tab" data-ostab="req" aria-selected="false">요청</button>
   </div>
 
   <div class="os-body" id="osBody">
@@ -1357,6 +1380,7 @@
 
     <div class="os-pane" id="osPaneDone" hidden></div>
     <div class="os-pane" id="osPaneOpen" hidden></div>
+    <div class="os-pane" id="osPaneReq" hidden></div>
   </div>
 
   <div class="os-foot" id="osFoot">
@@ -1381,10 +1405,23 @@
     <div class="os-dlg" id="osConfirmDlgBox">
       <h3 id="osConfirmTitle">주문 확인</h3>
       <div class="os-confirm" id="osConfirmBody"></div>
-      <p class="os-dlg-note">실제 주문은 피클 비서(엔진)가 실행합니다. 복사한 문구를 채팅에 붙여넣어 주세요.</p>
+      <p class="os-dlg-note">[즉시 주문]은 엔진(미니 PC)에 바로 전송되어 최대 30초 안에 주문됩니다. [문구 복사]는 피클 채팅에 붙여넣을 때 씁니다.</p>
       <div class="os-dlg-btns">
         <button type="button" class="os-dlg-btn" data-osdlg-close="osConfirmDlg">취소</button>
-        <button type="button" class="os-dlg-btn primary" id="osConfirmCopy">문구 복사</button>
+        <button type="button" class="os-dlg-btn" id="osConfirmCopy">문구 복사</button>
+        <button type="button" class="os-dlg-btn primary" id="osConfirmNext">즉시 주문</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="os-dlg-wrap" id="osConfirm2Dlg" hidden>
+    <div class="os-dlg" id="osConfirm2DlgBox">
+      <h3>2차 확인 — 정말 즉시 주문할까요?</h3>
+      <div class="os-confirm" id="osConfirm2Body"></div>
+      <p class="os-dlg-note" id="osConfirm2Note">전송하면 엔진이 다음 동기화(최대 30초)에 증권사로 주문을 냅니다. 접수 후에는 이 화면에서 취소할 수 없습니다.</p>
+      <div class="os-dlg-btns">
+        <button type="button" class="os-dlg-btn" data-osdlg-close="osConfirm2Dlg">취소</button>
+        <button type="button" class="os-dlg-btn primary" id="osConfirm2Send">주문 전송</button>
       </div>
     </div>
   </div>
@@ -2750,7 +2787,7 @@
     ["SOXX", "미국 반도체 ETF"], ["SMH", "반넥 반도체 ETF"], ["SCHD", "미국 배당성장 ETF"],
     ["MAGS", "매그니피센트7 ETF"], ["SGOV", "미국 초단기국채(달러파킹)"], ["NVDA", "엔비디아"],
     ["AAPL", "애플"], ["MSFT", "마이크로소프트"], ["TSLA", "테슬라"]];
-  var osState = { tab: "buy", savedPrice: "" };
+  var osState = { tab: "buy", savedPrice: "", pending: null };
   var osCatalogSig = "";
 
   function osEl(id) { return document.getElementById(id); }
@@ -2834,7 +2871,7 @@
   }
 
   function setOsTab(tab) {
-    if (tab !== "buy" && tab !== "sell" && tab !== "done" && tab !== "open") tab = "buy";
+    if (tab !== "buy" && tab !== "sell" && tab !== "done" && tab !== "open" && tab !== "req") tab = "buy";
     osState.tab = tab;
     var isOrder = tab === "buy" || tab === "sell";
     var tabs = document.querySelectorAll(".os-tab");
@@ -2848,12 +2885,14 @@
     osEl("osPaneOrder").hidden = !isOrder;
     osEl("osPaneDone").hidden = tab !== "done";
     osEl("osPaneOpen").hidden = tab !== "open";
+    var reqPane = osEl("osPaneReq"); if (reqPane) reqPane.hidden = tab !== "req";
     osEl("osFoot").hidden = !isOrder;
     var sub = osEl("osSubmit");
     sub.textContent = tab === "sell" ? "매도주문" : "매수주문";
     sub.className = "os-submit " + (tab === "sell" ? "sell" : "buy");
     var ab = osEl("osAmountDlgBox"); if (ab) ab.classList.toggle("sell", tab === "sell");
     var cb = osEl("osConfirmDlgBox"); if (cb) cb.classList.toggle("sell", tab === "sell");
+    var cb2 = osEl("osConfirm2DlgBox"); if (cb2) cb2.classList.toggle("sell", tab === "sell");
     hideOsPick();
     renderOrderPanels();
   }
@@ -2880,6 +2919,7 @@
     document.body.style.overflow = "";
     osEl("osAmountDlg").hidden = true;
     osEl("osConfirmDlg").hidden = true;
+    var c2 = osEl("osConfirm2Dlg"); if (c2) c2.hidden = true;
     hideOsPick();
   }
 
@@ -2986,6 +3026,13 @@
     var est = amount * (1 + osFeePct() / 100);
     var name = osNameOf(sym);
     osEl("osConfirmTitle").textContent = osSideKo() + " 주문 확인";
+    osState.pending = {
+      symbol: sym, name: name || "",
+      side: osIsSell() ? "SELL" : "BUY",
+      qty: qty, step: Number(osEl("oStep").value || 0),
+      order_type: osIsMarket() ? "market" : "limit",
+      price: osIsMarket() ? null : price
+    };
     osEl("osConfirmBody").innerHTML =
       osConfirmRow("종목", (name ? name + ' <span class="os-item-code">' + sym + "</span>" : sym)) +
       osConfirmRow("구분", osSideKo() + " · " + (osIsMarket() ? "시장가" : "지정가")) +
@@ -2994,6 +3041,174 @@
       osConfirmRow("주문가", osIsMarket() ? "시장가" : fUsd(price)) +
       '<div class="row total"><span>예상 주문금액</span><b class="num">' + fUsd(est) + "</b></div>";
     osEl("osConfirmDlg").hidden = false;
+  }
+
+  // ── 원클릭 즉시 주문 — settings.json 의 manual_orders 큐에 기록 ──────────
+  function osKstStamp(iso) {
+    var t = Date.parse(String(iso || ""));
+    if (isNaN(t)) return "";
+    return new Date(t + 9 * 3600000).toISOString().slice(5, 16).replace("T", " ");
+  }
+  function manualResultsMap() {
+    var map = {};
+    (((data.positions || {}).manual_orders) || []).forEach(function (r) {
+      if (r && r.request_id) map[String(r.request_id)] = r;
+    });
+    return map;
+  }
+  function osOrderFilled(orderId) {
+    if (!orderId) return false;
+    var hist = ((data.positions || {}).history) || [];
+    for (var i = 0; i < hist.length; i++) {
+      if (String(hist[i].order_id || "") === String(orderId) && String(hist[i].status || "").toLowerCase() === "filled") return true;
+    }
+    return false;
+  }
+  function osReqChip(req, r) {
+    if (!r) return { cls: "pending", label: "대기" };
+    var st = String(r.status || "").toLowerCase();
+    if (st === "processing") return { cls: "pending", label: "처리 중" };
+    if (st === "submitted") {
+      return osOrderFilled(r.order_id) ? { cls: "filled", label: "체결" } : { cls: "submitted", label: "접수" };
+    }
+    if (st === "filled") return { cls: "filled", label: "체결" };
+    if (st === "rejected" || st === "failed") return { cls: "rejected", label: "거절" };
+    if (st === "skipped_dry_run") return { cls: "skipped", label: "보류 · dry_run" };
+    if (st === "skipped_market_closed") return { cls: "skipped", label: "보류 · 장외" };
+    return { cls: "pending", label: st || "대기" };
+  }
+  function renderReqTab() {
+    var box = osEl("osPaneReq");
+    if (!box) return;
+    var results = manualResultsMap();
+    var queue = (((data.settings || {}).manual_orders) || []).filter(function (q) { return q && q.request_id; });
+    var rows = queue.map(function (q) { return { req: q, result: results[String(q.request_id)] || null }; });
+    var inQueue = {};
+    queue.forEach(function (q) { inQueue[String(q.request_id)] = 1; });
+    Object.keys(results).forEach(function (rid) {
+      if (inQueue[rid]) return;
+      rows.push({ req: results[rid], result: results[rid] });
+    });
+    rows.sort(function (a, b) {
+      return (Date.parse(b.req.requested_at || b.req.processed_at || "") || 0) -
+             (Date.parse(a.req.requested_at || a.req.processed_at || "") || 0);
+    });
+    var html = '<div class="os-req-head"><span>최근 주문 요청 <b>' + rows.length + '건</b> · 엔진이 최대 30초 안에 처리합니다</span></div>';
+    if (!rows.length) {
+      box.innerHTML = html + '<div class="os-empty">아직 보낸 주문 요청이 없습니다.<br>매수·매도 탭에서 주문을 입력하고 [즉시 주문]을 눌러 보세요.</div>';
+      return;
+    }
+    html += '<div class="os-list">' + rows.slice(0, 30).map(function (row) {
+      var q = row.req, r = row.result, sym = String(q.symbol || "").toUpperCase();
+      var name = q.name || (r && r.name) || osNameOf(sym) || sym;
+      var isSell = String(q.side || "").toUpperCase() === "SELL";
+      var chip = osReqChip(q, r);
+      var when = osKstStamp(q.requested_at);
+      var priceTxt = String(q.order_type || "limit") === "market" ? "시장가" : fUsd(q.price);
+      var msg = (r && (r.message || r.note)) ? String(r.message || r.note) : "";
+      return '<div class="os-req-item">' +
+        '<span class="os-tag ' + (isSell ? "sell" : "buy") + '">' + (isSell ? "매도" : "매수") + '</span>' +
+        '<div class="req-main"><div class="req-name">' + name + ' <span class="os-item-code">' + sym + '</span></div>' +
+        '<div class="req-sub">' + osFmtQty(q.qty) + '주 · ' + priceTxt + (when ? ' · ' + when : '') + (msg ? '<br>' + msg : '') + '</div></div>' +
+        '<div class="req-right"><span class="req-badge ' + chip.cls + '">' + chip.label + '</span></div></div>';
+    }).join("") + '</div>';
+    box.innerHTML = html;
+  }
+
+  function newRequestId() {
+    return "mo-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+  }
+
+  async function putManualOrder(req, pat) {
+    var url = "https://api.github.com/repos/at6dole3-cmyk/meritz-magic-split-engine/contents/config/settings.json";
+    for (var attempt = 0; attempt < 3; attempt++) {
+      var g = await fetch(url + "?t=" + Date.now(), {
+        headers: { Authorization: "Bearer " + pat, Accept: "application/vnd.github+json" }, cache: "no-store"
+      });
+      if (!g.ok) return { ok: false, error: "settings 읽기 실패(" + g.status + ")" };
+      var meta = await g.json();
+      var cfg = null;
+      try {
+        var text = decodeURIComponent(escape(atob(String(meta.content || "").replace(/\s/g, ""))));
+        cfg = JSON.parse(text);
+      } catch (e) { return { ok: false, error: "settings 해석 실패" }; }
+      var queue = Array.isArray(cfg.manual_orders) ? cfg.manual_orders.slice() : [];
+      queue.push(req);
+      if (queue.length > 20) queue = queue.slice(queue.length - 20);
+      cfg.manual_orders = queue;
+      var body = btoa(unescape(encodeURIComponent(JSON.stringify(cfg, null, 2) + "\n")));
+      var p = await fetch(url, {
+        method: "PUT",
+        headers: { Authorization: "Bearer " + pat, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: "feat(manual-order): " + req.side + " " + req.symbol + " x" + req.qty + " · " + req.order_type + " (" + req.request_id + ")",
+          content: body, sha: meta.sha
+        })
+      });
+      if (p.ok) return { ok: true, queue: cfg.manual_orders };
+      if (p.status === 409) continue;   // 다른 저장과 겹쳤다 → 다시 읽고 재시도
+      return { ok: false, error: "저장 실패(" + p.status + ")" };
+    }
+    return { ok: false, error: "충돌 재시도 한도 초과" };
+  }
+
+  function openConfirm2() {
+    var p = osState.pending;
+    if (!p) return;
+    var isSell = p.side === "SELL";
+    var priceTxt = p.order_type === "market" ? "시장가" : fUsd(p.price);
+    osEl("osConfirm2Body").innerHTML =
+      osConfirmRow("종목", p.name ? p.name + ' <span class="os-item-code">' + p.symbol + "</span>" : p.symbol) +
+      osConfirmRow("구분", (isSell ? "매도" : "매수") + " · " + (p.order_type === "market" ? "시장가" : "지정가")) +
+      osConfirmRow("수량", osFmtQty(p.qty) + "주") +
+      osConfirmRow("주문가", priceTxt);
+    var dry = !(data.settings && data.settings.mode && data.settings.mode.dry_run === false);
+    osEl("osConfirm2Note").textContent = dry
+      ? "⚠️ 지금 설정이 DRY_RUN 입니다 — 실제 주문 없이 '보류(dry_run)'로 기록됩니다. 전송하면 엔진이 최대 30초 안에 처리합니다."
+      : "전송하면 엔진이 다음 동기화(최대 30초)에 증권사로 주문을 냅니다. 접수 후에는 이 화면에서 취소할 수 없습니다.";
+    osEl("osConfirm2Dlg").hidden = false;
+  }
+
+  async function sendManualOrder() {
+    var p = osState.pending;
+    if (!p) return;
+    var pat = localStorage.getItem(LS_PAT) || "";
+    if (!pat) {
+      osEl("osConfirm2Dlg").hidden = true;
+      osEl("osConfirmDlg").hidden = true;
+      closeOrderScreen();
+      switchView("more");
+      toast("즉시 주문은 GitHub PAT 가 필요합니다. 더보기 → GitHub PAT 에 입력해 주세요.");
+      return;
+    }
+    var btn = osEl("osConfirm2Send");
+    if (btn) { btn.disabled = true; btn.textContent = "전송 중…"; }
+    try {
+      var req = {
+        request_id: newRequestId(),
+        requested_at: new Date().toISOString(),
+        symbol: p.symbol, side: p.side, qty: p.qty,
+        order_type: p.order_type,
+        price: (p.order_type === "market" ? null : p.price),
+        status: "pending", source: "dashboard"
+      };
+      var res = await putManualOrder(req, pat);
+      if (res && res.ok) {
+        if (!data.settings) data.settings = {};
+        data.settings.manual_orders = res.queue;
+        osEl("osConfirm2Dlg").hidden = true;
+        osEl("osConfirmDlg").hidden = true;
+        toast("주문 요청을 보냈습니다 · " + req.request_id);
+        setOsTab("req");
+        renderOrderPanels();
+      } else {
+        toast("주문 요청 전송 실패 — " + ((res && res.error) || "PAT 권한(Contents RW) 확인"));
+      }
+    } catch (e) {
+      toast("주문 요청 전송 오류");
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "주문 전송"; }
+    }
   }
 
   function osOrderMessage() {
@@ -3164,6 +3379,7 @@
     renderOrderQuote();
     renderDoneTab();
     renderOpenTab();
+    renderReqTab();
   }
 
   function bindOrderScreen() {
@@ -3226,6 +3442,8 @@
     osEl("osAmountOk").onclick = applyAmount;
     osEl("osSubmit").onclick = submitOsOrder;
     osEl("osConfirmCopy").onclick = copyOsOrder;
+    var cn = osEl("osConfirmNext"); if (cn) cn.onclick = openConfirm2;
+    var c2s = osEl("osConfirm2Send"); if (c2s) c2s.onclick = sendManualOrder;
     var closers = document.querySelectorAll("[data-osdlg-close]");
     for (var j = 0; j < closers.length; j++) {
       closers[j].onclick = function () { osEl(this.getAttribute("data-osdlg-close")).hidden = true; };
@@ -3237,31 +3455,45 @@
     });
   }
 
+  // ── 실시간 데이터 직접 로드 ─────────────────────────────────────────────
+  // GitHub Pages(./data/) 는 재빌드가 늦을 수 있어 raw.githubusercontent.com 을 함께 읽고
+  // updated_at 이 더 최신인 쪽을 채택한다. PAT 가 있으면 api.github.com(cache:"no-store")에서
+  // 엔진 저장소의 settings.json · positions.json 을 직접 읽는다.
+  function msTs(v) { var t = Date.parse(String(v || "")); return isNaN(t) ? 0 : t; }
+  function msNewer(a, b) {
+    if (!a) return b || null;
+    if (!b) return a;
+    return (msTs(b.updated_at) > msTs(a.updated_at)) ? b : a;
+  }
+  async function msJson(resp) {
+    if (!resp || !resp.ok) return null;
+    try { return await resp.json(); } catch (e) { return null; }
+  }
+  function msRawUrl(repo, path) {
+    return "https://raw.githubusercontent.com/" + repo + "/main/" + path;
+  }
+
   async function loadFromEnginePat() {
     var pat = localStorage.getItem(LS_PAT) || "";
     if (!pat) return false;
     try {
       var headers = { Authorization: "Bearer " + pat, Accept: "application/vnd.github.raw+json" };
       var ts = Date.now();
-      var [r1, r2, r3] = await Promise.all([
-        fetch("https://api.github.com/repos/at6dole3-cmyk/meritz-magic-split-engine/contents/config/settings.json?t=" + ts, { headers: headers, cache: "no-store" }),
-        fetch("https://api.github.com/repos/at6dole3-cmyk/meritz-magic-split-engine/contents/state/positions.json?t=" + ts, { headers: headers, cache: "no-store" }),
-        fetch("data/positions.json?t=" + ts, { cache: "no-store" }).catch(function () { return null; })
+      var apiOpts = { headers: headers, cache: "no-store" };
+      var results = await Promise.all([
+        fetch("https://api.github.com/repos/at6dole3-cmyk/meritz-magic-split-engine/contents/config/settings.json?t=" + ts, apiOpts).then(msJson).catch(function () { return null; }),
+        fetch("https://api.github.com/repos/at6dole3-cmyk/meritz-magic-split-engine/contents/state/positions.json?t=" + ts, apiOpts).then(msJson).catch(function () { return null; }),
+        fetch(msRawUrl("at6dole3-cmyk/meritz-magic-split", "data/settings.json") + "?t=" + ts, { cache: "no-store" }).then(msJson).catch(function () { return null; }),
+        fetch(msRawUrl("at6dole3-cmyk/meritz-magic-split", "data/positions.json") + "?t=" + ts, { cache: "no-store" }).then(msJson).catch(function () { return null; })
       ]);
-      if (r1.ok && r2.ok) {
-        var engCfg = await r1.json();
-        var engPos = await r2.json();
-        if (r3 && r3.ok) {
-          try {
-            var pubPos = await r3.json();
-            if ((Date.parse(pubPos.updated_at || "") || 0) > (Date.parse(engPos.updated_at || "") || 0)) engPos = pubPos;
-          } catch (e) {}
-        }
+      var engCfg = msNewer(results[0], results[2]);
+      var engPos = msNewer(results[1], results[3]);
+      if (engCfg && engPos) {
         try {
           var localRaw = localStorage.getItem(LS_CFG);
           if (localRaw) {
             var localCfg = JSON.parse(localRaw);
-            if ((Date.parse(localCfg.updated_at || "") || 0) > (Date.parse(engCfg.updated_at || "") || 0)) engCfg = localCfg;
+            if (msTs(localCfg.updated_at) > msTs(engCfg.updated_at)) engCfg = localCfg;
           }
         } catch (e) {}
         data.settings = engCfg;
@@ -3277,23 +3509,27 @@
     if (await loadFromEnginePat()) return true;
     try {
       var ts = Date.now();
-      var [r1, r2] = await Promise.all([
-        fetch("data/settings.json?t=" + ts, { cache: "no-store" }),
-        fetch("data/positions.json?t=" + ts, { cache: "no-store" })
+      var opts = { cache: "no-store" };
+      // GitHub Pages(./data/) 는 재빌드 대기로 늦을 수 있다 → raw.githubusercontent.com 과
+      // updated_at 을 비교해 더 최신인 쪽을 채택한다.
+      var results = await Promise.all([
+        fetch("data/settings.json?t=" + ts, opts).then(msJson).catch(function () { return null; }),
+        fetch("data/positions.json?t=" + ts, opts).then(msJson).catch(function () { return null; }),
+        fetch(msRawUrl("at6dole3-cmyk/meritz-magic-split", "data/settings.json") + "?t=" + ts, opts).then(msJson).catch(function () { return null; }),
+        fetch(msRawUrl("at6dole3-cmyk/meritz-magic-split", "data/positions.json") + "?t=" + ts, opts).then(msJson).catch(function () { return null; })
       ]);
-      if (r1.ok && r2.ok) {
-        var srvSettings = await r1.json();
+      var srvSettings = msNewer(results[0], results[2]);
+      var srvPositions = msNewer(results[1], results[3]);
+      if (srvSettings && srvPositions) {
         try {
           var localRaw = localStorage.getItem(LS_CFG);
           if (localRaw) {
             var localCfg = JSON.parse(localRaw);
-            var srvT = Date.parse(srvSettings.updated_at || "") || 0;
-            var locT = Date.parse(localCfg.updated_at || "") || 0;
-            if (locT > srvT) srvSettings = localCfg;
+            if (msTs(localCfg.updated_at) > msTs(srvSettings.updated_at)) srvSettings = localCfg;
           }
         } catch (e) {}
         data.settings = srvSettings;
-        data.positions = await r2.json();
+        data.positions = srvPositions;
         renderAll();
         return true;
       }
