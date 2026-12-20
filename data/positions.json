@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T22:13:22+09:00",
+  "updated_at": "2026-12-20T22:15:00+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": true,
@@ -14,13 +14,13 @@
   "open_orders": [],
   "open_orders_error": "",
   "totals": {
-    "cost_usd": 9369.7,
-    "value_usd": 9359.46,
-    "pnl_usd": -10.24,
-    "return_pct": -0.11,
+    "cost_usd": 11689.5,
+    "value_usd": 11294.78,
+    "pnl_usd": -394.72,
+    "return_pct": -3.38,
     "realized_pnl_usd": 62.79,
-    "filled_count": 3.0,
-    "symbols": 3.0
+    "filled_count": 4.0,
+    "symbols": 4.0
   },
   "symbols": {
     "SOXX": {
@@ -374,6 +374,42 @@
       "qty_mismatch_warning": "",
       "broker_qty": 20,
       "expected_qty": 20
+    },
+    "QLD": {
+      "symbol": "QLD",
+      "name": "미국 나스닥100 2배 ETF (ProShares)",
+      "price": 77.4129,
+      "prev_close": 74.78,
+      "change_pct": 3.52,
+      "ma20": 0.0,
+      "rsi14": 0.0,
+      "atr_pct": 0.0,
+      "first_base_price": 92.792,
+      "started": true,
+      "steps": [
+        {
+          "step": 1,
+          "status": "filled",
+          "entry_price": 92.792,
+          "qty": 25,
+          "cost_usd": 2319.8,
+          "target_price": 0.0,
+          "net_pct": -16.57,
+          "opened_at": "2026-12-20T22:15:00+09:00",
+          "order_id": "",
+          "source": "qld_daily",
+          "simulated": false
+        }
+      ],
+      "alerts": [],
+      "last_run_at": "2026-12-20T22:15:00+09:00",
+      "auto": false,
+      "manual_lock": false,
+      "manual_lock_reason": "",
+      "manual_lock_at": "",
+      "qty_mismatch_warning": "",
+      "broker_qty": 25,
+      "expected_qty": 25
     }
   },
   "history": [

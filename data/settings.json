@@ -1,7 +1,7 @@
 {
   "version": 1,
   "account_masked": "****6634",
-  "updated_at": "2026-12-19T08:45:00+09:00",
+  "updated_at": "2026-12-20T22:15:00+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": false
@@ -36,9 +36,7 @@
     "buy",
     "sell"
   ],
-  "baseline_holdings": {
-    "QLD": 25
-  },
+  "baseline_holdings": {},
   "symbols": [
     {
       "symbol": "SOXX",
@@ -96,6 +94,26 @@
         "price": null
       },
       "note": "유휴 달러 자동 파킹·강제 매도 전용 (2026-12-18 20:00: SGOV 버퍼 $1,000 유지, 12-31 전량정리 예약 취소 4/4 합의)"
+    },
+    {
+      "symbol": "QLD",
+      "name": "미국 나스닥100 2배 ETF (ProShares)",
+      "exchange": "AMEX",
+      "auto": false,
+      "max_step": 1,
+      "sizing": "qty",
+      "first_qty": 1,
+      "first_amount_usd": 1,
+      "qty": 1,
+      "step_factor": 1,
+      "drop_pct": 50,
+      "target_pct": 50,
+      "base_mode": "prev",
+      "first_entry": {
+        "mode": "manual",
+        "price": null
+      },
+      "note": "2026-12-20 동주 님 지시 — QLD 를 별도 카드가 아니라 차수관리 1차수로 통합. 1차수는 qld_daily(매일 1주 적립 · QQQ 사상 최고점 도달 시 전량 매도)가 전담하며 일반 매직스플릿의 고정 % 익절·2차수 자동 분할매수는 작동하지 않는다(auto=false + 엔진 전담 종목 처리). 매일 1주 체결은 같은 1차수에 누적된다."
     }
   ],
   "cash_parking": {

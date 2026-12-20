@@ -1,6 +1,6 @@
 <!-- magic-split-shared template v3 · 2026-12-14 (동기화 검증 라운드) -->
 <!doctype html>
-<!-- magic-split-shared:sha=34793ff633 app=meritz-us -->
+<!-- magic-split-shared:sha=5440a92911 app=meritz-us -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
@@ -481,29 +481,15 @@
   }
   .fx-hist .fx-row b { color: var(--text); font-weight: 800; }
 
-  /* ── QLD 매일 1주 적립 · QQQ 사상 최고점 전량 매도 (positions.qld_daily) ── */
-  .qld-box {
-    border-bottom: 1px solid var(--line); background: var(--bg-soft, #f8fafc);
-    padding: 11px 14px 12px;
-  }
-  .qld-box[hidden] { display: none; }
-  .qld-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-  .qld-title { font-size: 13px; font-weight: 800; }
-  .qld-rule { font-size: 10.5px; font-weight: 700; color: var(--muted); }
-  .qld-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px 8px; margin-top: 9px; }
-  .qld-cell { min-width: 0; }
-  .qld-cell span { display: block; font-size: 10.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
-  .qld-cell b { display: block; font-size: 13px; font-weight: 800; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .qld-ath-row {
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 12px; margin-top: 9px;
-    font-size: 11.5px; font-weight: 700; color: var(--muted);
-  }
-  .qld-ath-row b { color: var(--text); font-weight: 900; }
-  .qld-bar { margin: 6px 0 5px; height: 6px; border-radius: 999px; overflow: hidden; background: var(--th-bg); }
-  .qld-fill { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--brand); transition: width .25s ease; }
-  .qld-msg { font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.45; word-break: keep-all; }
-  .qld-msg[hidden] { display: none; }
-  .qld-msg.warn { color: #b91c1c; }
+  /* ── QLD 매일 1주 적립 — 별도 카드 없이 차수관리 1차수 종목 줄에 한 줄로 녹여 보여 준다 ── */
+  .qld-sub { font-size: 10px; font-weight: 700; color: var(--muted); line-height: 1.4; margin-top: 1px; word-break: keep-all; }
+  .qld-sub b { color: var(--text); font-weight: 800; }
+  .qld-sub b.up { color: #16a34a; }
+  .qld-pill { display: inline-block; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--brand-line);
+    background: var(--brand-soft); color: var(--brand-dark); font-size: 9.5px; font-weight: 800;
+    line-height: 1.45; vertical-align: middle; white-space: nowrap; }
+  .qld-pill.warn { border-color: #fca5a5; background: #fee2e2; color: #b91c1c; }
+  .qld-pill.off { border-color: #d1d5db; background: #f3f4f6; color: #6b7280; }
 
   /* ── 증권사 브랜드 테마 (magic-split-shared 가 생성) ── */
   .topbar { border-bottom: 2px solid var(--brand); }
@@ -925,28 +911,6 @@
           <tbody id="ooBody"></tbody>
         </table>
       </div>
-    </div>
-    <!-- QLD 매일 1주 적립 + QQQ 사상 최고점 전량 매도 (엔진 positions.qld_daily) -->
-    <div class="qld-box" id="qldBox" hidden>
-      <div class="qld-head">
-        <span class="qld-title">QLD 매일 1주 적립 <span class="fx-chip" id="qldStatus">-</span></span>
-        <span class="qld-rule">매일 QLD 1주 매수 · QQQ 최고점 도달 시 전량 매도</span>
-      </div>
-      <div class="qld-grid num">
-        <div class="qld-cell"><span>보유 QLD</span><b id="qldQty">-</b></div>
-        <div class="qld-cell"><span>매입단가</span><b id="qldAvg">-</b></div>
-        <div class="qld-cell"><span>현재가</span><b id="qldPrice">-</b></div>
-        <div class="qld-cell"><span>평가손익</span><b id="qldPnl">-</b></div>
-        <div class="qld-cell"><span id="qldTodayLbl">오늘 매수</span><b id="qldToday">-</b></div>
-        <div class="qld-cell"><span>마지막 매수일</span><b id="qldLastBuy">-</b></div>
-      </div>
-      <div class="qld-ath-row num">
-        <span>QQQ 사상 최고점 <b id="qldAth">-</b></span>
-        <span>QQQ 현재가 <b id="qldQqq">-</b></span>
-        <span>최고점까지 남은 거리 <b id="qldDist">-</b></span>
-      </div>
-      <div class="qld-bar" title="QQQ 현재가가 사상 최고점의 몇 %인지"><span class="qld-fill" id="qldFill"></span></div>
-      <div class="qld-msg" id="qldMsg" hidden></div>
     </div>
     <div class="tbl-wrap">
       <table class="ms-table">
@@ -1593,6 +1557,11 @@
     return '<span class="warn-chip" title="' + tip + '">⚠ 수량불일치</span>';
   }
   function autoBadge(c) {
+    if (qldRuleFor(c.symbol)) {
+      // QLD 매일 1주 적립 전담 종목 — A/M 대신 전담 규칙 배지를 보여준다.
+      var qInfo = qldStatusInfo(qldSummary());
+      return '<span class="qld-pill' + (qInfo.cls ? " " + qInfo.cls : "") + '" title="QLD 1차수 매일 1주 적립 전담 — ' + qInfo.label + '">매일 1주</span>';
+    }
     var isAuto = symIsAuto(c);
     var locked = isQtyLocked(c.symbol);
     return '<span class="auto-badge ' + (isAuto ? "" : "m") + (locked ? " lock" : "") + '"' +
@@ -2115,12 +2084,19 @@
   }
 
   /* ── QLD 매일 1주 적립 + QQQ 사상 최고점 전량 매도 (positions.qld_daily) ──
-     엔진(qld_daily.py)이 positions.json 에 남긴 qld_daily 블록을 그대로 보여 준다.
-     블록이 아직 없으면(엔진이 새 코드로 돌기 전) 설정(settings.qld_daily)과 계좌 잔고
-     (account_holdings 의 QLD)로 최소한만 채워 보여 준다. qld_daily 설정이 없으면 숨김. */
+     QLD 는 별도 카드가 아니라 다른 종목과 같은 차수관리(symbols) 안에 있고, 1차수가 곧
+     이 규칙의 보유분이다(매일 1주 체결이 1차수에 누적). 그래서 화면에는 QLD 종목 줄의
+     종목명 아래 최소 정보(매일 1주 적립 · QQQ 최고점까지 남은 거리 · 오늘 상태)만 한 줄로
+     녹여 보여 준다. 계좌 잔고의 QLD 1차수·원가는 엔진이 positions.symbols.QLD 로 준다. */
   function qldRuleCfg() {
     var q = (data.settings && data.settings.qld_daily);
     return (q && typeof q === "object") ? q : null;
+  }
+  function qldRuleFor(sym) {
+    var rule = qldRuleCfg();
+    if (!rule) return null;
+    var want = String(rule.symbol || "QLD").toUpperCase();
+    return String(sym || "").toUpperCase() === want ? rule : null;
   }
   function qldAccountRow(sym) {
     var rows = (data.positions && data.positions.account_holdings) || [];
@@ -2138,114 +2114,42 @@
     if (!q || !Object.keys(q).length) {
       if (!rule || rule.enabled === false) return null;
       var sym0 = String(rule.symbol || "QLD").toUpperCase();
-      var row = qldAccountRow(sym0);
-      var qty0 = row ? Number(String(row.rmnd_dqty || 0).replace(/,/g, "")) || 0 : 0;
-      var avg0 = row ? Number(row.avrg_unpr || 0) : 0;
-      var px0 = row ? Number(row.psnt_prc || 0) : 0;
       return { enabled: true, pending_engine: true, symbol: sym0,
                signal_symbol: String(rule.signal_symbol || "QQQ").toUpperCase(),
-               qld_qty: qty0, avg_price: avg0, price: px0, cost_usd: avg0 * qty0,
-               unrealized_pnl_usd: (px0 > 0 && avg0 > 0) ? (px0 - avg0) * qty0 : 0,
-               unrealized_pnl_pct: (px0 > 0 && avg0 > 0) ? (px0 / avg0 - 1) * 100 : 0,
-               last_buy_date: "", bought_today: false, market_open: false,
-               ath_value: 0, ath_date: "", signal_price: 0, distance_pct: 0,
-               sell_triggered: false, cycle_stopped: false,
-               restart_after_full_sell: !!rule.restart_after_full_sell };
+               market_open: false, bought_today: false, sell_triggered: false,
+               cycle_stopped: false, restart_after_full_sell: !!rule.restart_after_full_sell,
+               ath_value: 0, ath_date: "", signal_price: 0, distance_pct: 0 };
     }
     return q;
   }
-  // QLD 보유분의 수수료 포함 원가·평가금액 — 잔고 정보(추정자산·매입금액·평가금액)에 합산한다.
-  function qldValuation(q) {
-    if (!q) return null;
-    var qty = Number(q.qld_qty || 0);
-    if (!(qty > 0)) return null;
-    var px = Number(q.price || 0);
-    var avg = Number(q.avg_price || 0);
-    var row = qldAccountRow(q.symbol || "QLD");
-    if (!(px > 0) && row) px = Number(row.psnt_prc || 0);
-    if (!(px > 0)) px = avg;
-    var c = {};
-    var buyPct = symBuyPct(c), feePct = symFeePct(c);
-    var gross = px * qty;
-    var sellFee = gross * feePct;
-    var cost = Number(q.cost_usd || 0) > 0 ? Number(q.cost_usd) : avg * qty * (1 + buyPct / 100);
-    return { qty: qty, price: px, avg: avg, gross: gross, sellFee: sellFee, value: gross - sellFee, cost: cost };
-  }
-  function renderQld(pos) {
-    var box = document.getElementById("qldBox");
-    if (!box) return;
-    var q = qldSummary();
-    if (!q) { box.hidden = true; return; }
-    box.hidden = false;
-    var sym = q.symbol || "QLD", sig = q.signal_symbol || "QQQ";
-    var qty = Number(q.qld_qty || 0);
-    var px = Number(q.price || 0), avg = Number(q.avg_price || 0);
-    var row = qldAccountRow(sym);
-    if (!(px > 0) && row) px = Number(row.psnt_prc || 0);
-    if (!(px > 0)) px = avg;
-    var pnl = Number(q.unrealized_pnl_usd || 0), pct = Number(q.unrealized_pnl_pct || 0);
-    var ath = Number(q.ath_value || 0), sp = Number(q.signal_price || 0);
-    var dist = Number(q.distance_pct || 0);
-
-    var chip = document.getElementById("qldStatus");
-    var label = "적립 대기", cls = "ok";
+  function qldStatusInfo(q) {
+    var label = "적립 대기", cls = "";
+    if (!q) return { label: "엔진 반영 대기", cls: "" };
     if (q.enabled === false) { label = "꺼짐"; cls = "off"; }
     else if (q.pending_engine) { label = "엔진 반영 대기"; cls = ""; }
-    else if (q.cycle_stopped) { label = q.restart_after_full_sell ? "전량 매도 완료 · 재적립 설정" : "전량 매도 완료 · 적립 종료"; cls = "warn"; }
+    else if (q.cycle_stopped) { label = q.restart_after_full_sell ? "전량 매도 완료 · 재적립" : "전량 매도 완료 · 적립 종료"; cls = "warn"; }
     else if (q.sell_triggered) { label = "최고점 도달 — 전량 매도"; cls = "warn"; }
-    else if (q.bought_today) { label = "오늘 1주 매수 완료"; cls = "ok"; }
+    else if (q.bought_today) { label = "오늘 1주 매수 완료"; cls = ""; }
     else if (!q.market_open) { label = "장외 대기"; cls = "off"; }
-    if (chip) { chip.textContent = label; chip.className = "fx-chip " + cls; }
-
-    document.getElementById("qldQty").textContent = qty > 0 ? qty.toLocaleString("en-US") + "주" : "0주";
-    document.getElementById("qldAvg").textContent = avg > 0 ? "$" + avg.toFixed(2) : "-";
-    document.getElementById("qldPrice").textContent = px > 0 ? "$" + px.toFixed(2) : "-";
-    var pnlEl = document.getElementById("qldPnl");
-    if (qty > 0 && avg > 0 && px > 0) {
-      pnlEl.textContent = (pnl > 0 ? "+" : "") + fUsd(pnl) + " (" + (pct > 0 ? "+" : "") + pct.toFixed(2) + "%)";
-      pnlEl.className = signCls(pnl);
-    } else {
-      pnlEl.textContent = "-"; pnlEl.className = "";
-    }
-    var lbl = document.getElementById("qldTodayLbl");
-    if (lbl) lbl.textContent = "오늘 매수" + (q.today_et ? " · ET " + String(q.today_et).slice(5) : "");
-    var todayTxt = "-";
-    if (!q.pending_engine) {
-      if (q.bought_today) todayTxt = "완료" + (Number(q.last_buy_price) > 0 ? " · $" + Number(q.last_buy_price).toFixed(2) : "");
-      else if (q.cycle_stopped && !q.restart_after_full_sell) todayTxt = "적립 종료";
-      else if (q.sell_triggered) todayTxt = "전량 매도";
-      else if (q.market_open) todayTxt = "대기";
-      else todayTxt = "장외 대기";
-    }
-    document.getElementById("qldToday").textContent = todayTxt;
-    document.getElementById("qldLastBuy").textContent = q.last_buy_date || "없음";
-
-    var athEl = document.getElementById("qldAth");
-    athEl.textContent = ath > 0 ? "$" + ath.toFixed(2) + (q.ath_date ? " (" + q.ath_date + ")" : "") : "-";
-    document.getElementById("qldQqq").textContent = sp > 0 ? "$" + sp.toFixed(2) : "-";
-    var distEl = document.getElementById("qldDist");
-    if (ath > 0 && sp > 0) {
-      distEl.textContent = dist > 0 ? "+" + dist.toFixed(2) + "% 남음" : "도달";
-      distEl.className = dist > 0 ? "" : "up";
-    } else { distEl.textContent = "-"; distEl.className = ""; }
-    var pctOfAth = (ath > 0 && sp > 0) ? Math.max(0, Math.min(100, sp / ath * 100)) : 0;
-    document.getElementById("qldFill").style.width = pctOfAth.toFixed(1) + "%";
-
-    var lines = [];
+    return { label: label, cls: cls };
+  }
+  // QLD 종목 줄(종목명 아래)에 녹여 넣는 한 줄 — 별도 카드가 아니다.
+  function qldSubHtml(sym) {
+    if (!qldRuleFor(sym)) return "";
+    var q = qldSummary();
+    if (!q) return "";
+    var info = qldStatusInfo(q);
+    var sig = String(q.signal_symbol || "QQQ").toUpperCase();
+    var ath = Number(q.ath_value || 0), sp = Number(q.signal_price || 0), dist = Number(q.distance_pct || 0);
+    var parts = ["매일 1주 적립"];
     if (ath > 0) {
-      lines.push("매도 조건: " + sig + " ≥ $" + ath.toFixed(2) + (q.ath_date ? " (" + q.ath_date + " 일봉 최고가)" : "") + " 이면 " + sym + " 보유 전량 매도.");
-    } else {
-      lines.push("매도 조건: " + sig + " 사상 최고점 도달 시 " + sym + " 전량 매도 — 최고점은 다음 엔진 회차에 계산됩니다.");
+      parts.push(sig + " 최고점 $" + ath.toFixed(2)
+        + (sp > 0 ? (dist > 0 ? "까지 <b>+" + dist.toFixed(2) + "%</b>" : " <b>도달</b>") : ""));
     }
-    lines.push(q.restart_after_full_sell
-      ? "전량 매도 후: 다음 거래일부터 다시 매일 1주 적립(QQQ가 최고점 이상인 구간에서는 대기)."
-      : "전량 매도 후: 재적립 중단.");
-    var notes = (q.notes || []).filter(function (x) { return !!x; });
-    if (notes.length) lines.push("최근: " + notes[notes.length - 1]);
-    var msgEl = document.getElementById("qldMsg");
-    msgEl.textContent = lines.join(" ");
-    msgEl.hidden = !lines.length;
-    msgEl.className = "qld-msg" + (q.sell_triggered ? " warn" : "");
+    parts.push('<span class="qld-pill' + (info.cls ? " " + info.cls : "") + '">' + info.label + "</span>");
+    var tip = "QLD 1차수 = 매일 1주 적립 누적" + (q.ath_date ? " · " + sig + " 최고점($" + q.ath_date + ")" : "")
+      + " 도달 시 전량 매도" + (q.restart_after_full_sell ? " 후 다음 거래일부터 재적립" : "");
+    return '<div class="qld-sub" title="' + tip + '">' + parts.join(" · ") + "</div>";
   }
 
   function renderAll() {
@@ -2307,15 +2211,8 @@
         managedVal += gross - sellFee;                                            // 매도 비용 차감 후 실수령
       });
     });
-    // QLD 매일 1주 적립 보유분도 수수료 포함 추정자산·매입금액·평가금액에 합산한다
-    //   (총 평가손익·수익률은 showPnl 토글을 그대로 따른다 — 기본 빈칸).
-    var qldVal = qldValuation(qldSummary());
-    if (qldVal) {
-      managedCost += qldVal.cost;
-      managedGross += qldVal.gross;
-      managedSellFee += qldVal.sellFee;
-      managedVal += qldVal.value;
-    }
+    // QLD 는 이제 symCfgs(symbols) 안의 1차수라 위 합계에 한 번만 잡힌다 —
+    // qld_daily 블록으로 따로 더하지 않는다(중복 합산 금지).
     var cost = managedCost;
     var val = managedVal;
     var pnl = val - cost;
@@ -2327,7 +2224,6 @@
     document.getElementById("bCap").textContent = fUsd(cash + managedGross - managedSellFee);
     renderOpenOrders(pos, cashOrderable, settlePending);
     renderFx(pos, tot);
-    renderQld(pos);
     document.getElementById("bCost").textContent = fUsd(cost);
     document.getElementById("bVal").textContent = fUsd(val);
     var showPnl = showTotalPnl();   // 설정 · 더보기에서 켜기 전에는 숫자를 채우지 않고 빈칸으로 둔다
@@ -2357,7 +2253,7 @@
       var sRet = sCost > 0 ? (sPnl / sCost * 100) : 0;
       var chg = Number(s.change_pct || 0);
       return '<tr data-sym="' + c.symbol + '">' +
-        '<td>' + c.symbol + warnChip(c.symbol) + '<div style="font-weight:500;color:var(--muted);font-size:10.5px">' + (c.name || "") + '</div></td>' +
+        '<td>' + c.symbol + warnChip(c.symbol) + '<div style="font-weight:500;color:var(--muted);font-size:10.5px">' + (c.name || "") + '</div>' + qldSubHtml(c.symbol) + '</td>' +
         '<td>' + (s.price ? s.price.toFixed(2) : "-") + '</td>' +
         '<td><span class="chg-pill ' + signCls(chg) + '">' + (s.price ? chg.toFixed(2) : "-") + '</span></td>' +
         '<td>' + (avg ? avg.toFixed(2) : "-") + '</td>' +
@@ -2377,14 +2273,14 @@
       var steps = s.steps || [];
       var chg = Number(s.change_pct || 0);
       var row = '<tr data-sym="' + c.symbol + '">' +
-        '<td>' + c.symbol + warnChip(c.symbol) + '<div style="font-weight:500;color:var(--muted);font-size:10.5px">' + (c.name || "") + '</div></td>' +
+        '<td>' + c.symbol + warnChip(c.symbol) + '<div style="font-weight:500;color:var(--muted);font-size:10.5px">' + (c.name || "") + '</div>' + qldSubHtml(c.symbol) + '</td>' +
         '<td style="text-align:center"><span class="chg-pill ' + signCls(chg) + '">' + (s.price ? chg.toFixed(2) : "-") + '</span></td>' +
         '<td style="text-align:center">' + autoBadge(c) + '</td>';
       for (var k = 0; k < maxCols; k++) {
         var st = steps[k];
         if (k >= (c.max_step || 5)) row += '<td class="step-cell empty"></td>';
         else if (st && st.status === "filled") {
-          var cellVal = state.metric === "target" ? Number(st.target_price || 0).toFixed(2)
+          var cellVal = state.metric === "target" ? (Number(st.target_price || 0) > 0 ? Number(st.target_price || 0).toFixed(2) : "-")
             : state.metric === "pnl" ? symNetPnl(c, st.entry_price, st.qty, s.price).toFixed(1)
             : (s.price ? symNetRetPct(c, st.entry_price, s.price) : Number(st.net_pct || 0)).toFixed(2);
           // 목표가 칸에는 그 가격에서 수수료·세금을 빼고 남는 순수익률을 함께 보여 준다
@@ -2459,7 +2355,13 @@
     var chgEl = document.getElementById("actChg");
     chgEl.textContent = s.price ? ((chg > 0 ? "+" : "") + chg.toFixed(2) + "%") : "-";
     chgEl.className = "num " + signCls(chg);
-    document.getElementById("actSub").textContent = "현재가 " + (s.price ? fUsd(s.price) : "-") + " · -" + c.drop_pct + "% / +" + c.target_pct + "% (" + (c.max_step || 5) + "차)";
+    if (qldRuleFor(sym)) {
+      var qInfo = qldStatusInfo(qldSummary());
+      document.getElementById("actSub").textContent = "현재가 " + (s.price ? fUsd(s.price) : "-") +
+        " · 매일 1주 적립(1차수 누적) · " + qInfo.label;
+    } else {
+      document.getElementById("actSub").textContent = "현재가 " + (s.price ? fUsd(s.price) : "-") + " · -" + c.drop_pct + "% / +" + c.target_pct + "% (" + (c.max_step || 5) + "차)";
+    }
     openModal("actionModal");
   }
 
@@ -2576,6 +2478,11 @@
 
   function openSymCfg(sym) {
     state.activeSym = sym;
+    if (qldRuleFor(sym)) {
+      // QLD 1차수는 매일 1주 적립 · QQQ 최고점 전량 매도 규칙(settings.qld_daily)이 전담한다.
+      toast("QLD 1차수는 매일 1주 적립 · QQQ 최고점 전량 매도 규칙이 전담합니다.");
+      return;
+    }
     var c = (data.settings.symbols || []).find(function (x) { return x.symbol === sym; });
     var s = (data.positions.symbols || {})[sym] || {};
     if (!c) return;
