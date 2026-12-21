@@ -93,6 +93,14 @@
   .bal-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .bal-lbl { color: var(--muted); font-size: 12.5px; }
   .bal-val { font-weight: 700; font-size: 14px; text-align: right; }
+  /* ── 원금(QLD 포함 · 달러 기준) — 추정자산 바로 위에 한 줄로 강조 ── */
+  .bal-row.principal {
+    grid-column: 1 / -1; padding: 6px 10px; margin-bottom: 2px;
+    border: 1px solid var(--brand-line); border-radius: 8px; background: var(--brand-soft);
+  }
+  .bal-row.principal .bal-lbl { color: var(--text); font-weight: 800; font-size: 13px; }
+  .bal-row.principal .bal-val { font-size: 15px; font-weight: 800; }
+  .bal-row.principal .bal-sub { margin-left: 4px; font-size: 10.5px; font-weight: 700; color: var(--brand-dark); }
 
   .step-sum-grid { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .step-sum-left { display: grid; gap: 4px; }
@@ -889,6 +897,7 @@
         <button type="button" class="icon-btn" id="btnGoSettings1" title="설정">⚙</button>
       </div>
       <div class="bal-grid num">
+        <div class="bal-row principal" id="principalRow"><span class="bal-lbl">원금<span class="bal-sub">QLD 포함</span></span><span class="bal-val" id="bPrincipal">0.00$</span></div>
         <div class="bal-row"><span class="bal-lbl">예수금D2</span><span class="bal-val" id="bCash">0.00$</span></div>
         <div class="bal-row"><span class="bal-lbl">추정자산</span><span class="bal-val" id="bCap">0.00$</span></div>
         <div class="bal-row"><span class="bal-lbl">매입금액</span><span class="bal-val" id="bCost">0.00$</span></div>
@@ -2222,6 +2231,21 @@
     document.getElementById("bCash").textContent = fUsd(cash);
     // 추정자산 = 예수금(매수 수수료가 이미 빠진 cash) + 평가금액 − 매도 수수료·SEC·기타(실수령 기준)
     document.getElementById("bCap").textContent = fUsd(cash + managedGross - managedSellFee);
+    // 원금(달러 기준 · QLD 포함) = 예수금 + 보유 매입원금.
+    //  브로커가 알려 준 실제 보유 매입금액(byov_camt: QLD 25주 $2,319.80 포함)을 우선 쓰고,
+    //  account_holdings 가 없으면 차수 매입원가 합계(managedCost, QLD 1차수 포함)로 대신한다.
+    var brokerHoldCost = 0, hasBrokerHoldCost = false;
+    (pos.account_holdings || []).forEach(function (h) {
+      if (!h) return;
+      var hq = Number(h.rmnd_dqty || 0), hv = Number(h.byov_camt || 0);
+      if (hq > 0 && hv > 0) { brokerHoldCost += hv; hasBrokerHoldCost = true; }
+    });
+    var principalHoldCost = hasBrokerHoldCost ? brokerHoldCost : managedCost;
+    var bPrincipal = document.getElementById("bPrincipal");
+    if (bPrincipal) {
+      bPrincipal.textContent = fUsd(cash + principalHoldCost);
+      bPrincipal.title = "예수금 " + fUsd(cash) + " + 보유 매입원금(QLD 포함) " + fUsd(principalHoldCost);
+    }
     renderOpenOrders(pos, cashOrderable, settlePending);
     renderFx(pos, tot);
     document.getElementById("bCost").textContent = fUsd(cost);
