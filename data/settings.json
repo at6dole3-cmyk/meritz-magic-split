@@ -116,8 +116,8 @@
       "note": "2026-12-20 동주 님 지시 — QLD 를 별도 카드가 아니라 차수관리 1차수로 통합. 1차수는 qld_daily(매일 1주 적립 · QQQ 사상 최고점 도달 시 전량 매도)가 전담하며 일반 매직스플릿의 고정 % 익절·2차수 자동 분할매수는 작동하지 않는다(auto=false + 엔진 전담 종목 처리). 매일 1주 체결은 같은 1차수에 누적된다."
     },
     {
-      "symbol": "SPY",
-      "name": "미국 S&P500 ETF (SPDR)",
+      "symbol": "SPYM",
+      "name": "미국 S&P500 ETF (SPDR 포트폴리오)",
       "exchange": "AMEX",
       "auto": true,
       "enabled": true,
@@ -133,7 +133,7 @@
         "mode": "market",
         "price": null
       },
-      "note": "2026-12-24 00:26 동주 님 지시 — 메리츠 미국 SPY 1주 시장가 매수 후 SCHD 와 같은 구조로 매직스플릿 세팅(5차 · −2.5%/+3% · $800 = SPY 1주). 달러가 모자라면 SGOV 최소 수량 자동 매도(cash_parking)로 충당(동주 님 승인: 부족하면 sgov 매도해야 하지 않아)."
+      "note": "2026-12-24 00:29 동주 님 지시 — SPY 대신 SPYM(State Street SPDR Portfolio S&P 500 ETF, 구 SPLG)으로 변경. 1차 시장가 진입 $800(≈9주 @$85.75) · SCHD 와 같은 구조(5차 · −2.5%/+3% · step_factor 1 · base_mode prev). 달러 부족분은 SGOV 최소 수량 자동 매도(cash_parking, 직전 00:28 SGOV 3주 매도 주문 1627819)로 충당."
     }
   ],
   "cash_parking": {
