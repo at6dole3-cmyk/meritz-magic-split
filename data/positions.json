@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-23T15:39:12+09:00",
+  "updated_at": "2026-12-23T15:41:58+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": true,
@@ -20,7 +20,7 @@
     "return_pct": -3.75,
     "realized_pnl_usd": 62.79,
     "filled_count": 4.0,
-    "symbols": 4.0
+    "symbols": 5.0
   },
   "symbols": {
     "SOXX": {
@@ -115,7 +115,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-23T15:38:46+09:00",
+      "last_run_at": "2026-12-23T15:41:13+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -127,12 +127,12 @@
     "QQQM": {
       "symbol": "QQQM",
       "name": "인베스코 나스닥 100 미니 ETF",
-      "price": 263.72,
-      "prev_close": 263.72,
-      "change_pct": 0.0,
-      "ma20": 0.0,
-      "rsi14": 0.0,
-      "atr_pct": 0.0,
+      "price": 276.0256,
+      "prev_close": 279.21,
+      "change_pct": -1.14,
+      "ma20": 268.3865,
+      "rsi14": 52.88,
+      "atr_pct": 2.25,
       "first_base_price": null,
       "started": false,
       "steps": [
@@ -216,14 +216,14 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-14T16:41:44+09:00",
-      "auto": null,
+      "last_run_at": "2026-12-23T15:41:13+09:00",
+      "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
       "manual_lock_at": "",
       "qty_mismatch_warning": "",
-      "broker_qty": null,
-      "expected_qty": null
+      "broker_qty": 0,
+      "expected_qty": 0
     },
     "SGOV": {
       "symbol": "SGOV",
@@ -252,7 +252,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-23T15:38:46+09:00",
+      "last_run_at": "2026-12-23T15:41:13+09:00",
       "auto": false,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -366,7 +366,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-23T15:38:46+09:00",
+      "last_run_at": "2026-12-23T15:41:13+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -402,7 +402,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-23T15:38:46+09:00",
+      "last_run_at": "2026-12-23T15:41:13+09:00",
       "auto": false,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -689,12 +689,12 @@
       "rmnd_dqty": "27.0000000000",
       "seln_able_dqty": "27.0000000000",
       "avrg_unpr": "91.539200",
-      "vltn_prls_camt": "-462.4900",
-      "vltn_ert": "-18.7100",
-      "psnt_prc": "74.410000",
-      "prdy_vrss_rsfl_crnc_prc": "-0.98000000",
+      "vltn_prls_camt": "-460.3300",
+      "vltn_ert": "-18.6300",
+      "psnt_prc": "74.490000",
+      "prdy_vrss_rsfl_crnc_prc": "-0.90000000",
       "byov_camt": "2471.5600",
-      "frcr_vltn_amt": "2009.070",
+      "frcr_vltn_amt": "2011.230",
       "exrt": "1337.6000",
       "ovrs_stck_symb_iscd": "QLD",
       "ovrs_exch_vndr_idno": "0066",
@@ -767,12 +767,12 @@
       "rmnd_dqty": "1.0000000000",
       "seln_able_dqty": "1.0000000000",
       "avrg_unpr": "143.940000",
-      "vltn_prls_camt": "-5.4000",
-      "vltn_ert": "-3.7500",
-      "psnt_prc": "138.540000",
-      "prdy_vrss_rsfl_crnc_prc": "-2.07000000",
+      "vltn_prls_camt": "-5.1900",
+      "vltn_ert": "-3.6100",
+      "psnt_prc": "138.750000",
+      "prdy_vrss_rsfl_crnc_prc": "-1.86000000",
       "byov_camt": "143.9400",
-      "frcr_vltn_amt": "138.540",
+      "frcr_vltn_amt": "138.750",
       "exrt": "1337.6000",
       "ovrs_stck_symb_iscd": "SOXX",
       "ovrs_exch_vndr_idno": "0537",
@@ -897,7 +897,7 @@
     "max_per_day": 1,
     "min_interval_minutes": 60,
     "currency": "USD",
-    "updated_at": "2026-12-23T15:38:46+09:00",
+    "updated_at": "2026-12-23T15:41:13+09:00",
     "status": "waiting",
     "label": "수익 적립 중",
     "reason": "미환전 실현 수익 $62.79 — 기준 $100.00 까지 $37.21 남음",
