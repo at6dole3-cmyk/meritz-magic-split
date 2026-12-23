@@ -1,7 +1,7 @@
 {
   "version": 1,
   "account_masked": "****6634",
-  "updated_at": "2026-12-24T00:29:00+09:00",
+  "updated_at": "2026-12-23T21:19:21.532Z",
   "mode": {
     "env": "REAL",
     "dry_run": false
@@ -127,7 +127,7 @@
       "qty": 1,
       "step_factor": 1,
       "drop_pct": 2.5,
-      "target_pct": 3,
+      "target_pct": 100,
       "base_mode": "prev",
       "first_entry": {
         "mode": "market",
