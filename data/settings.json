@@ -1,7 +1,7 @@
 {
   "version": 1,
   "account_masked": "****6634",
-  "updated_at": "2026-12-23T15:40:00+09:00",
+  "updated_at": "2026-12-23T15:57:00+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": false
@@ -114,26 +114,6 @@
         "price": null
       },
       "note": "2026-12-20 동주 님 지시 — QLD 를 별도 카드가 아니라 차수관리 1차수로 통합. 1차수는 qld_daily(매일 1주 적립 · QQQ 사상 최고점 도달 시 전량 매도)가 전담하며 일반 매직스플릿의 고정 % 익절·2차수 자동 분할매수는 작동하지 않는다(auto=false + 엔진 전담 종목 처리). 매일 1주 체결은 같은 1차수에 누적된다."
-    },
-    {
-      "symbol": "QQQM",
-      "name": "인베스코 나스닥 100 미니 ETF",
-      "exchange": "NASD",
-      "auto": true,
-      "enabled": true,
-      "max_step": 5,
-      "sizing": "amount",
-      "first_amount_usd": 500,
-      "qty": 1,
-      "step_factor": 1,
-      "drop_pct": 5,
-      "target_pct": 5,
-      "base_mode": "prev",
-      "first_entry": {
-        "mode": "market",
-        "price": null
-      },
-      "note": "2026-12-23 동주 님 지시 — 미장 QQQM 1차 $500 시장가 진입(뮤즈 찬성안) · −5%/+5% · 5차 매직스플릿 · 12-23 23:30 정규장 자동 진입"
     }
   ],
   "cash_parking": {
