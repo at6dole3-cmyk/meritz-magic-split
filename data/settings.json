@@ -1,7 +1,7 @@
 {
   "version": 1,
   "account_masked": "****6634",
-  "updated_at": "2026-12-21T23:40:05+09:00",
+  "updated_at": "2026-12-23T15:40:00+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": false
@@ -114,6 +114,26 @@
         "price": null
       },
       "note": "2026-12-20 동주 님 지시 — QLD 를 별도 카드가 아니라 차수관리 1차수로 통합. 1차수는 qld_daily(매일 1주 적립 · QQQ 사상 최고점 도달 시 전량 매도)가 전담하며 일반 매직스플릿의 고정 % 익절·2차수 자동 분할매수는 작동하지 않는다(auto=false + 엔진 전담 종목 처리). 매일 1주 체결은 같은 1차수에 누적된다."
+    },
+    {
+      "symbol": "QQQM",
+      "name": "인베스코 나스닥 100 미니 ETF",
+      "exchange": "NASD",
+      "auto": true,
+      "enabled": true,
+      "max_step": 5,
+      "sizing": "amount",
+      "first_amount_usd": 500,
+      "qty": 1,
+      "step_factor": 1,
+      "drop_pct": 5,
+      "target_pct": 5,
+      "base_mode": "prev",
+      "first_entry": {
+        "mode": "market",
+        "price": null
+      },
+      "note": "2026-12-23 동주 님 지시 — 미장 QQQM 1차 $500 시장가 진입(뮤즈 찬성안) · −5%/+5% · 5차 매직스플릿 · 12-23 23:30 정규장 자동 진입"
     }
   ],
   "cash_parking": {
@@ -134,6 +154,31 @@
     "ath_basis": "high",
     "ath_range": "10y",
     "restart_after_full_sell": true,
-    "note": "2026-12-19 동주 님 지시(#[73271]) — 메리츠 미장 지금부터 매일 QLD 1주씩 매수, QQQ 사상 최고점(전일까지 일봉 장중 고가) 도달 시 QLD 전량 매도(기존 보유 QLD 25주 포함 — 12-19 선택 카드 1번). 전량 매도 후 다음 거래일부터 다시 매일 1주 적립 재개(restart_after_full_sell=true, 단 QQQ 가 최고점 이상인 구간에서는 매수 대기)."
-  }
+    "target_profit_pct": 10,
+    "note": "2026-12-19 동주 님 지시(#[73271]) — 메리츠 미장 지금부터 매일 QLD 1주씩 매수, QQQ 사상 최고점(전일까지 일봉 장중 고가) 도달 시 QLD 전량 매도(기존 보유 QLD 25주 포함 — 12-19 선택 카드 1번). 전량 매도 후 다음 거래일부터 다시 매일 1주 적립 재개(restart_after_full_sell=true, 단 QQQ 가 최고점 이상인 구간에서는 매수 대기). 2026-12-22 23:44 동주 님 지시(#[81497]) — QLD 평단 대비 수익률 +10% 이상 도달 시에도 전량 매도(QQQ 최고점 도달과 OR 조건 — 먼저 오는 쪽, target_profit_pct=10). +10% 익절로 전량 매도한 날도 재매수 없이 다음 거래일부터 매일 1주 적립 재개."
+  },
+  "manual_orders": [
+    {
+      "request_id": "mo-mxxe1k3s-rczxo4",
+      "requested_at": "2026-12-21T14:46:38.000Z",
+      "symbol": "QLD",
+      "side": "BUY",
+      "qty": 1,
+      "order_type": "market",
+      "price": null,
+      "status": "pending",
+      "source": "dashboard"
+    },
+    {
+      "request_id": "mo-mxxea1e6-f0w6pc",
+      "requested_at": "2026-12-21T14:53:13.000Z",
+      "symbol": "QLD",
+      "side": "BUY",
+      "qty": 1,
+      "order_type": "market",
+      "price": null,
+      "status": "pending",
+      "source": "dashboard"
+    }
+  ]
 }
