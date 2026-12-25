@@ -489,7 +489,7 @@
   }
   .fx-hist .fx-row b { color: var(--text); font-weight: 800; }
 
-  /* ── QLD 매일 1주 적립 — 별도 카드 없이 차수관리 1차수 종목 줄에 한 줄로 녹여 보여 준다 ── */
+  /* ── QLD 매일 적립(상승·보합 1주 / 하락 2주) — 별도 카드 없이 차수관리 1차수 종목 줄에 한 줄로 녹여 보여 준다 ── */
   .qld-sub { font-size: 10px; font-weight: 700; color: var(--muted); line-height: 1.4; margin-top: 1px; word-break: keep-all; }
   .qld-sub b { color: var(--text); font-weight: 800; }
   .qld-sub b.up { color: #16a34a; }
@@ -1567,9 +1567,10 @@
   }
   function autoBadge(c) {
     if (qldRuleFor(c.symbol)) {
-      // QLD 매일 1주 적립 전담 종목 — A/M 대신 전담 규칙 배지를 보여준다.
+      // QLD 매일 적립 전담 종목 — A/M 대신 전담 규칙 배지(상승 1주 · 하락 2주)를 보여준다.
       var qInfo = qldStatusInfo(qldSummary());
-      return '<span class="qld-pill' + (qInfo.cls ? " " + qInfo.cls : "") + '" title="QLD 1차수 매일 1주 적립 전담 — ' + qInfo.label + '">매일 1주</span>';
+      var qRule = qldRuleQtys();
+      return '<span class="qld-pill' + (qInfo.cls ? " " + qInfo.cls : "") + '" title="QLD 1차수 ' + qRule.label + ' 적립 전담 — ' + qInfo.label + '">' + qRule.label + '</span>';
     }
     var isAuto = symIsAuto(c);
     var locked = isQtyLocked(c.symbol);
@@ -2092,14 +2093,24 @@
     };
   }
 
-  /* ── QLD 매일 1주 적립 + QQQ 사상 최고점 전량 매도 (positions.qld_daily) ──
+  /* ── QLD 매일 적립(상승·보합 1주 / 하락 2주) + QQQ 사상 최고점 전량 매도 (positions.qld_daily) ──
      QLD 는 별도 카드가 아니라 다른 종목과 같은 차수관리(symbols) 안에 있고, 1차수가 곧
-     이 규칙의 보유분이다(매일 1주 체결이 1차수에 누적). 그래서 화면에는 QLD 종목 줄의
-     종목명 아래 최소 정보(매일 1주 적립 · QQQ 최고점까지 남은 거리 · 오늘 상태)만 한 줄로
+     이 규칙의 보유분이다(매일 적립 체결이 1차수에 누적). 그래서 화면에는 QLD 종목 줄의
+     종목명 아래 최소 정보(상승 1주 · 하락 2주 적립 · QQQ 최고점까지 남은 거리 · 오늘 상태)만 한 줄로
      녹여 보여 준다. 계좌 잔고의 QLD 1차수·원가는 엔진이 positions.symbols.QLD 로 준다. */
   function qldRuleCfg() {
     var q = (data.settings && data.settings.qld_daily);
     return (q && typeof q === "object") ? q : null;
+  }
+  // 오늘 매수 수량 규칙 — 상승·보합일(>= 0%) buy_qty(기본 1주), 하락일(< 0%) down_buy_qty(기본 2주).
+  //  settings.qld_daily.down_buy_qty 가 아직 안 들어왔으면 승인된 기본값(하락 2주)으로 보여 준다.
+  function qldRuleQtys() {
+    var rule = qldRuleCfg() || {};
+    var up = Math.floor(Number(rule.buy_qty));
+    if (!(up > 0)) up = 1;
+    var dnRaw = (rule.down_buy_qty === undefined || rule.down_buy_qty === null || rule.down_buy_qty === "") ? NaN : Number(rule.down_buy_qty);
+    var down = dnRaw > 0 ? Math.floor(dnRaw) : 2;
+    return { up: up, down: down, label: "상승 " + up + "주 · 하락 " + down + "주" };
   }
   function qldRuleFor(sym) {
     var rule = qldRuleCfg();
@@ -2131,6 +2142,56 @@
     }
     return q;
   }
+  function qldDirLabel(dir) {
+    return dir === "down" ? "하락일" : (dir === "up" ? "상승일" : (dir === "flat" ? "보합일" : ""));
+  }
+  // 오늘 QLD 등락 — 엔진이 준 qld_change_pct·day_direction 우선, 없으면 종목 시세 change_pct 로 보완한다.
+  //  (매수가 끝난 뒤 같은 ET 날의 다음 회차에는 엔진 결과의 day_direction·qld_change_pct 가 비어 온다.)
+  function qldTodayChange(q) {
+    var pct = null, dir = "";
+    if (q) {
+      if (q.qld_change_pct !== null && q.qld_change_pct !== undefined && q.qld_change_pct !== "" && isFinite(Number(q.qld_change_pct))) pct = Number(q.qld_change_pct);
+      dir = String(q.day_direction || "");
+    }
+    if (pct === null) {
+      var s = symState((q && q.symbol) || "QLD") || {};
+      if (s.change_pct !== null && s.change_pct !== undefined && isFinite(Number(s.change_pct)) && Number(s.price || 0) > 0) pct = Number(s.change_pct);
+    }
+    if (dir !== "up" && dir !== "down" && dir !== "flat") {
+      dir = (pct === null) ? "" : (pct < 0 ? "down" : (Math.abs(pct) < 1e-9 ? "flat" : "up"));
+    }
+    return { pct: pct, dir: dir };
+  }
+  // 타임스탬프(KST 등)를 미국 동부 날짜(YYYY-MM-DD)로 — qld_daily.today_et 와 같은 기준.
+  function qldEtDate(at) {
+    var d = new Date(String(at || ""));
+    if (isNaN(d.getTime())) return "";
+    try {
+      var p = {};
+      new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" })
+        .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+      return (p.year && p.month && p.day) ? (p.year + "-" + p.month + "-" + p.day) : "";
+    } catch (e) { return ""; }
+  }
+  // 오늘(ET) 체결된 QLD 매수 수량 — 엔진 buy_qty_today 우선, 없으면 history 의 같은 ET 날짜 QLD 매수 체결에서 찾는다.
+  function qldBoughtQtyToday(q) {
+    var n = Math.floor(Number(q.buy_qty_today) || 0);
+    if (n > 0) return n;
+    var todayEt = String(q.today_et || "");
+    if (!todayEt) return 0;
+    var want = String(q.symbol || "QLD").toUpperCase();
+    var hist = (data.positions && data.positions.history) || [];
+    for (var i = 0; i < hist.length; i++) {
+      var t = hist[i] || {};
+      if (String(t.symbol || "").toUpperCase() !== want) continue;
+      if (String(t.side || "").toUpperCase() !== "BUY") continue;
+      if (t.status && String(t.status) !== "filled") continue;
+      if (qldEtDate(t.at) !== todayEt) continue;
+      var qn = Math.floor(Number(t.qty) || 0);
+      if (qn > 0) return qn;
+    }
+    return 0;
+  }
   function qldStatusInfo(q) {
     var label = "적립 대기", cls = "";
     if (!q) return { label: "엔진 반영 대기", cls: "" };
@@ -2138,7 +2199,23 @@
     else if (q.pending_engine) { label = "엔진 반영 대기"; cls = ""; }
     else if (q.cycle_stopped) { label = q.restart_after_full_sell ? "전량 매도 완료 · 재적립" : "전량 매도 완료 · 적립 종료"; cls = "warn"; }
     else if (q.sell_triggered) { label = "최고점 도달 — 전량 매도"; cls = "warn"; }
-    else if (q.bought_today) { label = "오늘 1주 매수 완료"; cls = ""; }
+    else if (q.bought_today) {
+      // 오늘 매수 수량 = 엔진 buy_qty_today → 오늘(ET) history 체결 수량 → 그날 등락으로 예상한 수량 → 1주.
+      var rule = qldRuleQtys();
+      var chg = qldTodayChange(q);
+      var qty = qldBoughtQtyToday(q);
+      var dir = chg.dir;
+      var engineDir = (q.day_direction === "up" || q.day_direction === "flat" || q.day_direction === "down") && Number(q.buy_qty_today) > 0;
+      if (!engineDir && qty > 0 && rule.down !== rule.up) {
+        // 엔진 값이 비어 온 경우: 오늘 체결 수량으로 그날 방향을 되짚는다(2주=하락일, 1주=상승·보합일).
+        if (qty === rule.down) dir = "down";
+        else if (qty === rule.up) dir = (dir === "down") ? "up" : (dir || "up");
+      }
+      if (!qty) qty = (dir === "down") ? rule.down : rule.up;
+      var dl = qldDirLabel(dir);
+      label = "오늘 " + qty + "주 매수 완료" + (dl ? " (" + dl + ")" : "");
+      cls = "";
+    }
     else if (!q.market_open) { label = "장외 대기"; cls = "off"; }
     return { label: label, cls: cls };
   }
@@ -2148,15 +2225,23 @@
     var q = qldSummary();
     if (!q) return "";
     var info = qldStatusInfo(q);
+    var rule = qldRuleQtys();
+    var chg = qldTodayChange(q);
     var sig = String(q.signal_symbol || "QQQ").toUpperCase();
     var ath = Number(q.ath_value || 0), sp = Number(q.signal_price || 0), dist = Number(q.distance_pct || 0);
-    var parts = ["매일 1주 적립"];
+    var parts = [rule.label + " 적립"];
     if (ath > 0) {
       parts.push(sig + " 최고점 $" + ath.toFixed(2)
         + (sp > 0 ? (dist > 0 ? "까지 <b>+" + dist.toFixed(2) + "%</b>" : " <b>도달</b>") : ""));
     }
     parts.push('<span class="qld-pill' + (info.cls ? " " + info.cls : "") + '">' + info.label + "</span>");
-    var tip = "QLD 1차수 = 매일 1주 적립 누적" + (q.ath_date ? " · " + sig + " 최고점($" + q.ath_date + ")" : "")
+    var chgTxt = "";
+    if (chg.pct !== null) {
+      var pctTxt = (chg.pct > 0 ? "+" : "") + chg.pct.toFixed(2) + "%";
+      var dl = qldDirLabel(chg.dir);
+      chgTxt = dl ? (" · 오늘 " + pctTxt + " (" + dl + (q.bought_today ? "" : " → " + (chg.dir === "down" ? rule.down : rule.up) + "주") + ")") : (" · 오늘 " + pctTxt);
+    }
+    var tip = "QLD 1차수 = " + rule.label + " 적립 누적" + chgTxt + (q.ath_date ? " · " + sig + " 최고점($" + q.ath_date + ")" : "")
       + " 도달 시 전량 매도" + (q.restart_after_full_sell ? " 후 다음 거래일부터 재적립" : "");
     return '<div class="qld-sub" title="' + tip + '">' + parts.join(" · ") + "</div>";
   }
@@ -2381,8 +2466,9 @@
     chgEl.className = "num " + signCls(chg);
     if (qldRuleFor(sym)) {
       var qInfo = qldStatusInfo(qldSummary());
+      var qRule = qldRuleQtys();
       document.getElementById("actSub").textContent = "현재가 " + (s.price ? fUsd(s.price) : "-") +
-        " · 매일 1주 적립(1차수 누적) · " + qInfo.label;
+        " · " + qRule.label + " 적립(1차수 누적) · " + qInfo.label;
     } else {
       document.getElementById("actSub").textContent = "현재가 " + (s.price ? fUsd(s.price) : "-") + " · -" + c.drop_pct + "% / +" + c.target_pct + "% (" + (c.max_step || 5) + "차)";
     }
@@ -2503,8 +2589,8 @@
   function openSymCfg(sym) {
     state.activeSym = sym;
     if (qldRuleFor(sym)) {
-      // QLD 1차수는 매일 1주 적립 · QQQ 최고점 전량 매도 규칙(settings.qld_daily)이 전담한다.
-      toast("QLD 1차수는 매일 1주 적립 · QQQ 최고점 전량 매도 규칙이 전담합니다.");
+      // QLD 1차수는 상승 1주 · 하락 2주 적립 · QQQ 최고점 전량 매도 규칙(settings.qld_daily)이 전담한다.
+      toast("QLD 1차수는 " + qldRuleQtys().label + " 적립 · QQQ 최고점 전량 매도 규칙이 전담합니다.");
       return;
     }
     var c = (data.settings.symbols || []).find(function (x) { return x.symbol === sym; });
