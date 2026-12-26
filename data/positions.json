@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-26T14:01:52+09:00",
+  "updated_at": "2026-12-26T14:03:57+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": true,
@@ -115,7 +115,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-26T14:01:22+09:00",
+      "last_run_at": "2026-12-26T14:03:28+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -252,7 +252,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-26T14:01:22+09:00",
+      "last_run_at": "2026-12-26T14:03:28+09:00",
       "auto": false,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -366,7 +366,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-26T14:01:22+09:00",
+      "last_run_at": "2026-12-26T14:03:28+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -402,7 +402,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-26T14:01:22+09:00",
+      "last_run_at": "2026-12-26T14:03:28+09:00",
       "auto": false,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -578,7 +578,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-26T14:01:22+09:00",
+      "last_run_at": "2026-12-26T14:03:28+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -1186,9 +1186,7 @@
     "day_direction": "",
     "buy_qty_today": 0,
     "short_cash": false,
-    "notes": [
-      "QQQ 사상 최고점 $762.86 (2026-10-06 일봉 장중 고가 기준) 확인 — ET 2026-12-26"
-    ],
+    "notes": [],
     "orders_count": 0
   },
   "fx_baseline_profit_usd": 0.0,
@@ -1203,7 +1201,7 @@
     "max_per_day": 1,
     "min_interval_minutes": 60,
     "currency": "USD",
-    "updated_at": "2026-12-26T14:01:22+09:00",
+    "updated_at": "2026-12-26T14:03:28+09:00",
     "status": "waiting",
     "label": "수익 적립 중",
     "reason": "미환전 실현 수익 $62.79 — 기준 $100.00 까지 $37.21 남음",
