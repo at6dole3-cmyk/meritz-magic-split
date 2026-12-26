@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T02:34:52+09:00",
+  "updated_at": "2026-12-27T02:36:46+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": true,
@@ -115,7 +115,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-27T02:34:26+09:00",
+      "last_run_at": "2026-12-27T02:36:20+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -252,7 +252,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-27T02:34:26+09:00",
+      "last_run_at": "2026-12-27T02:36:20+09:00",
       "auto": false,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -366,7 +366,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-27T02:34:26+09:00",
+      "last_run_at": "2026-12-27T02:36:20+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -402,7 +402,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-27T02:34:26+09:00",
+      "last_run_at": "2026-12-27T02:36:20+09:00",
       "auto": false,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -578,7 +578,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2026-12-27T02:34:26+09:00",
+      "last_run_at": "2026-12-27T02:36:20+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -1201,7 +1201,7 @@
     "max_per_day": 1,
     "min_interval_minutes": 60,
     "currency": "USD",
-    "updated_at": "2026-12-27T02:34:26+09:00",
+    "updated_at": "2026-12-27T02:36:20+09:00",
     "status": "waiting",
     "label": "수익 적립 중",
     "reason": "미환전 실현 수익 $62.79 — 기준 $100.00 까지 $37.21 남음",
