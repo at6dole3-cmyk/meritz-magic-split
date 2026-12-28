@@ -1,6 +1,6 @@
 <!-- magic-split-shared template v3 · 2026-12-14 (동기화 검증 라운드) -->
 <!doctype html>
-<!-- magic-split-shared:sha=5440a92911 app=meritz-us -->
+<!-- magic-split-shared:sha=e1b4050e1a app=meritz-us -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
@@ -1450,6 +1450,36 @@
     if (!(entry > 0) || !(qty > 0)) return 0;
     return entry * (1 + symBuyPct(c) / 100) * qty;
   }
+  // ── 실제 보유 수량(미체결 매수 제외) ──────────────────────────────────────
+  // 엔진은 매수 주문이 접수되면 그 수량을 차수에 filled(접수)로 먼저 기록한다.
+  // 그런데 증권사 주문가능현금은 주문 금액만큼 이미 줄었고 화면의 예수금은 미체결 매수
+  // (pending_buy)를 되살려 총액으로 보여 준다. 그래서 아직 체결되지 않은 수량을 평가금액에
+  // 그대로 넣으면 같은 돈이 예수금과 평가금액에 두 번 잡힌다(추정자산이 미체결 금액만큼 튐).
+  // 엔진이 계좌와 대조한 실제 보유 수량(broker_qty)까지만 보유로 센다 — 이전 차수부터 채우고,
+  // 남는 수량은 아직 체결 전이다. broker_qty 가 없으면(대조 전·오프라인·모의) 기록 수량 그대로.
+  function heldQtys(s, filled) {
+    var rec = 0;
+    for (var j = 0; j < filled.length; j++) {
+      if (!filled[j].simulated) rec += Number(filled[j].qty) || 0;
+    }
+    var bq = (s && s.broker_qty !== null && s.broker_qty !== undefined && s.broker_qty !== "") ? Number(s.broker_qty) : NaN;
+    var left = isFinite(bq) ? Math.max(0, Math.min(rec, Math.floor(bq))) : rec;
+    var out = [];
+    for (var i = 0; i < filled.length; i++) {
+      var q = Number(filled[i].qty) || 0;
+      if (filled[i].simulated) { out.push(q); continue; }   // 모의 차수는 계좌 대조 밖
+      var take = Math.min(q, left);
+      out.push(take);
+      left -= take;
+    }
+    return out;
+  }
+  // 차수 번호 → 실제 보유 수량 (차수 정보 칸의 손익 표시용)
+  function heldQtyByStep(s, filled) {
+    var qtys = heldQtys(s, filled), map = {};
+    for (var i = 0; i < filled.length; i++) map[filled[i].step] = qtys[i];
+    return map;
+  }
   function symNetRetPct(c, entry, now) {   // 수수료 뺀 실수령 수익률(%)
     entry = Number(entry || 0); now = Number(now || 0);
     if (!(entry > 0) || !(now > 0)) return 0;
@@ -2294,12 +2324,15 @@
     var managedCost = 0, managedVal = 0, managedGross = 0, managedSellFee = 0;
     symCfgs.forEach(function (c) {
       var s = symMap[c.symbol] || { price: 0, steps: [] };
-      (s.steps || []).forEach(function (st) {
-        if (!st || st.status !== "filled" || !(Number(st.qty) > 0) || !(Number(st.entry_price) > 0)) return;
+      var filled = (s.steps || []).filter(function (x) { return x && x.status === "filled"; });
+      var held = heldQtys(s, filled);       // 미체결 매수(접수) 수량은 아직 보유가 아니다
+      filled.forEach(function (st, i) {
+        var q = held[i];
+        if (!(q > 0) || !(Number(st.entry_price) > 0)) return;
         var px = Number(s.price) > 0 ? Number(s.price) : Number(st.entry_price);   // 엔진과 같은 현재가 대체
-        var gross = px * Number(st.qty);
+        var gross = px * q;
         var sellFee = gross * symFeePct(c);                                       // 매도 수수료 + SEC + 기타
-        managedCost += symCostUsd(c, st.entry_price, st.qty);                     // 매수 수수료 포함 원가
+        managedCost += symCostUsd(c, st.entry_price, q);                          // 매수 수수료 포함 원가
         managedGross += gross;
         managedSellFee += sellFee;
         managedVal += gross - sellFee;                                            // 매도 비용 차감 후 실수령
@@ -2355,10 +2388,11 @@
     document.getElementById("balTbody").innerHTML = symCfgs.map(function (c) {
       var s = symMap[c.symbol] || { price: 0, change_pct: 0, steps: [] };
       var filled = (s.steps || []).filter(function (x) { return x.status === "filled"; });
-      var qty = filled.reduce(function (a, b) { return a + (b.qty || 0); }, 0);
-      var sCost = filled.reduce(function (a, b) { return a + symCostUsd(c, b.entry_price, b.qty); }, 0);
+      var held = heldQtys(s, filled);
+      var qty = held.reduce(function (a, b) { return a + b; }, 0);
+      var sCost = filled.reduce(function (a, b, i) { return a + symCostUsd(c, b.entry_price, held[i]); }, 0);
       var avg = qty > 0 ? (sCost / qty) : 0;
-      var sPnl = filled.reduce(function (a, b) { return a + symNetPnl(c, b.entry_price, b.qty, s.price); }, 0);
+      var sPnl = filled.reduce(function (a, b, i) { return a + symNetPnl(c, b.entry_price, held[i], s.price); }, 0);
       var sRet = sCost > 0 ? (sPnl / sCost * 100) : 0;
       var chg = Number(s.change_pct || 0);
       return '<tr data-sym="' + c.symbol + '">' +
@@ -2380,6 +2414,7 @@
     document.getElementById("stepsTbody").innerHTML = symCfgs.map(function (c) {
       var s = symMap[c.symbol] || { price: 0, change_pct: 0, steps: [] };
       var steps = s.steps || [];
+      var heldByStep = heldQtyByStep(s, steps.filter(function (x) { return x.status === "filled"; }));
       var chg = Number(s.change_pct || 0);
       var row = '<tr data-sym="' + c.symbol + '">' +
         '<td>' + c.symbol + warnChip(c.symbol) + '<div style="font-weight:500;color:var(--muted);font-size:10.5px">' + (c.name || "") + '</div>' + qldSubHtml(c.symbol) + '</td>' +
@@ -2390,7 +2425,7 @@
         if (k >= (c.max_step || 5)) row += '<td class="step-cell empty"></td>';
         else if (st && st.status === "filled") {
           var cellVal = state.metric === "target" ? (Number(st.target_price || 0) > 0 ? Number(st.target_price || 0).toFixed(2) : "-")
-            : state.metric === "pnl" ? symNetPnl(c, st.entry_price, st.qty, s.price).toFixed(1)
+            : state.metric === "pnl" ? symNetPnl(c, st.entry_price, (heldByStep[st.step] != null ? heldByStep[st.step] : st.qty), s.price).toFixed(1)
             : (s.price ? symNetRetPct(c, st.entry_price, s.price) : Number(st.net_pct || 0)).toFixed(2);
           // 목표가 칸에는 그 가격에서 수수료·세금을 빼고 남는 순수익률을 함께 보여 준다
           var cellSub = "", cellTitle = "";
@@ -2493,9 +2528,10 @@
 
     var cSym = ((data.settings && data.settings.symbols) || []).filter(function (x) { return x.symbol === sym; })[0] || {};
     var filled = (s.steps || []).filter(function (x) { return x.status === "filled"; });
-    var cost = filled.reduce(function (a, b) { return a + symCostUsd(cSym, b.entry_price, b.qty); }, 0);
-    var qty = filled.reduce(function (a, b) { return a + (b.qty || 0); }, 0);
-    var val = filled.reduce(function (a, b) { return a + (Number(s.price) || 0) * (1 - symFeePct(cSym)) * (b.qty || 0); }, 0);
+    var held = heldQtys(s, filled);
+    var cost = filled.reduce(function (a, b, i) { return a + symCostUsd(cSym, b.entry_price, held[i]); }, 0);
+    var qty = held.reduce(function (a, b) { return a + b; }, 0);
+    var val = filled.reduce(function (a, b, i) { return a + (Number(s.price) || 0) * (1 - symFeePct(cSym)) * held[i]; }, 0);
     var pnl = val - cost;
     var ret = cost > 0 ? (pnl / cost * 100) : 0;
 
@@ -2520,22 +2556,22 @@
 
     var rows = [];
     if (state.shTab === "active") {
-      rows = filled.map(function (st) {
-        var spnl = symNetPnl(cSym, st.entry_price, st.qty, s.price);
+      rows = filled.map(function (st, i) {
+        var spnl = symNetPnl(cSym, st.entry_price, held[i], s.price);
         var sret = symNetRetPct(cSym, st.entry_price, s.price);
-        return { step: st.step, date: (st.opened_at || "").slice(0, 10), qty: st.qty, price: st.entry_price, side: "BUY", pnl: spnl, ret: sret };
-      });
+        return { step: st.step, date: (st.opened_at || "").slice(0, 10), qty: held[i], price: st.entry_price, side: "BUY", pnl: spnl, ret: sret };
+      }).filter(function (r) { return r.qty > 0; });
     } else {
       var hist = (data.positions.history || []).filter(function (h) { return h.symbol === sym; });
       rows = hist.map(function (h) {
         return { step: h.step, date: (h.at || "").slice(0, 10), qty: h.qty, price: h.price, side: h.side, pnl: h.realized_pnl_usd || 0, ret: 0 };
       });
       if (!rows.length && filled.length) {
-        rows = filled.map(function (st) {
-          var spnl = symNetPnl(cSym, st.entry_price, st.qty, s.price);
+        rows = filled.map(function (st, i) {
+          var spnl = symNetPnl(cSym, st.entry_price, held[i], s.price);
           var sret = symNetRetPct(cSym, st.entry_price, s.price);
-          return { step: st.step, date: (st.opened_at || "").slice(0, 10), qty: st.qty, price: st.entry_price, side: "BUY", pnl: spnl, ret: sret };
-        });
+          return { step: st.step, date: (st.opened_at || "").slice(0, 10), qty: held[i], price: st.entry_price, side: "BUY", pnl: spnl, ret: sret };
+        }).filter(function (r) { return r.qty > 0; });
       }
     }
 
