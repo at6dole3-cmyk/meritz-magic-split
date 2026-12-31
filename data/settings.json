@@ -1,15 +1,15 @@
 {
   "version": 1,
   "account_masked": "****6634",
-  "updated_at": "2026-12-23T21:28:02.789Z",
+  "updated_at": "2026-12-31T14:56:30.000Z",
   "mode": {
     "env": "REAL",
     "dry_run": false
   },
   "fees": {
-    "buy_pct": 0,
-    "sell_pct": 0,
-    "sec_pct": 0,
+    "buy_pct": 0.04,
+    "sell_pct": 0.04,
+    "sec_pct": 0.00206,
     "extra_sell_pct": 0
   },
   "safety": {
