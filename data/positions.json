@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2027-01-01T10:10:27+09:00",
+  "updated_at": "2027-01-01T10:13:11+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": true,
@@ -15,8 +15,8 @@
   "open_orders_error": "",
   "totals": {
     "cost_usd": 12400.63,
-    "value_usd": 11867.46,
-    "pnl_usd": -533.16,
+    "value_usd": 11867.01,
+    "pnl_usd": -533.61,
     "return_pct": -4.3,
     "realized_pnl_usd": 62.79,
     "filled_count": 6.0,
@@ -115,7 +115,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2027-01-01T10:10:02+09:00",
+      "last_run_at": "2027-01-01T10:12:45+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -252,7 +252,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2027-01-01T10:10:02+09:00",
+      "last_run_at": "2027-01-01T10:12:45+09:00",
       "auto": false,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -366,7 +366,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2027-01-01T10:10:02+09:00",
+      "last_run_at": "2027-01-01T10:12:45+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -402,7 +402,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2027-01-01T10:10:02+09:00",
+      "last_run_at": "2027-01-01T10:12:45+09:00",
       "auto": false,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -502,9 +502,9 @@
     "SPYM": {
       "symbol": "SPYM",
       "name": "미국 S&P500 ETF (SPDR 포트폴리오)",
-      "price": 85.05,
+      "price": 85.0,
       "prev_close": 85.84,
-      "change_pct": -0.92,
+      "change_pct": -0.98,
       "ma20": 84.9595,
       "rsi14": 52.16,
       "atr_pct": 1.5,
@@ -518,7 +518,7 @@
           "qty": 9,
           "cost_usd": 772.17,
           "target_price": 171.74,
-          "net_pct": -0.95,
+          "net_pct": -1.01,
           "opened_at": "2026-12-24T00:30:06+09:00",
           "order_id": "1629181",
           "source": "auto",
@@ -578,7 +578,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2027-01-01T10:10:02+09:00",
+      "last_run_at": "2027-01-01T10:12:45+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -1376,7 +1376,7 @@
     "max_per_day": 1,
     "min_interval_minutes": 60,
     "currency": "USD",
-    "updated_at": "2027-01-01T10:10:02+09:00",
+    "updated_at": "2027-01-01T10:12:45+09:00",
     "status": "expired",
     "label": "기간 종료",
     "reason": "자동 환전 기한이 끝났습니다(2026-12-31 KST 까지)",
