@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2027-01-02T17:35:46+09:00",
+  "updated_at": "2027-01-02T17:37:52+09:00",
   "mode": {
     "env": "REAL",
     "dry_run": true,
@@ -115,7 +115,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2027-01-02T17:35:19+09:00",
+      "last_run_at": "2027-01-02T17:37:24+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -252,7 +252,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2027-01-02T17:35:19+09:00",
+      "last_run_at": "2027-01-02T17:37:24+09:00",
       "auto": false,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -366,7 +366,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2027-01-02T17:35:19+09:00",
+      "last_run_at": "2027-01-02T17:37:24+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -402,7 +402,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2027-01-02T17:35:19+09:00",
+      "last_run_at": "2027-01-02T17:37:24+09:00",
       "auto": false,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -578,7 +578,7 @@
         }
       ],
       "alerts": [],
-      "last_run_at": "2027-01-02T17:35:19+09:00",
+      "last_run_at": "2027-01-02T17:37:24+09:00",
       "auto": true,
       "manual_lock": false,
       "manual_lock_reason": "",
@@ -1376,7 +1376,7 @@
     "max_per_day": 1,
     "min_interval_minutes": 60,
     "currency": "USD",
-    "updated_at": "2027-01-02T17:35:19+09:00",
+    "updated_at": "2027-01-02T17:37:24+09:00",
     "status": "expired",
     "label": "기간 종료",
     "reason": "자동 환전 기한이 끝났습니다(2026-12-31 KST 까지)",
